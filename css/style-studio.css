@@ -886,8 +886,10 @@ section[id] {
 }
 
 .explore-panel {
-  width: 100%;
+  width: calc(100% - 3rem);
+  max-width: 1180px;
   min-width: 0;
+  margin-inline: auto;
 }
 
 .explore-header {
@@ -976,12 +978,6 @@ section[id] {
   outline-offset: 2px;
 }
 
-.explore-hint {
-  margin: 0.25rem 0 0;
-  color: var(--studio-muted);
-  font-size: 0.78rem;
-}
-
 .explore-list::-webkit-scrollbar { height: 5px; }
 .explore-list::-webkit-scrollbar-track {
   border-radius: 999px;
@@ -1017,10 +1013,6 @@ section[id] {
     font-size: 0.78rem;
   }
 
-  .explore-hint {
-    margin-top: 0.2rem;
-    font-size: 0.75rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
