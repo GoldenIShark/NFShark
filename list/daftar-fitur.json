@@ -3,7 +3,7 @@
   "title": "Daftar Fitur",
   "category": "Pengembangan",
   "description": "Inventaris fitur berdasarkan source code yang diperiksa di repository pada 2026-10-10. Pemeriksaan source tidak berarti alur telah diuji langsung di browser.",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "sections": [
     {
       "title": "Tersedia — keberadaan diperiksa di source",
@@ -325,6 +325,21 @@
             "portofolio/proposal/index.html"
           ],
           "testNotes": "Pemeriksaan source memastikan tiga checkbox bersifat opsional dan default tidak diizinkan, pilihan tidak disimpan ke draf lokal, serta ringkasan WhatsApp membedakan izin tiap komponen. Template proposal menambahkan peninjauan ulang setelah finalisasi. Proyek portofolio yang diperiksa merupakan demo/placeholder, bukan entri pelanggan yang perlu disembunyikan. Uji browser dan pengiriman WhatsApp end-to-end belum dilakukan."
+        },
+        {
+          "id": "FIT-029",
+          "title": "Navigasi Jelajahi pada hero NFShark Studio",
+          "description": "Panel hero menampilkan enam tujuan layanan dan informasi dengan ikon SVG lokal. Desktop menampilkan empat item utama dan kontrol Tampilan semua untuk membuka grid lengkap; mobile menampilkan deretan horizontal yang dapat digeser. Tautan Langganan Website sementara menuju FAQ Pemeliharaan dan Paket Website menuju section #pricing sampai halaman khusus Tugas 12 dan Tugas 9 tersedia.",
+          "benefit": "Memberi jalur ringkas untuk menemukan langganan, pemesanan, paket, FAQ, bantuan, dan Syarat & Ketentuan.",
+          "priority": "Sedang",
+          "status": "Tersedia di source; pengujian browser lintas viewport belum dilakukan",
+          "files": [
+            "index.html",
+            "css/style-studio.css",
+            "js/explore-navigation.js",
+            "assets/icons/explore/icons.svg"
+          ],
+          "testNotes": "Source memuat enam tautan ke file/anchor yang sudah diverifikasi, state aria-expanded pada tombol grid, scroll horizontal native pada mobile, serta aturan prefers-reduced-motion. Pemeriksaan struktur dan referensi aset dilakukan; uji interaksi browser pada viewport dan keyboard belum dilakukan."
         }
       ]
     },

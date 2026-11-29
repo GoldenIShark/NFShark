@@ -24,22 +24,22 @@ Gunakan judul **Jelajahi**.
 
 ### Menu dan tujuan
 Urutan menu yang direncanakan:
-1. **Langganan Website** — menuju halaman informasi dan alur layanan langganan website. Ini adalah fitur baru yang menjadi fokus tahap awal.
-2. **Pesan Website** — menuju halaman Brief yang sudah ada; jangan membuat formulir pemesanan duplikat.
-3. **Paket Website** — menuju halaman khusus paket website. Informasi/section paket yang saat ini berada di halaman studio harus dipindahkan ke halaman tersendiri, bukan ditampilkan ganda.
-4. **FAQ** — menuju halaman FAQ yang sudah ada.
-5. **Bantuan** — menuju halaman bantuan/kontak pelanggan yang sudah ada.
-6. **Syarat & Ketentuan** — menuju halaman syarat dan ketentuan yang sudah ada.
+1. **Langganan Website** — sementara menuju `faq.html#pemeliharaan` karena FAQ saat ini sudah memuat informasi tarif dan cakupan pemeliharaan. Setelah halaman khusus pada Tugas 12 tersedia, ganti tujuan ke halaman tersebut.
+2. **Pesan Website** — menuju `brief.html` yang sudah ada; jangan membuat formulir pemesanan duplikat.
+3. **Paket Website** — selama Tugas 7 menuju anchor `#pricing` pada homepage. Pertahankan section dan tabel paket di homepage sampai Tugas 9; pemindahan konten dan penggantian tujuan tautan menjadi tanggung jawab Tugas 9.
+4. **FAQ** — menuju `faq.html` yang sudah ada.
+5. **Bantuan** — menuju bagian bantuan `faq.html#bantuan` yang sudah ada.
+6. **Syarat & Ketentuan** — menuju `persetujuan.html` yang sudah ada.
 
-Catatan ruang lingkup: penambahan fitur baru tahap awal adalah **Langganan Website**. Menu lain hanya ditampilkan apabila tujuan halamannya memang sudah tersedia dan dapat diverifikasi. Jangan membuat halaman baru untuk menu yang belum siap hanya demi memenuhi daftar. Jika ada tujuan yang belum tersedia, catat sebagai hambatan/pekerjaan lanjutan dan jangan membuat tautan mati.
+Catatan ruang lingkup: penambahan fitur baru tahap awal adalah **Langganan Website**. Pada Tugas 7, gunakan tujuan sementara yang benar-benar tersedia: FAQ Pemeliharaan untuk Langganan Website dan anchor #pricing untuk Paket Website. Halaman khusus Langganan Website dikerjakan pada Tugas 12, sedangkan pemindahan konten paket dan penggantian URL dilakukan pada Tugas 9. Menu lain hanya ditampilkan jika halaman atau anchor tujuannya sudah tersedia dan dapat diverifikasi.
 
-### Tautan ke halaman yang belum dibuat
-- Untuk **Langganan Website** dan **Paket Website** yang halaman terpisahnya belum tersedia saat Tugas 7 dikerjakan, jangan mengarang URL atau mengarahkan ke halaman yang salah.
-- Sementara gunakan `href="#"` sebagai placeholder sesuai arahan pemilik, atau tunda aktivasi item/tautannya sampai halaman terpisah selesai dibuat. Pilih penundaan jika placeholder berpotensi membingungkan pengguna.
-- Jangan menganggap `#` sebagai tujuan fungsional. Catat item yang masih placeholder/ditunda dan gantikan dengan URL sebenarnya setelah halaman terkait tersedia.
-- Tugas 9 secara khusus menyusun halaman Paket Website setelah Tugas 7 selesai. Tugas 7 tidak perlu menyelesaikan desain halaman paket tersebut.
+### Tujuan sementara sampai halaman khusus tersedia
+- **Langganan Website:** gunakan `faq.html#pemeliharaan`, yaitu bagian FAQ yang sudah tersedia dan berisi tarif serta cakupan pemeliharaan. Setelah Tugas 12 membuat halaman khusus, ubah tautan ke URL aktual halaman tersebut.
+- **Paket Website:** gunakan `#pricing`, anchor nyata pada homepage. Jangan menghapus, memindahkan, atau menduplikasi section/tabel paket selama Tugas 7. Tugas 9 akan memindahkan konten paket ke halaman baru dan mengganti tautan ini dengan URL aktualnya.
+- **Pesan Website, FAQ, Bantuan, dan Syarat & Ketentuan:** gunakan file/anchor yang sudah ada dan diverifikasi pada repository.
+- Jangan membuat URL fiktif atau membiarkan placeholder `#` tanpa tujuan. Jika target sementara yang disebut di atas tidak lagi tersedia saat implementasi, tunda tautan tersebut dan catat hambatannya.
 
-### Perilaku
+## Perilaku
 - Setiap item harus berupa tautan atau kontrol yang jelas dan dapat diakses dengan keyboard.
 - Tombol **Tampilan semua** membuka/menutup tampilan grid lengkap; statusnya harus dapat dipahami oleh teknologi bantu (misalnya `aria-expanded`).
 - Navigasi geser HP harus mendukung sentuhan dan trackpad/mouse, serta tidak mengganggu scroll vertikal halaman.
@@ -100,7 +100,7 @@ Jangan menulis klaim lisensi yang tidak didukung halaman aset atau ketentuan res
 4. Cari ikon pada sumber yang ditentukan, periksa lisensi per aset, lalu pilih satu gaya ikon yang konsisten.
 5. Simpan metadata lisensi dan atribusi setiap ikon.
 6. Implementasikan navigasi sesuai perilaku responsif di atas. Jangan mengerjakan isi/mesin layanan langganan di luar kebutuhan tautan dan tampilan navigasi.
-7. Pindahkan informasi paket ke halaman tersendiri dan perbarui tautan terkait tanpa duplikasi konten.
+7. Pertahankan informasi paket pada homepage dan hubungkan Paket Website ke anchor #pricing. Pemindahan section/tabel ke halaman tersendiri serta penggantian tautan dilakukan pada Tugas 9; jangan mengerjakan pemindahan tersebut dalam Tugas 7.
 8. Uji HP, tablet, desktop, horizontal scroll, tombol Tampilan semua, keyboard, fokus, tautan, dan kondisi reduced motion.
 9. Pastikan tidak ada tautan mati, ikon tanpa catatan lisensi, kesalahan konsol yang relevan, atau regresi pada halaman studio.
 10. Catat file yang berubah dan hasil verifikasi sesuai prosedur `Otomatis/Intruksi.md`.

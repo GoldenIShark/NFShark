@@ -124,3 +124,14 @@ Dokumen ini memuat katalog seluruh komponen UI, token desain, dan kelas CSS yang
 ### H. Footer
 - `.site-footer`: Penutup halaman dengan pemisah border tipis.
 - `.footer-inner`, `.footer-brand`, `.footer-nav`: Tata letak multi-kolom informatif.
+
+
+### I. Navigasi Jelajahi (Hero NFShark Studio)
+- `.explore-panel`: Panel navigasi pengganti konten editorial pada preview hero.
+- `.explore-header`, `.explore-title`: Susunan judul Jelajahi dan kontrol tampilan grid.
+- `.explore-list`, `.explore-item`: Daftar tautan berikon SVG; desktop menampilkan empat item awal, sedangkan grid lengkap memuat seluruh enam tujuan.
+- `.explore-toggle`, `.explore-toggle-icon`: Tombol native untuk membuka/menutup grid dengan state `aria-expanded`.
+- `.explore-icon`: Simbol SVG dari sprite ikon lokal.
+- `.explore-hint`: Petunjuk geser yang hanya ditampilkan pada layar sempit.
+- `@media (max-width: 767px)`: Daftar berubah menjadi deretan horizontal yang dapat digeser dengan scrollbar terlihat.
+- `@media (prefers-reduced-motion: reduce)`: Transisi dan pergeseran hover dinonaktifkan.
