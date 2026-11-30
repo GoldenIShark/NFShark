@@ -19,7 +19,8 @@
     "button": "Pesan Paket",
     "href": "#contact",
     "maintenanceMonths": 1,
-    "maintenanceLabel": "1 bulan"
+    "maintenanceLabel": "1 bulan",
+    "priceNote": "Harga referensi pada data paket NFShark."
   },
   {
     "name": "Populer",
@@ -42,7 +43,8 @@
     "button": "Pesan Paket",
     "href": "#contact",
     "maintenanceMonths": 2,
-    "maintenanceLabel": "2 bulan"
+    "maintenanceLabel": "2 bulan",
+    "priceNote": "Harga referensi; konfirmasi harga final kepada admin sebelum pemesanan."
   },
   {
     "name": "Premium",
@@ -64,7 +66,8 @@
     "button": "Pesan Paket",
     "href": "#contact",
     "maintenanceMonths": 4,
-    "maintenanceLabel": "4 bulan"
+    "maintenanceLabel": "4 bulan",
+    "priceNote": "Harga referensi; konfirmasi harga final kepada admin sebelum pemesanan."
   },
   {
     "name": "Custom",
@@ -86,6 +89,7 @@
     "customNote": "Harga dapat menyesuaikan tingkat kesulitan dan fitur yang dibutuhkan.",
     "maintenanceMonths": null,
     "maintenanceLabel": "Mengikuti harga akhir",
-    "maintenanceNote": "Durasi ditentukan berdasarkan harga akhir yang disepakati dan dicantumkan dalam penawaran."
+    "maintenanceNote": "Durasi ditentukan berdasarkan harga akhir yang disepakati dan dicantumkan dalam penawaran.",
+    "priceNote": "Harga akhir menyesuaikan kebutuhan dan tingkat kesulitan; perlu kesepakatan."
   }
 ]
