@@ -1,37 +1,67 @@
 # Data AI NFShark
 
-Direktori ini menyimpan data publik NFShark yang akan diterbitkan ke repository privat `GoldenIShark/NFShark-WhatsApp` melalui GitHub Actions.
+Direktori ini adalah sumber resmi dokumen publik NFShark yang dibaca oleh bot WhatsApp melalui manifest. Repository bot mengambil manifest dan dokumen dari repository ini saat startup; tidak ada penerbitan data ke repository privat.
 
-## Struktur
+## Struktur data
 
-- `layanan/langganan-website.json`: informasi layanan langganan.
-- `layanan/layanan-lain.json`: layanan lain yang tersedia.
+- `layanan/paket-website.json`: snapshot paket yang dibuat dari sumber utama `data/packages.json`.
+- `layanan/layanan-lain.json`: data layanan lain.
 - `kebijakan/revisi.json`: kebijakan revisi.
 - `kebijakan/pembayaran.json`: informasi pembayaran.
 - `kebijakan/ketentuan.json`: ketentuan layanan.
 - `informasi/tentang-nfshark.json`: informasi umum NFShark.
 - `informasi/faq.json`: pertanyaan yang sering diajukan.
-- `layanan/paket-website.json`: dibuat otomatis dari sumber utama `data/packages.json` saat workflow dijalankan.
-- `manifest.json`: dibuat otomatis saat penerbitan, berisi versi sumber dan checksum berkas.
+- `manifest.json`: daftar dokumen, ukuran byte, checksum SHA-256, versi skema, versi data, dan commit sumber.
 
-## Aturan data
+## Sumber paket
 
-1. Gunakan JSON UTF-8 yang valid.
-2. Jangan masukkan token, API key, kata sandi, data pelanggan, log, atau data autentikasi.
-3. Gunakan array kosong jika suatu kategori belum memiliki data. Jangan mengisi informasi yang belum dipastikan.
-4. `data/packages.json` adalah sumber utama paket website. Jangan membuat salinan manual di direktori ini.
-5. Jalankan workflow **Update Bot Data** setelah perubahan data yang ingin diterbitkan ke repository bot.
+`data/packages.json` adalah satu-satunya sumber resmi paket website. Workflow mengekspor hanya field `name`, `price`, `estimate`, dan `priceNote` ke `layanan/paket-website.json`. Jangan mengedit snapshot paket secara manual.
 
-Workflow hanya berjalan melalui pemicu manual (`workflow_dispatch`) dan memperbarui direktori `data/nfshark-ai/` pada repository bot.
+Field `priceNote` pada `data/packages.json` digunakan bersama oleh website dan ekspor data AI agar keterangan harga tidak berbeda.
 
-## Menyiapkan GitHub Actions
+## Langganan website ditunda
 
-Sebelum workflow pertama kali dijalankan:
+Dokumen `layanan/langganan-website.json` belum diterbitkan. Tugas 12 pada `Otomatis/kerjaan.md` masih bergantung pada penyelesaian Tugas 7 dan Tugas 9. Karena itu tarif langganan tidak dimasukkan ke manifest sampai tugas dan verifikasi prasyarat selesai. Jangan menyimpulkan bahwa file langganan tersedia atau membuat tarif baru di luar keputusan pada daftar pekerjaan.
 
-1. Buat fine-grained personal access token yang hanya memiliki akses ke repository `GoldenIShark/NFShark-WhatsApp`.
-2. Berikan izin **Contents: Read and write** pada repository bot tersebut.
-3. Buka Settings → Secrets and variables → Actions pada repository `GoldenIShark/NFShark`.
-4. Tambahkan repository secret bernama `NFSHARK_BOT_SYNC_TOKEN` dengan nilai token tersebut.
-5. Buka Actions → **Update Bot Data** → Run workflow, lalu jalankan dari branch `main`.
+## Manifest dan versi sumber
 
-Token hanya digunakan oleh workflow untuk membaca dan memperbarui repository bot privat. Jangan menaruh token di file repository.
+Format manifest mengikuti kontrak yang dibaca bot:
+
+- `commit_sha`: commit yang berisi seluruh dokumen pada daftar `documents`.
+- `data_version`: versi data yang diturunkan dari commit sumber.
+- `schema_version`: versi struktur manifest.
+- `documents`: daftar dokumen dengan `path`, `size` (byte), dan `sha256`.
+
+Path dokumen relatif terhadap direktori `data/nfshark-ai/`. Ukuran dan checksum dihitung otomatis dari byte file yang sebenarnya. Manifest dibuat setelah snapshot paket di-commit agar `commit_sha` menunjuk commit yang benar-benar berisi semua dokumen.
+
+## Menjalankan pembaruan
+
+1. Pastikan data yang akan diterbitkan sudah benar dan tidak mengandung informasi rahasia.
+2. Buka tab **Actions** repository `GoldenIShark/NFShark`.
+3. Pilih workflow **Generate NFShark AI Manifest**.
+4. Klik **Run workflow** pada branch `main`.
+5. Workflow menghasilkan snapshot paket, memvalidasi JSON, menghitung ukuran dan SHA-256, membuat manifest, lalu melakukan commit dan push ke branch `main`.
+
+Workflow hanya berjalan manual melalui `workflow_dispatch`. Workflow ini hanya menulis ke repository publik yang sama dan tidak membutuhkan token untuk repository privat.
+
+## Verifikasi publik
+
+Setelah workflow selesai, periksa bahwa URL manifest merespons HTTP 200:
+
+```sh
+curl -fsS -o /tmp/nfshark-manifest.json \
+  -w 'HTTP %{http_code}\n' \
+  https://raw.githubusercontent.com/GoldenIShark/NFShark/main/data/nfshark-ai/manifest.json
+```
+
+Periksa isi manifest:
+
+```sh
+python -m json.tool /tmp/nfshark-manifest.json
+```
+
+Setelah bot dijalankan ulang, periksa `storage/ai/sync.json`. Status yang diharapkan adalah `sync_status: "success"` dan `is_stale: false`. Jika belum berhasil, periksa log startup bot dan pastikan seluruh file diambil dari commit yang tercantum pada `commit_sha`.
+
+## Keamanan
+
+Jangan menambahkan API key, token, kata sandi, kredensial WhatsApp, data pelanggan, log, database operasional, atau file autentikasi ke direktori publik ini. Hanya dokumen data yang memang boleh dibaca publik oleh AI yang boleh dicantumkan dalam manifest.
