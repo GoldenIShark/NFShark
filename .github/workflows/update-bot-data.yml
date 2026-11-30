@@ -54,8 +54,13 @@ jobs:
           cp "data/packages.json" "$STAGING_DIR/layanan/paket-website.json"
 
           # Tolak file atau direktori sensitif sebelum data diterbitkan.
-          if find "$STAGING_DIR" \( -name ".env" -o -name "auth_info" -o -name "node_modules" -o -name "log" -o -name "*.log" \) -print -quit | grep -q .; then
+          if find "$STAGING_DIR" \( -name ".env*" -o -iname "*secret*" -o -iname "*token*" -o -name "*.pem" -o -name "*.key" -o -name "auth_info" -o -name "node_modules" -o -name "log" -o -name "*.log" \) -print -quit | grep -q .; then
             echo "::error::Data bot mengandung file atau direktori yang tidak boleh diterbitkan."
+            exit 1
+          fi
+
+          if find "$STAGING_DIR" -type l -print -quit | grep -q .; then
+            echo "::error::Data bot tidak boleh berisi symbolic link."
             exit 1
           fi
 
