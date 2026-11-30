@@ -1,0 +1,179 @@
+name: Generate NFShark AI Manifest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfshark-ai-data-manifest
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish:
+    name: Generate and publish public bot data manifest
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout website data source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Generate package-website.json from the official package source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          source = Path("data/packages.json")
+          target = Path("data/nfshark-ai/layanan/paket-website.json")
+          packages = json.loads(source.read_text(encoding="utf-8"))
+
+          required_names = ["Ringan", "Populer", "Premium", "Custom"]
+          if [item.get("name") for item in packages] != required_names:
+              raise SystemExit("Urutan atau nama paket pada data/packages.json tidak sesuai.")
+
+          exported = []
+          for item in packages:
+              record = {}
+              for field in ("name", "price", "estimate", "priceNote"):
+                  value = item.get(field)
+                  if not isinstance(value, str) or not value.strip():
+                      raise SystemExit(f"Field {field} kosong/tidak valid pada paket {item.get('name')}.")
+                  record[field] = value
+              exported.append(record)
+
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(
+              json.dumps(exported, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Berhasil menyiapkan {len(exported)} paket website.")
+          PY
+
+      - name: Commit package data snapshot
+        id: data_commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/nfshark-ai/layanan/paket-website.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): generate NFShark AI package snapshot"
+            git push origin HEAD:main
+          else
+            echo "Snapshot paket tidak berubah."
+          fi
+
+          DATA_COMMIT_SHA="$(git rev-parse HEAD)"
+          echo "sha=$DATA_COMMIT_SHA" >> "$GITHUB_OUTPUT"
+          echo "Data snapshot commit: $DATA_COMMIT_SHA"
+
+      - name: Generate manifest with real file sizes and SHA-256 checksums
+        shell: bash
+        env:
+          DATA_COMMIT_SHA: ${{ steps.data_commit.outputs.sha }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("data/nfshark-ai")
+          commit_sha = os.environ["DATA_COMMIT_SHA"]
+
+          if len(commit_sha) != 40 or any(ch not in "0123456789abcdef" for ch in commit_sha):
+              raise SystemExit("DATA_COMMIT_SHA bukan commit SHA Git yang valid.")
+
+          documents = []
+          for path in sorted(root.rglob("*.json")):
+              if path.name == "manifest.json":
+                  continue
+              if path.is_symlink() or not path.is_file():
+                  raise SystemExit(f"Dokumen bukan file reguler: {path}")
+
+              relative_path = path.relative_to(root).as_posix()
+              if relative_path.startswith("/") or ".." in Path(relative_path).parts:
+                  raise SystemExit(f"Path dokumen tidak aman: {relative_path}")
+
+              payload = path.read_bytes()
+              json.loads(payload.decode("utf-8"))
+              documents.append({
+                  "path": relative_path,
+                  "size": len(payload),
+                  "sha256": hashlib.sha256(payload).hexdigest(),
+              })
+
+          required_package = "layanan/paket-website.json"
+          if not any(doc["path"] == required_package for doc in documents):
+              raise SystemExit("paket-website.json tidak tercantum dalam manifest.")
+
+          manifest = {
+              "commit_sha": commit_sha,
+              "data_version": commit_sha[:12],
+              "schema_version": 1,
+              "documents": documents,
+          }
+
+          manifest_path = root / "manifest.json"
+          manifest_path.write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          # Baca ulang manifest dan verifikasi ukuran serta checksum file sumber.
+          verified = json.loads(manifest_path.read_text(encoding="utf-8"))
+          for document in verified["documents"]:
+              actual = (root / document["path"]).read_bytes()
+              if len(actual) != document["size"]:
+                  raise SystemExit(f"Ukuran tidak cocok: {document['path']}")
+              if hashlib.sha256(actual).hexdigest() != document["sha256"]:
+                  raise SystemExit(f"Checksum tidak cocok: {document['path']}")
+
+          print(f"Manifest valid: {len(documents)} dokumen; data commit {commit_sha}.")
+          PY
+
+      - name: Commit and push manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/nfshark-ai/manifest.json
+
+          if git diff --cached --quiet; then
+            echo "Manifest tidak berubah."
+          else
+            git commit -m "chore(data): publish NFShark AI manifest"
+            git push origin HEAD:main
+          fi
+
+      - name: Verify published manifest URL
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://raw.githubusercontent.com/GoldenIShark/NFShark/main/data/nfshark-ai/manifest.json"
+          curl --fail --silent --show-error "$URL" -o "$RUNNER_TEMP/published-manifest.json"
+          python - "$RUNNER_TEMP/published-manifest.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          manifest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          required = {"commit_sha", "data_version", "schema_version", "documents"}
+          if not required.issubset(manifest):
+              raise SystemExit("Field wajib manifest tidak lengkap.")
+          if not manifest["documents"]:
+              raise SystemExit("Manifest tidak memiliki dokumen.")
+          print(f"Manifest publik berhasil dibaca: {len(manifest['documents'])} dokumen.")
+          PY
