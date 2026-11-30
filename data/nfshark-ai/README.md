@@ -11,7 +11,7 @@ Direktori ini menyimpan data publik NFShark yang akan diterbitkan ke repository 
 - `kebijakan/ketentuan.json`: ketentuan layanan.
 - `informasi/tentang-nfshark.json`: informasi umum NFShark.
 - `informasi/faq.json`: pertanyaan yang sering diajukan.
-- `layanan/paket-website.json`: dibuat otomatis dari sumber utama `data/packages.json) saat workflow dijalankan.
+- `layanan/paket-website.json`: dibuat otomatis dari sumber utama `data/packages.json` saat workflow dijalankan.
 - `manifest.json`: dibuat otomatis saat penerbitan, berisi versi sumber dan checksum berkas.
 
 ## Aturan data
