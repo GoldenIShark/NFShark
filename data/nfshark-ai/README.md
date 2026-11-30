@@ -23,3 +23,15 @@ Direktori ini menyimpan data publik NFShark yang akan diterbitkan ke repository 
 5. Jalankan workflow **Update Bot Data** setelah perubahan data yang ingin diterbitkan ke repository bot.
 
 Workflow hanya berjalan melalui pemicu manual (`workflow_dispatch`) dan memperbarui direktori `data/nfshark-ai/` pada repository bot.
+
+## Menyiapkan GitHub Actions
+
+Sebelum workflow pertama kali dijalankan:
+
+1. Buat fine-grained personal access token yang hanya memiliki akses ke repository `GoldenIShark/NFShark-WhatsApp`.
+2. Berikan izin **Contents: Read and write** pada repository bot tersebut.
+3. Buka Settings → Secrets and variables → Actions pada repository `GoldenIShark/NFShark`.
+4. Tambahkan repository secret bernama `NFSHARK_BOT_SYNC_TOKEN` dengan nilai token tersebut.
+5. Buka Actions → **Update Bot Data** → Run workflow, lalu jalankan dari branch `main`.
+
+Token hanya digunakan oleh workflow untuk membaca dan memperbarui repository bot privat. Jangan menaruh token di file repository.
