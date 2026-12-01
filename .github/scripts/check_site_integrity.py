@@ -16,6 +16,7 @@ CLEAN_ROUTES = {
     "/faq/": "faq.html",
     "/feedback/": "feedback.html",
     "/persetujuan/": "persetujuan.html",
+    "/daftar-perubahan-s-k/": "daftar-perubahan-S&K.html",
     "/ui-preview/": "ui-preview.html",
     "/403/": "403.html",
     "/404/": "404.html",

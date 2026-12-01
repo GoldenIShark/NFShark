@@ -1,12 +1,15 @@
 # SYARAT DAN KETENTUAN LAYANAN NFShark
 
 **Website:** https://nfshark.web.id  
-**Tanggal berlaku ketentuan saat ini:** 1 November 2026  
-**Terakhir diperbarui:** 26 November 2026  
+**Tanggal berlaku ketentuan dasar:** 1 November 2026  
+**Terakhir diperbarui:** 1 Desember 2026  
 **Tanggal publikasi pembaruan bagian 24:** 26 November 2026  
 **Tanggal efektif pembaruan bagian 24:** 3 Desember 2026  
+**Tanggal publikasi pembaruan bagian 11:** 1 Desember 2026  
+**Tanggal efektif pembaruan bagian 11:** 8 Desember 2026  
+**Daftar perubahan:** [Lihat daftar perubahan S&K](https://nfshark.web.id/daftar-perubahan-s-k/)
 
-*Pembaruan pada bagian 24 dipublikasikan pada 26 November 2026 dan berlaku mulai 3 Desember 2026. Sampai 2 Desember 2026, ketentuan perubahan S&K yang sebelumnya berlaku tetap menjadi acuan.*
+*Pembaruan bagian 24 dipublikasikan pada 26 November 2026 dan berlaku mulai 3 Desember 2026. Pembaruan bagian 11 dipublikasikan pada 1 Desember 2026 dan dijadwalkan berlaku mulai 8 Desember 2026. Setiap pembaruan mengikuti tanggal efektif masing-masing. Untuk perubahan besar yang berdampak pada layanan berjalan, penerapan tetap memerlukan pemberitahuan langsung dan persetujuan pelanggan sesuai Bagian 24.*
 
 ## 1. Ketentuan Umum
 
@@ -104,10 +107,15 @@
 
 ## 11. Publikasi Website sebagai Portofolio NFShark
 
-1. NFShark berhak menampilkan website hasil pengerjaan sebagai portofolio setelah website selesai.
-2. Publikasi tersebut tidak memerlukan persetujuan tambahan dari pelanggan.
-3. Informasi pribadi, kredensial akun, data rahasia, atau informasi internal pelanggan tidak termasuk dalam materi yang boleh dipublikasikan.
-4. NFShark tetap wajib menjaga kerahasiaan informasi pelanggan sesuai ketentuan perlindungan data dalam dokumen ini.
+1. Publikasi website pelanggan sebagai portofolio NFShark memerlukan persetujuan pelanggan.
+2. Persetujuan dikelola dalam dua tahap: pelanggan memberikan pilihan awal saat mengisi formulir brief; setelah website selesai, NFShark mengingatkan pelanggan untuk meninjau kembali dan, jika diperlukan, mengubah pilihan tersebut.
+3. Pelanggan dapat memberikan izin secara terpisah untuk:
+   - Tampilan website melalui iframe. Jika website tidak mendukung iframe, NFShark meminta persetujuan pelanggan sebelum menggunakan alternatif pratinjau.
+   - Nama proyek atau bisnis.
+   - Tautan website publik.
+4. Setiap komponen hanya boleh dipublikasikan jika pelanggan memberikan izin untuk komponen tersebut. Komponen yang tidak diizinkan atau belum mendapat persetujuan tidak dipublikasikan.
+5. Pelanggan dapat mengubah izin atau meminta penghapusan portofolio yang telah dipublikasikan melalui email bantuan NFShark di [nfshark.web@gmail.com](mailto:nfshark.web@gmail.com).
+6. Informasi pribadi, kredensial akun, data rahasia, atau informasi internal pelanggan tidak boleh ditampilkan sebagai bagian portofolio tanpa persetujuan yang sesuai.
 
 ## 12. Gangguan Layanan Eksternal
 
@@ -217,7 +225,7 @@ Penghentian proyek tetap memperhatikan ketentuan pembatalan dan pengembalian dan
 ## 24. Perubahan Syarat dan Ketentuan
 
 1. NFShark dapat mengubah, menambahkan, atau menyesuaikan Syarat dan Ketentuan sewaktu-waktu sesuai kebutuhan operasional dan perkembangan layanan.
-2. Setiap pembaruan diumumkan melalui halaman S&K dan dicatat pada halaman daftar perubahan S&K. Catatan perubahan memuat tanggal publikasi serta ringkasan bagian yang ditambahkan, diubah, atau dihapus. NFShark tidak menggunakan nomor versi atau nomor penomoran pembaruan.
+2. Setiap pembaruan diumumkan melalui halaman S&K dan dicatat pada [halaman daftar perubahan S&K](https://nfshark.web.id/daftar-perubahan-s-k/). Catatan perubahan memuat tanggal publikasi serta ringkasan bagian yang ditambahkan, diubah, atau dihapus. NFShark tidak menggunakan nomor versi atau nomor penomoran pembaruan.
 3. Setiap pembaruan memiliki masa transisi selama 7 hari kalender sejak tanggal publikasi. Hari publikasi dihitung sebagai hari pertama masa transisi. Selama masa transisi, ketentuan sebelumnya tetap berlaku; ketentuan baru mulai berlaku pada hari ke-8, yaitu tanggal efektif yang diumumkan.
 4. Perubahan kecil, seperti perbaikan salah ketik, penyesuaian kalimat, atau penjelasan tambahan yang tidak mengubah hak dan kewajiban pelanggan, cukup diumumkan melalui halaman S&K dan daftar perubahan. Perubahan kecil tidak memerlukan pemberitahuan langsung kepada pelanggan.
 5. Perubahan besar, seperti perubahan harga, hak pengembalian dana, pengurangan cakupan layanan, atau perubahan lain yang berdampak pada hak atau kewajiban pelanggan, wajib diberitahukan langsung kepada pelanggan yang terdampak melalui WhatsApp.
