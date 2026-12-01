@@ -53,4 +53,4 @@ Setiap perubahan memiliki masa transisi selama 7 hari kalender sejak tanggal pub
 - Memudahkan pelanggan mengetahui ketentuan terbaru.
 - Menghindari penampilan seluruh dokumen lama yang tidak diperlukan.
 
-Status: Rancangan kebijakan telah disepakati. Implementasi repository belum dilakukan.
+Status: Implementasi repository selesai pada 1 Desember 2026. persetujuan.md mencantumkan tanggal publikasi dan tanggal efektif setiap pembaruan; daftar-perubahan-S&K.html merangkum pembaruan bagian 24 (26 November 2026; efektif 3 Desember 2026) dan bagian 11 (1 Desember 2026; efektif 8 Desember 2026). Pemberitahuan langsung dan persetujuan pelanggan terdampak untuk penerapan perubahan besar pada layanan berjalan tetap merupakan tindakan operasional manual; repository ini tidak menyatakan bahwa pemberitahuan telah dikirim atau persetujuan telah diperoleh.

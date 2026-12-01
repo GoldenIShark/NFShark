@@ -27,12 +27,12 @@ Dokumen ini mencatat rincian operasional yang belum memiliki keputusan final ata
 - Keputusan final (2026-11-28): publikasi website pelanggan sebagai portofolio tidak dilakukan secara otomatis. Pelanggan memberi izin secara terpisah untuk tampilan website melalui iframe, nama proyek atau bisnis, dan tautan website publik. Komponen yang tidak diizinkan tidak boleh dipublikasikan.
 - Persetujuan awal dicatat melalui Brief. Setelah website selesai, NFShark mengingatkan pelanggan untuk meninjau kembali pilihan; pelanggan dapat mengubah izin atau meminta penghapusan portofolio yang sudah dipublikasikan.
 - Jika website tidak mendukung iframe, NFShark harus meminta persetujuan untuk alternatif pratinjau.
-- Tindak lanjut formal: bagian 11 pada `persetujuan.md` masih menyatakan publikasi tidak memerlukan persetujuan tambahan. Selaraskan melalui proses pembaruan S&K dan dokumentasi perubahan yang berlaku; jangan mengubahnya diam-diam.
+- Tindak lanjut formal (selesai 2026-12-01): bagian 11 pada `persetujuan.md` telah diselaraskan melalui pembaruan yang dipublikasikan 1 Desember 2026 dan dijadwalkan efektif 8 Desember 2026. Ringkasan tercatat pada `daftar-perubahan-S&K.html`. Untuk layanan berjalan, pemberitahuan langsung melalui WhatsApp dan persetujuan pelanggan tetap harus dipenuhi sebelum perubahan diterapkan; pengiriman pemberitahuan dan penerimaan persetujuan tidak dicatat oleh perubahan website ini.
 
 ## 5. Perubahan Syarat dan Ketentuan
 
-- Tentukan cara dan waktu pemberitahuan perubahan kepada pelanggan.
-- Pastikan perubahan material pada proyek berjalan hanya diterapkan setelah dikomunikasikan dan disepakati.
+- Mekanisme pemberitahuan ditetapkan: perubahan kecil diumumkan melalui halaman S&K dan daftar perubahan; perubahan besar diberitahukan langsung kepada pelanggan terdampak melalui WhatsApp.
+- Perubahan besar yang memengaruhi hak atau kewajiban pada layanan berjalan hanya diterapkan setelah pelanggan memberikan persetujuan; sampai persetujuan diperoleh, kesepakatan sebelumnya tetap berlaku.
 - Tentukan cara menyimpan atau merujuk versi ketentuan yang disetujui pelanggan.
 
 ## 6. Identitas dan saluran komunikasi

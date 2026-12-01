@@ -281,22 +281,24 @@
         {
           "id": "FIT-026",
           "title": "Penyajian Syarat dan Ketentuan untuk pelanggan dan AI",
-          "description": "persetujuan.md menjadi sumber isi tunggal. Proses build menghasilkan isi Markdown sebagai HTML semantik langsung pada persetujuan.html dan rute /persetujuan/ tanpa fetch runtime, serta menerbitkan salinan Markdown pada root publik untuk pemrosesan crawler dan sistem AI.",
-          "benefit": "Pelanggan dapat membaca seluruh ketentuan tanpa JavaScript, sementara crawler dan sistem AI dapat mengambil representasi Markdown dengan isi yang sama.",
+          "description": "persetujuan.md menjadi sumber isi tunggal S&K yang dirender ke HTML saat build dan diterbitkan sebagai Markdown publik. Halaman terpisah /daftar-perubahan-s-k/ menampilkan tanggal publikasi, tanggal efektif, dan ringkasan bagian yang diperbarui tanpa menampilkan seluruh isi ketentuan lama.",
+          "benefit": "Pelanggan dapat membaca ketentuan layanan terkini dan menelusuri ringkasan perubahan beserta tanggal efektifnya.",
           "priority": "Sedang",
-          "status": "Tersedia di source; build dan deployment workflow terverifikasi, URL live belum diverifikasi langsung",
+          "status": "Tersedia di source; build, paket deployment, dan deployment GitHub Pages terverifikasi; akses live belum diverifikasi langsung",
           "files": [
             ".github/scripts/render_agreement.py",
             ".github/scripts/prepare_pages.py",
+            ".github/scripts/check_site_integrity.py",
             ".github/workflows/nfshark-automation.yml",
             "requirements-build.txt",
             "persetujuan.html",
             "persetujuan.md",
+            "daftar-perubahan-S&K.html",
             "llms.txt",
             "robots.txt",
             "sitemap.txt"
           ],
-          "testNotes": "Workflow run 45303899478 lulus pada Quality Check, Website & Deployment Package Test, dan Deploy to GitHub Pages. Build memeriksa kesamaan teks Markdown dan HTML, salinan Markdown identik pada paket publik, keberadaan kedua rute HTML, referensi llms.txt, serta pengecualian Markdown dari sitemap. robots.txt tetap menggunakan User-agent: * dan Allow: /. URL live belum dapat diperiksa langsung pada sesi ini; status indeks Google dan pemakaian oleh Gemini tidak diverifikasi."
+          "testNotes": "GitHub Actions run #46552478323 lulus pada Quality Check, Website & Deployment Package Test, dan Deploy to GitHub Pages. Build memverifikasi rute /daftar-perubahan-s-k/, judul dan tanggal pembaruan 26 November serta 1 Desember 2026, referensi lokal, llms.txt, dan sitemap.txt. URL live dan tampilan browser tidak dapat diverifikasi langsung pada pelaksanaan ini. Pemberitahuan pelanggan terdampak dan persetujuan untuk layanan berjalan tetap manual."
         },
         {
           "id": "FIT-027",
