@@ -5,7 +5,7 @@ Daftar ini menjadi sumber pemilihan pekerjaan implementasi harian untuk mengikut
 ## Belum Dikerjakan
 
 
-- [ ] **Tugas 7 — [Sedang, DITUNDA] Implementasi navigasi Jelajahi pada halaman studio.** Ditunda sementara atas keputusan pemilik pada 2026-12-03. Jangan pilih Tugas 7 sebagai pekerjaan harian dan jangan jadikan tugas ini penghambat Tugas 9, 12, atau 11 selama antrean khusus pemilik masih berlaku. Tugas ini tetap tercatat belum selesai dan dapat diaktifkan kembali setelah ada keputusan pemilik.
+- [ ] **Tugas 7 — [Sedang] [DITUNDA] Implementasi navigasi Jelajahi pada halaman studio.** Ditunda sementara atas keputusan pemilik pada 2026-12-03. Jangan pilih Tugas 7 sebagai pekerjaan harian dan jangan jadikan tugas ini penghambat Tugas 9, 12, atau 11 selama antrean khusus pemilik masih berlaku. Tugas ini tetap tercatat belum selesai dan dapat diaktifkan kembali setelah ada keputusan pemilik.
   Spesifikasi: [Rancangan dan Arahan Navigasi Jelajahi NFShark.md](./Rancangan%20dan%20Arahan%20Navigasi%20Jelajahi%20NFShark.md)
   Catatan implementasi dan audit: implementasi source awal tersedia, tetapi audit pada branch main tanggal 2026-12-03 menemukan tombol **Tampilan semua** tidak tersedia, hook HTML yang dibutuhkan tidak ada, dan explore-navigation.js tidak dimuat oleh homepage. Enam tautan dan target lokal dinyatakan sesuai berdasarkan pemeriksaan source. Pengujian runtime tujuh viewport dan interaksi browser belum dilakukan. Karena pemilik memutuskan menunda Tugas 7, kekurangan ini dicatat untuk saat tugas diaktifkan kembali dan tidak boleh diperbaiki sebagai bagian dari Tugas 9, 12, atau 11 kecuali pemilik memberi instruksi baru.
 
