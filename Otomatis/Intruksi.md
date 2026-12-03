@@ -14,8 +14,10 @@ Setiap tugas menggunakan salah satu dari tiga tingkat berikut. Tingkat ini menen
 
 ### Aturan penentuan tingkat dan pemilihan
 - Setiap tugas di `kerjaan.md` wajib mencantumkan satu tingkat: **Biasa**, **Sedang**, atau **Prioritas**.
-- Pilih satu tugas siap dengan urutan tingkat **Prioritas → Sedang → Biasa**.
-- Tugas yang belum memenuhi dependensi, menunggu keputusan pemilik, atau tidak dapat diverifikasi tidak dianggap siap; jangan memaksakan pengerjaannya.
+- Pilih satu tugas siap dengan urutan tingkat **Prioritas → Sedang → Biasa**, kecuali terdapat antrean atau urutan khusus yang secara eksplisit ditetapkan pemilik di `kerjaan.md`; keputusan pemilik tersebut harus diikuti.
+- Tugas yang belum memenuhi dependensi, berstatus ditunda, menunggu keputusan pemilik, atau tidak dapat diverifikasi tidak dianggap siap; jangan memaksakan pengerjaannya.
+- Tugas berstatus **DITUNDA** tidak boleh dipilih otomatis dan tidak boleh dianggap menghambat tugas lain apabila pemilik secara eksplisit mengizinkan pekerjaan lanjutan tanpa menunggu tugas tersebut.
+- Jika pemilik menetapkan urutan khusus (misalnya Tugas A → Tugas B → Tugas C), ikuti urutan itu meskipun tingkat prioritas tugas berikutnya lebih tinggi. Urutan khusus berlaku sampai selesai atau diubah oleh pemilik.
 - Jika beberapa tugas dalam tingkat yang sama siap, pilih berdasarkan dependensi, dampak terhadap pelanggan/website, dan urutan antrean. Jangan mengabaikan tugas yang lebih awal tanpa alasan yang dicatat.
 - Tingkat dapat diubah hanya jika ruang lingkup atau risiko tugas berubah; catat alasan perubahan pada daftar tugas.
 - Tingkat pengerjaan bukan izin untuk memperluas ruang lingkup. Batas satu tugas per hari tetap berlaku.
@@ -36,6 +38,14 @@ Setiap tugas menggunakan salah satu dari tiga tingkat berikut. Tingkat ini menen
 8. Uji atau verifikasi hasil sesuai jenis perubahan. Jika tugas tidak dapat diselesaikan karena informasi, akses, atau keputusan penting belum tersedia, jangan menebak dan jangan tandai selesai.
 9. Setelah berhasil, pindahkan tugas dari **Belum Dikerjakan** ke **Sudah Dikerjakan** di `kerjaan.md`. Tambahkan ringkasan hasil dan tanggal penyelesaian. Catat file yang diubah, dibuat, atau dihapus sesuai aturan dokumentasi repository.
 10. Kirim laporan di chat setelah pekerjaan selesai. Laporan harus menyebut tugas, hasil, verifikasi, dan daftar file yang diubah/dibuat/dihapus.
+
+## Pengarsipan dokumen tugas selesai
+- Folder arsip resmi: `Otomatis/tugas selesai/`.
+- Setiap tugas yang telah selesai dan diverifikasi harus diarsipkan dengan memindahkan dokumen Markdown yang khusus terkait tugas tersebut ke folder ini.
+- Jangan memindahkan `Intruksi.md`, `kerjaan.md`, checklist audit mingguan, dokumen kebijakan bersama yang masih menjadi acuan aktif, atau spesifikasi yang masih dirujuk oleh tugas yang belum selesai/ditunda.
+- Jika satu dokumen dipakai oleh beberapa tugas atau masih menjadi acuan pekerjaan aktif, biarkan di lokasi semula sampai seluruh tugas yang bergantung padanya selesai; setelah itu arsipkan dan perbarui semua rujukannya.
+- Jangan menghapus dokumen saat mengarsipkan. Gunakan pemindahan/rename di Git sehingga riwayat tetap terlacak. Jangan mengarsipkan dokumen hanya karena implementasi sebagian telah dibuat; status tugas harus sudah **Sudah Dikerjakan** dan hasilnya terverifikasi.
+- Catat nama dokumen yang dipindahkan pada ringkasan penyelesaian tugas. Jika tidak ada dokumen khusus yang aman dipindahkan, jelaskan alasannya dan jangan memindahkan dokumen bersama.
 
 ## Jika tidak ada tugas
 Jika bagian **Belum Dikerjakan** kosong:
