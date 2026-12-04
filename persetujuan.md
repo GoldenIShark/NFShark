@@ -2,14 +2,16 @@
 
 **Website:** https://nfshark.web.id  
 **Tanggal berlaku ketentuan dasar:** 1 November 2026  
-**Terakhir diperbarui:** 1 Desember 2026  
+**Terakhir diperbarui:** 4 Desember 2026  
+**Tanggal publikasi pembaruan bagian 6:** 4 Desember 2026  
+**Tanggal efektif pembaruan bagian 6:** 11 Desember 2026  
 **Tanggal publikasi pembaruan bagian 24:** 26 November 2026  
 **Tanggal efektif pembaruan bagian 24:** 3 Desember 2026  
 **Tanggal publikasi pembaruan bagian 11:** 1 Desember 2026  
 **Tanggal efektif pembaruan bagian 11:** 8 Desember 2026  
 **Daftar perubahan:** [Lihat daftar perubahan S&K](https://nfshark.web.id/daftar-perubahan-s-k/)
 
-*Pembaruan bagian 24 dipublikasikan pada 26 November 2026 dan berlaku mulai 3 Desember 2026. Pembaruan bagian 11 dipublikasikan pada 1 Desember 2026 dan dijadwalkan berlaku mulai 8 Desember 2026. Setiap pembaruan mengikuti tanggal efektif masing-masing. Untuk perubahan besar yang berdampak pada layanan berjalan, penerapan tetap memerlukan pemberitahuan langsung dan persetujuan pelanggan sesuai Bagian 24.*
+*Pembaruan bagian 24 dipublikasikan pada 26 November 2026 dan berlaku mulai 3 Desember 2026. Pembaruan bagian 11 dipublikasikan pada 1 Desember 2026 dan dijadwalkan berlaku mulai 8 Desember 2026. Pembaruan bagian 6 dipublikasikan pada 4 Desember 2026 dan dijadwalkan berlaku mulai 11 Desember 2026. Setiap pembaruan mengikuti tanggal efektif masing-masing. Untuk perubahan besar yang berdampak pada layanan berjalan, penerapan tetap memerlukan pemberitahuan langsung dan persetujuan pelanggan sesuai Bagian 24.*
 
 ## 1. Ketentuan Umum
 
@@ -57,15 +59,27 @@
 ## 6. Pembatalan Pesanan dan Pengembalian Dana
 
 1. Pelanggan dapat mengajukan pembatalan pesanan dengan menyampaikan pemberitahuan kepada NFShark melalui WhatsApp.
-2. Jika pembatalan dilakukan setelah pengerjaan dimulai, pengembalian dana dihitung dengan mempertimbangkan:
-   - Persentase progres pekerjaan yang telah diselesaikan.
-   - Nilai pekerjaan yang telah dilakukan.
-   - Biaya tambahan atau pengeluaran pihak ketiga yang telah dikeluarkan untuk proyek tersebut.
-3. Dana yang dikembalikan merupakan sisa pembayaran setelah dikurangi nilai pekerjaan yang telah dilakukan dan pengeluaran yang dapat dibuktikan.
-4. NFShark akan memberikan perhitungan pengembalian dana secara jelas kepada pelanggan.
-5. Jika pembatalan dilakukan sebelum pengerjaan dimulai, pengembalian dana mempertimbangkan biaya yang sudah terlanjur dikeluarkan dan tidak dapat dikembalikan.
-6. Ketentuan pengembalian dana juga berlaku dengan mempertimbangkan penyebab penghentian proyek dan kesepakatan kedua belah pihak.
-7. Pengembalian dana tidak menghapus kewajiban pembayaran atas pekerjaan yang telah diselesaikan atau biaya yang telah disepakati.
+2. Pelanggan juga dapat mengajukan pengembalian dana apabila website yang dikerjakan tidak sesuai dengan kesepakatan.
+3. Jika website tidak sesuai kesepakatan, pelanggan dapat memilih untuk meminta revisi terlebih dahulu atau langsung mengajukan refund tanpa harus melalui proses revisi.
+4. Pengembalian dana dihitung berdasarkan total dana yang telah diterima NFShark (D) dan persentase progres pengerjaan yang benar-benar telah diselesaikan (P), dengan P dinyatakan dalam persen dari 0 sampai 100.
+5. Rumus pengembalian dana:
+   - Jika P ≥ 50%: **Refund = D × (1 − P/100) + D × 6%.**
+   - Jika P < 50%: **Refund = D × (1 − P/100).**
+6. Tambahan 6% pada progres 50% atau lebih dihitung dari seluruh dana masuk (D), bukan dari sisa dana. Tambahan ini tetap diberikan pada progres 100%. Pada progres di bawah 50%, tidak ada tambahan 6%.
+7. Tahapan progres sebagai acuan akumulasi:
+   - Diskusi: progres tambahan 5%, akumulasi 5%.
+   - Pratinjau Awal: progres tambahan 35%, akumulasi 40%.
+   - Finalisasi desain: progres tambahan 20%, akumulasi 60%.
+   - Pengembangan teknis: progres tambahan 20%, akumulasi 80%.
+   - Pengujian dan pemeriksaan: progres tambahan 10%, akumulasi 90%.
+   - Penyerahan website: progres tambahan 10%, akumulasi 100%.
+8. Progres yang digunakan harus mencerminkan pekerjaan yang benar-benar telah dilakukan, bukan sekadar tahapan yang direncanakan.
+9. Contoh untuk dana masuk Rp300.000:
+   - Progres 30%: Rp300.000 × (1 − 30/100) = **Rp210.000**.
+   - Progres 50%: Rp300.000 × (1 − 50/100) + Rp18.000 = **Rp168.000**.
+   - Progres 100%: Rp300.000 × (1 − 100/100) + Rp18.000 = **Rp18.000**.
+10. Pengembalian dana ditargetkan diproses kurang lebih 1 hari.
+11. NFShark memberikan penjelasan mengenai dasar perhitungan refund kepada pelanggan.
 
 ## 7. Revisi dan Perubahan Pekerjaan
 
