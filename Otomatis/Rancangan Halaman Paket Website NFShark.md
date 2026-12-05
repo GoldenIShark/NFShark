@@ -1,7 +1,7 @@
 # Rancangan Halaman Harga Paket Pembuatan Website NFShark
 
 ## Status dan ketergantungan
-Dokumen ini adalah spesifikasi untuk tugas lanjutan setelah **Tugas 7 — Implementasi navigasi Jelajahi pada halaman studio** benar-benar selesai dan diverifikasi. Jangan mulai implementasi halaman ini sebelum Tugas 7 selesai. Tugas ini hanya disiapkan sebagai pekerjaan berikutnya.
+Dokumen ini adalah spesifikasi **Tugas 9**. Berdasarkan keputusan pemilik pada 2026-12-03, Tugas 9 dikerjakan setelah **Tugas 3 — Kebijakan Pengembalian Dana** selesai dan diverifikasi. **Tugas 7 — Implementasi navigasi Jelajahi** tetap ditunda dan bukan prasyarat Tugas 9.
 
 ## Nama paket dan sumber data
 - Nama paket yang berlaku adalah **Ringan, Populer, Premium, dan Custom**. Istilah Basic dan Popular merupakan nama lama dan tidak boleh dipakai untuk konten layanan aktif.
@@ -46,7 +46,7 @@ Memindahkan informasi Paket Website dari halaman studio/utama ke halaman HTML te
 - Pastikan semua tautan footer mengarah ke tujuan yang tersedia dan benar.
 
 ## Arahan implementasi
-1. Setelah Tugas 7 selesai, baca instruksi repository dan periksa hasil implementasi navigasi serta section/tabel paket yang masih berada di homepage. Pemindahan section ke halaman baru merupakan bagian dari Tugas 9 ini.
+1. Setelah Tugas 3 selesai dan diverifikasi, baca instruksi repository dan periksa hasil implementasi navigasi serta section/tabel paket yang masih berada di homepage. Pemindahan section ke halaman baru merupakan bagian dari Tugas 9 ini.
 2. Tentukan nama dan lokasi file HTML baru mengikuti konvensi repository; jangan membuat path sebelum memeriksa struktur aktual.
 3. Gunakan CSS umum NFShark dan stylesheet halaman khusus hanya untuk kebutuhan yang belum tercakup oleh gaya umum.
 4. Hindari menyalin tabel atau data paket secara manual jika dapat menggunakan sumber data/komponen yang sama. Pastikan hanya ada satu sumber data paket yang dipelihara.
@@ -67,7 +67,7 @@ Memindahkan informasi Paket Website dari halaman studio/utama ke halaman HTML te
 - Setelah halaman baru siap, ganti tautan sementara Paket Website dari anchor homepage `#pricing` dengan URL aktual halaman Paket Website.
 
 ## Batasan
-- Tugas ini baru boleh dikerjakan setelah Tugas 7 selesai.
+- Tugas ini dikerjakan setelah Tugas 3 selesai dan diverifikasi. Tugas 7 bukan prasyarat.
 - Pertahankan isi dan bentuk tabel paket; jangan melakukan redesign.
 - Jangan mengubah substansi paket atau kebijakan layanan tanpa persetujuan terpisah.
 - Catat semua file yang diubah dan hasil verifikasi sesuai prosedur `Otomatis/Intruksi.md`.
