@@ -45,7 +45,7 @@ Sebelum pekerjaan teknis atau desain dimulai, pilih skill yang sesuai dari `Tool
 - Status, diff, perubahan, dan pelaporan Git/GitHub: ikuti prosedur pada `AGENTS.md`; tidak ada skill github-management khusus.
 - Audit berkala, bug yang sudah ada, refactor bertahap, atau konsistensi jangka panjang: `website-maintenance`.
 
-Untuk fitur lintas bidang, gunakan kombinasi sekecil mungkin—contohnya `website-planning` sebelum `frontend-development`, kemudian `responsive-web` dan `website-testing` untuk perubahan antarmuka. Jangan mengklaim telah membaca atau mengikuti skill yang tidak diperiksa.
+Untuk fitur lintas bidang, gunakan kombinasi sekecil mungkin—contohnya `website-planning` sebelum `frontend-design`, kemudian `responsive-web` dan `website-testing` untuk perubahan antarmuka. Jangan mengklaim telah membaca atau mengikuti skill yang tidak diperiksa.
 
 ## Alur pengerjaan
 1. Ringkas kebutuhan, target pengguna, hasil yang diharapkan, area file, serta hal yang belum diketahui. Sampaikan hipotesis kerja singkat dan pemeriksaan yang dapat membantahnya.
