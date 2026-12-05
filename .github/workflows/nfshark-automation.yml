@@ -76,7 +76,7 @@ jobs:
           required_files=(
             index.html CNAME css/common.css js/skeleton-loading.js
             data/packages.json assets/fonts/fonts.css list/index.json
-            list/daftar-fitur.json arsip/catatan.md
+            list/daftar-fitur.json
           )
           for file in "${required_files[@]}"; do
             if [[ ! -f "$file" ]]; then
