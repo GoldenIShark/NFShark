@@ -94,7 +94,7 @@ Untuk pekerjaan besar, buat urutan dependensi. Contoh: analisis kebutuhan → sp
 
 ## 4. Skill dan konteks
 
-- Pilih skill dari `Tools/skills/` berdasarkan kebutuhan tugas. Skill UX yang tersedia mencakup `website-structure`, `ux-forms`, `ux-research`, dan `ux-usability`; gunakan hanya jika sesuai dengan pekerjaan yang direncanakan.
+- Pilih skill yang benar-benar tersedia pada indeks `Tools/skills/`. Untuk perencanaan struktur dan kebutuhan gunakan `website-planning`; untuk pola UI/UX gunakan `ui-ux-pro-max`; untuk implementasi gunakan `frontend-design`; untuk aksesibilitas gunakan `seo-accessibility`; untuk validasi gunakan `website-testing`. Tidak tersedia skill khusus bernama `website-structure`, `ux-forms`, `ux-research`, atau `ux-usability`.
 - Cantumkan path skill yang harus dibaca oleh agent pelaksana, misalnya `Tools/skills/human-ui-design/SKILL.md`.
 - Pastikan path benar-benar ada jika dapat diperiksa.
 - Jangan meminta semua skill dibaca tanpa alasan.
