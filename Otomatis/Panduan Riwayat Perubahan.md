@@ -51,4 +51,4 @@ File `riwayat-perubahan.jsonl` adalah indeks ringkas konteks perubahan agar AI/a
 - `Otomatis/riwayat-perubahan.jsonl`: log aktif ringkas untuk AI/agents.
 - Git: riwayat lengkap perubahan kode dan diff.
 - `list/`: inventaris kondisi fitur, masalah, dan rencana; hanya diperbarui saat data inventaris benar-benar berubah.
-- `arsip/catatan.md` dan `arsip/catatan-vN.md`: arsip riwayat dengan format lama. Pertahankan sebagai arsip, jangan tambahkan entri baru.
+- Catatan format lama telah dipensiunkan dan tidak lagi disimpan di repository.
