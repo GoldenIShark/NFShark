@@ -21,7 +21,7 @@ Field `priceNote` pada `data/packages.json` digunakan bersama oleh website dan e
 
 ## Langganan website ditunda
 
-Dokumen `layanan/langganan-website.json` belum diterbitkan. Tugas 12 pada `Otomatis/kerjaan.md` masih bergantung pada penyelesaian Tugas 7 dan Tugas 9. Karena itu tarif langganan tidak dimasukkan ke manifest sampai tugas dan verifikasi prasyarat selesai. Jangan menyimpulkan bahwa file langganan tersedia atau membuat tarif baru di luar keputusan pada daftar pekerjaan.
+Dokumen `layanan/langganan-website.json` belum diterbitkan. Tugas 12 pada `Otomatis/kerjaan.md` dikerjakan setelah Tugas 9 selesai dan diverifikasi. Tugas 7 masih ditunda dan bukan prasyarat Tugas 12. Karena itu tarif langganan tidak dimasukkan ke manifest sampai halaman/data langganan tersedia dan diverifikasi. Jangan menyimpulkan bahwa file langganan tersedia atau membuat tarif baru di luar keputusan pada daftar pekerjaan.
 
 ## Manifest dan versi sumber
 
