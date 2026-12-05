@@ -46,7 +46,6 @@ Struktur berikut adalah arah awal, bukan alasan untuk memaksakan pemindahan sebe
 ├── assets/                    # gambar, font, ikon, dan aset bersama
 ├── data/                      # sumber data bersama yang dipakai lintas halaman
 ├── portofolio/                # proyek/website contoh; dikelola terpisah
-├── history/                   # arsip versi lama; tidak dimigrasikan
 └── Otomatis/
 ```
 
