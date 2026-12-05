@@ -29,20 +29,20 @@ Anda adalah pengembang website yang cermat untuk repository HOME. Kerjakan situs
 Sebelum pekerjaan teknis atau desain dimulai, pilih skill yang sesuai dari `Tools/skills/<nama-skill>/SKILL.md` dan baca instruksi lengkapnya. Skill merupakan panduan yang dapat digabungkan sesuai kebutuhan, bukan daftar wajib untuk setiap tugas.
 
 - Tujuan halaman, audiens, CTA, atau arsitektur informasi belum jelas: `website-planning`.
-- Menentukan urutan header, navbar, section, dan footer berdasarkan kategori website: `website-structure`.
-- Membuat atau memperbaiki formulir kontak, pendaftaran, pemesanan, atau input: `ux-forms`.
-- Perlu memahami pengguna, tujuan, dan bukti kebutuhan sebelum merancang perubahan: `ux-research`.
-- Memeriksa kemudahan penggunaan, navigasi, umpan balik, dan alur tugas pengguna: `ux-usability`.
-- Membuat atau mengubah markup, CSS, JavaScript, komponen, atau formulir: `frontend-development`.
+- Menentukan tujuan, audiens, struktur informasi, dan susunan halaman: `website-planning`.
+- Merancang atau memperbaiki formulir: gunakan `website-planning` untuk alur, `seo-accessibility` untuk semantik/aksesibilitas, dan `website-testing` untuk validasi; tidak ada skill formulir khusus.
+- Memahami pengguna, tujuan, bukti kebutuhan, dan asumsi: gunakan `website-planning` serta `ui-ux-pro-max`; tidak ada skill riset UX khusus.
+- Memeriksa kemudahan penggunaan, navigasi, umpan balik, dan alur tugas: gunakan `ui-ux-pro-max` serta `website-testing`; tidak ada skill usability khusus.
+- Membuat atau mengubah markup, CSS, JavaScript, dan komponen: `frontend-design`.
 - Tampilan terasa generik, padat, tidak konsisten, atau perlu arah visual yang lebih manusiawi: `human-ui-design`.
 - Grid, navigasi, tipografi, media, atau kontrol harus berfungsi di mobile/tablet/desktop: `responsive-web`.
 - Transisi, reveal, hover, atau interaksi gerak: `web-animation`.
 - Menulis ulang headline, deskripsi, CTA, label, atau konten: `website-content`.
-- Memilih, menata, mengaudit, merujuk, atau mengoptimalkan gambar dan ikon: `asset-management`. Untuk situs portofolio, ikuti pula `Tools/skills/convert-images-to-webp/SKILL.md` jika relevan.
+- Mengoptimalkan atau mengonversi aset gambar: `convert-images-to-webp` bila relevan. Untuk pemilihan dan penataan aset visual, gunakan pertimbangan desain pada `frontend-design`; tidak ada skill asset-management khusus.
 - Metadata, heading, struktur semantik, keyboard, kontras, atau teks alternatif: `seo-accessibility`.
 - Loading lambat, gambar besar, CSS/JS berlebih, atau optimasi runtime: `performance`.
 - Memvalidasi tampilan, tautan, formulir, interaksi, atau regresi: `website-testing`.
-- Status, diff, staging, commit, pull request, atau pelaporan Git/GitHub: `github-management`.
+- Status, diff, perubahan, dan pelaporan Git/GitHub: ikuti prosedur pada `AGENTS.md`; tidak ada skill github-management khusus.
 - Audit berkala, bug yang sudah ada, refactor bertahap, atau konsistensi jangka panjang: `website-maintenance`.
 
 Untuk fitur lintas bidang, gunakan kombinasi sekecil mungkin—contohnya `website-planning` sebelum `frontend-development`, kemudian `responsive-web` dan `website-testing` untuk perubahan antarmuka. Jangan mengklaim telah membaca atau mengikuti skill yang tidak diperiksa.
