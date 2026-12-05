@@ -88,16 +88,16 @@ Jika pelanggan telah memilih paket, perlakukan itu sebagai preferensi awal. Band
 Gunakan hanya skill yang relevan dan periksa file skill yang benar-benar ada sebelum menyebutnya sebagai panduan yang telah digunakan.
 
 - `website-planning`: tujuan, audiens, struktur, alur halaman, CTA, dan ruang lingkup.
-- `website-structure`: urutan header, navbar, section, dan footer berdasarkan kategori website.
-- `ux-research`: memahami pengguna, tujuan, data yang tersedia, asumsi, dan pertanyaan yang belum terjawab.
-- `ux-usability`: memeriksa alur tugas, navigasi, kejelasan tindakan, umpan balik, dan pemulihan dari kesalahan.
-- `ux-forms`: merencanakan formulir yang mudah diisi, validasi, status pengiriman, dan aksesibilitas formulir.
+- `website-planning`: tujuan, audiens, arsitektur informasi, dan struktur halaman.
+- `ui-ux-pro-max`: referensi pola UI/UX untuk menilai kebutuhan pengguna dan pilihan desain.
+- `website-testing`: memeriksa alur, navigasi, interaksi, dan kemudahan penggunaan setelah implementasi.
+- Untuk kebutuhan formulir, gunakan `website-planning`, `seo-accessibility`, dan `website-testing`; tidak ada skill formulir khusus.
 - `human-ui-design`: arah visual, karakter desain, konsistensi, dan penghindaran tampilan generik.
 - `website-content`: pesan utama, konten, CTA, label, dan kebutuhan materi.
-- `frontend-development`: kelayakan teknis implementasi front-end.
+- `frontend-design`: kelayakan teknis dan implementasi antarmuka front-end.
 - `responsive-web`: perilaku layout pada mobile, tablet, dan desktop.
 - `web-animation`: kebutuhan animasi dan batas penggunaannya.
-- `asset-management`: kebutuhan logo, gambar, ikon, dan aset lain.
+- `convert-images-to-webp`: optimasi/konversi gambar bila relevan; pemilihan aset visual mengikuti panduan `frontend-design`. Tidak ada skill asset-management khusus.
 - `seo-accessibility`: semantik, aksesibilitas, dan metadata.
 - `performance`: target performa dan batas penggunaan aset/dekorasi.
 - `website-testing`: rencana pemeriksaan dan kriteria penerimaan.
