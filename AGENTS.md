@@ -85,13 +85,13 @@ Jangan menyatakan pengujian berhasil apabila pengujian tersebut belum benar-bena
 
 ## Riwayat perubahan (JSONL)
 
-- Sumber ringkasan perubahan adalah `history/changes.jsonl`. Baca `history/README.md` untuk skema dan aturan lengkap.
+- Sumber ringkasan perubahan adalah `Otomatis/riwayat-perubahan.jsonl`. Baca `Otomatis/Panduan Riwayat Perubahan.md` untuk skema dan aturan lengkap.
 - Sebelum pekerjaan yang berpotensi mengubah file, baca panduan lalu telusuri entri terbaru dan cari entri yang terkait dengan file/fitur sasaran. Tidak perlu membaca seluruh log: gunakan 20 entri terakhir dan pencarian berdasarkan path, ID, atau kata kunci bila tersedia.
 - Setelah satu tugas/perubahan logis selesai, tambahkan **tepat satu baris JSON valid** untuk satu rangkaian perubahan tersebut. Satu baris dapat mencantumkan beberapa file yang berubah dalam tugas yang sama. Jangan membuat satu baris per file dan jangan memecah satu tugas menjadi banyak entri.
 - Catat hanya perubahan yang benar-benar terjadi. Kelompokkan path ke `added`, `modified`, `deleted`, dan `renamed`; sertakan ringkasan, dampak, dan status verifikasi singkat. Jangan menyimpan dump diff, seluruh isi file, atau daftar command yang panjang.
 - Jangan membuat log untuk tugas read-only atau jika tidak ada file yang berubah. Jangan mencatat rencana sebagai implementasi.
 - Git commit/diff tetap menjadi sumber kebenaran untuk detail teknis. Jangan menyalin seluruh diff ke JSONL. Jika SHA commit tersedia, cantumkan; jika tidak, hilangkan.
-- `arsip/catatan.md` dan `arsip/catatan-vN.md` adalah arsip format lama. Pertahankan sebagai riwayat lama; jangan menambahkan entri baru ke sana.
+- Catatan format lama pada direktori `arsip/` telah dipensiunkan dan tidak digunakan sebagai sumber instruksi aktif.
 
 ## Sinkronisasi inventaris `list/`
 
@@ -108,7 +108,7 @@ Setiap laporan setelah perubahan wajib memisahkan file yang **ditambahkan**, **d
 
 ## 11. Pemeriksaan Read-Only
 
-- Jika tugas hanya meminta pemeriksaan, pembacaan, pencarian, audit struktur, atau penelusuran isi file dan **tidak ada file yang ditambah, diubah, atau dihapus**, agent tidak perlu menambahkan entri ke `history/changes.jsonl` atau memperbarui `list/`.
+- Jika tugas hanya meminta pemeriksaan, pembacaan, pencarian, audit struktur, atau penelusuran isi file dan **tidak ada file yang ditambah, diubah, atau dihapus**, agent tidak perlu menambahkan entri ke `Otomatis/riwayat-perubahan.jsonl` atau memperbarui `list/`.
 - Agent tetap wajib melaporkan area/file yang diperiksa, temuan, dan batas pemeriksaan secara akurat.
 - Jika selama tugas read-only ditemukan masalah, cukup laporkan temuannya; jangan mengubah file atau mencatatnya sebagai perubahan.
 - Jika tugas kemudian berlanjut menjadi perubahan file, tambahkan satu entri JSONL setelah perubahan selesai sesuai aturan riwayat di atas.
