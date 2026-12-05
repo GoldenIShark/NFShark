@@ -18,4 +18,4 @@ description: "Gunakan saat mendiagnosis atau mengoptimalkan waktu muat, gambar, 
 - Jangan menambahkan caching, CDN, bundler, kompresor, atau konfigurasi server yang tidak tersedia/diminta.
 
 ## Validasi
-Bandingkan ukuran aset dan hasil pengukuran sebelum/sesudah bila tersedia; cek kualitas visual, path, konsol, pemuatan konten utama, layout shift, dan perilaku pada jaringan/perangkat yang dapat diuji. Jangan melaporkan peningkatan kuantitatif tanpa data. Untuk konversi aset, ikuti `asset-management`; untuk animasi, gunakan `web-animation`.
+Bandingkan ukuran aset dan hasil pengukuran sebelum/sesudah bila tersedia; cek kualitas visual, path, konsol, pemuatan konten utama, layout shift, dan perilaku pada jaringan/perangkat yang dapat diuji. Jangan melaporkan peningkatan kuantitatif tanpa data. Untuk konversi gambar, ikuti `convert-images-to-webp` bila relevan; untuk pemilihan dan penataan aset visual, gunakan panduan `frontend-design`. untuk animasi, gunakan `web-animation`.
