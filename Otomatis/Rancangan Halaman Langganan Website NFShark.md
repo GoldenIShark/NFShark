@@ -110,7 +110,7 @@ Gunakan kalimat yang mudah dipahami dan tampilkan dekat informasi harga Custom:
 - Catat file dan hasil verifikasi di `Otomatis/kerjaan.md` setelah implementasi benar-benar selesai.
 
 ## Batasan
-- Jangan mulai implementasi sebelum Tugas 7 selesai dan diverifikasi.
+- Jangan mulai implementasi sebelum Tugas 9 selesai dan diverifikasi. Tugas 7 bukan prasyarat Tugas 12.
 - Gunakan halaman Paket Website Tugas 9 sebagai acuan header/footer setelah hasilnya tersedia.
 - Rencana tampilan ini adalah rancangan awal; peningkatan estetika berikutnya tidak boleh mengubah substansi kebijakan tanpa persetujuan.
 - Ikuti `AGENTS.md`, agent Website Developer, skills yang relevan, dan `Otomatis/Intruksi.md`.
