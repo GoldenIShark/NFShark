@@ -7,7 +7,7 @@ Menata repository agar halaman HTML aktif dan file pendukungnya tidak terus menu
 - Tugas ini baru boleh dimulai setelah halaman Paket Website dan Langganan Website benar-benar dibuat, diuji, dan tujuan tautannya sudah final.
 - Jangan memindahkan file saat Tugas 7, Tugas 9, atau pekerjaan pembuatan halaman Langganan masih mengandalkan path root yang sedang berubah.
 - Sebelum migrasi, audit seluruh HTML aktif, CSS, JavaScript, gambar/font, JSON, manifest, sitemap, robots, llms, workflow, dan tautan yang merujuk path lama.
-- Arsip `history/` dan setiap website proyek/portofolio klien tidak termasuk migrasi umum ini kecuali ada instruksi khusus.
+- Direktori `history/` telah dipensiunkan pada 2026-12-05 dan tidak termasuk struktur aktif. Jangan membuat ulang direktori tersebut saat migrasi.
 
 ## Bentuk struktur yang dituju
 Struktur berikut adalah arah awal, bukan alasan untuk memaksakan pemindahan sebelum audit dependensi:
@@ -76,12 +76,12 @@ Struktur berikut adalah arah awal, bukan alasan untuk memaksakan pemindahan sebe
 5. Perbarui referensi path dan konfigurasi yang terdampak.
 6. Jalankan build dan workflow, pemeriksaan tautan lokal, validasi aset, serta pengujian langsung setiap rute.
 7. Periksa tampilan dan fungsi pada HP, tablet, desktop, keyboard, serta reduced motion untuk halaman yang terdampak.
-8. Pastikan tidak ada file aktif tertinggal atau terduplikasi tanpa alasan. Pertahankan arsip dan proyek portofolio.
+8. Pastikan tidak ada file aktif tertinggal atau terduplikasi tanpa alasan. Pertahankan proyek portofolio yang masih aktif; direktori history/arsip lama tidak dipertahankan.
 9. Catat struktur akhir, peta URL, file yang dipindahkan, redirect/kompatibilitas, dan hasil verifikasi.
 
 ## Batasan
 - Website tetap statis/front-end; jangan menambahkan backend atau server.
 - Jangan mengubah desain, isi layanan, harga, atau kebijakan sebagai bagian dari migrasi direktori.
-- Jangan menghapus arsip atau file proyek portofolio.
+- Jangan menghapus file proyek portofolio tanpa instruksi pemilik.
 - Jangan memulai sebelum dependensi halaman Paket dan Langganan selesai.
 - Ikuti `Otomatis/Intruksi.md`; satu tugas implementasi per hari.
