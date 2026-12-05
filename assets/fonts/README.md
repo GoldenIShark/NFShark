@@ -51,7 +51,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-telma); }
 - Font teks umum tetap Times New Roman.
 - Rosaline hanya untuk aksen yang memang memerlukan gaya script.
 - UI teknis dapat memakai monospace.
-- Halaman lama di folder `history/` dikecualikan dari perubahan sistem tipografi.
 - Website demo di `portofolio/` dapat memiliki tipografi mandiri sesuai desain masing-masing dan tidak otomatis mengikuti sistem font halaman utama.
 
 ## Catatan lisensi
