@@ -22,4 +22,4 @@ Rancang antarmuka yang terasa dibuat untuk orang dan konteks nyata—bukan templ
 - Menyalin identitas situs lain atau menciptakan klaim visual/teks yang tidak didukung.
 
 ## Tinjauan
-Periksa apakah pengguna dapat segera memahami situs ini, menemukan konten terpenting, mengenali tindakan utama, serta membedakan keadaan interaktif. Tinjau keseluruhan halaman dan viewport kecil, bukan hanya satu komponen. Bila perbaikan membutuhkan markup atau CSS, gunakan `frontend-development`; untuk breakpoint, lanjutkan dengan `responsive-web`.
+Periksa apakah pengguna dapat segera memahami situs ini, menemukan konten terpenting, mengenali tindakan utama, serta membedakan keadaan interaktif. Tinjau keseluruhan halaman dan viewport kecil, bukan hanya satu komponen. Bila perbaikan membutuhkan markup atau CSS, gunakan `frontend-design`; untuk breakpoint, lanjutkan dengan `responsive-web`.
