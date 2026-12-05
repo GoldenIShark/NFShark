@@ -39,13 +39,11 @@ Setiap tugas menggunakan salah satu dari tiga tingkat berikut. Tingkat ini menen
 9. Setelah berhasil, pindahkan tugas dari **Belum Dikerjakan** ke **Sudah Dikerjakan** di `kerjaan.md`. Tambahkan ringkasan hasil dan tanggal penyelesaian. Catat file yang diubah, dibuat, atau dihapus sesuai aturan dokumentasi repository.
 10. Kirim laporan di chat setelah pekerjaan selesai. Laporan harus menyebut tugas, hasil, verifikasi, dan daftar file yang diubah/dibuat/dihapus.
 
-## Pengarsipan dokumen tugas selesai
-- Folder arsip resmi: `Otomatis/tugas selesai/`.
-- Setiap tugas yang telah selesai dan diverifikasi harus diarsipkan dengan memindahkan dokumen Markdown yang khusus terkait tugas tersebut ke folder ini.
-- Jangan memindahkan `Intruksi.md`, `kerjaan.md`, checklist audit mingguan, dokumen kebijakan bersama yang masih menjadi acuan aktif, atau spesifikasi yang masih dirujuk oleh tugas yang belum selesai/ditunda.
-- Jika satu dokumen dipakai oleh beberapa tugas atau masih menjadi acuan pekerjaan aktif, biarkan di lokasi semula sampai seluruh tugas yang bergantung padanya selesai; setelah itu arsipkan dan perbarui semua rujukannya.
-- Jangan menghapus dokumen saat mengarsipkan. Gunakan pemindahan/rename di Git sehingga riwayat tetap terlacak. Jangan mengarsipkan dokumen hanya karena implementasi sebagian telah dibuat; status tugas harus sudah **Sudah Dikerjakan** dan hasilnya terverifikasi.
-- Catat nama dokumen yang dipindahkan pada ringkasan penyelesaian tugas. Jika tidak ada dokumen khusus yang aman dipindahkan, jelaskan alasannya dan jangan memindahkan dokumen bersama.
+## Dokumentasi tugas selesai
+- Simpan ringkasan hasil, tanggal penyelesaian, dan rujukan implementasi tugas yang selesai langsung di bagian **Sudah Dikerjakan** pada `kerjaan.md`.
+- Jangan membuat direktori arsip tugas selesai atau memindahkan spesifikasi secara otomatis.
+- Pertahankan dokumen kebijakan dan spesifikasi bersama yang masih menjadi acuan tugas lain.
+- Jika pemilik secara khusus meminta pemindahan atau penghapusan dokumen, periksa seluruh referensi sebelum melakukannya dan selaraskan tautan yang terdampak.
 
 ## Jika tidak ada tugas
 Jika bagian **Belum Dikerjakan** kosong:
