@@ -1021,3 +1021,77 @@ section[id] {
   .explore-item:focus-visible { transform: none; }
   .explore-list { scroll-behavior: auto; }
 }
+
+
+/* Halaman Harga Paket Pembuatan Website */
+.package-page-header .studio-header-inner {
+  justify-content: flex-start;
+}
+
+.package-back-link {
+  min-height: 42px;
+  padding: 0.55rem 1rem;
+  text-decoration: none;
+}
+
+.pricing-intro-center h1,
+.pricing-intro-center h2 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  margin: 0 0 0.75rem;
+  color: var(--studio-dark-text);
+}
+
+.package-pricing-note {
+  margin: 1rem 0 0;
+  color: #6b7280;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.package-support-panel {
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--studio-cream-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--studio-dark-text);
+}
+
+.package-support-panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.package-support-panel p {
+  max-width: 680px;
+  margin: 0;
+  color: #4b5563;
+}
+
+.package-support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.package-support-links .btn-outline-editorial {
+  border-color: var(--studio-dark-border);
+  color: var(--studio-dark-text);
+}
+
+.package-support-links .btn-outline-editorial:hover,
+.package-support-links .btn-outline-editorial:focus-visible {
+  border-color: #0b3b30;
+  color: #0b3b30;
+}
+
+@media (max-width: 767px) {
+  .package-support-links {
+    flex-direction: column;
+  }
+
+  .package-support-links .btn {
+    width: 100%;
+  }
+}
