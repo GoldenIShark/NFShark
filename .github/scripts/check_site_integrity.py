@@ -26,6 +26,7 @@ CLEAN_ROUTES = {
 }
 REQUIRED_FILES = (
     "index.html",
+    "paket.html",
     "CNAME",
     "css/common.css",
     "js/skeleton-loading.js",
@@ -33,7 +34,6 @@ REQUIRED_FILES = (
     "assets/fonts/fonts.css",
     "list/index.json",
     "list/daftar-fitur.json",
-    "arsip/catatan.md",
 )
 
 
