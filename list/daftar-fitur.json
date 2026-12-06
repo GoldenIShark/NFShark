@@ -3,7 +3,7 @@
   "title": "Daftar Fitur",
   "category": "Pengembangan",
   "description": "Inventaris fitur berdasarkan source code yang diperiksa di repository pada 2026-10-10. Pemeriksaan source tidak berarti alur telah diuji langsung di browser.",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-06",
   "sections": [
     {
       "title": "Tersedia — keberadaan diperiksa di source",
@@ -11,12 +11,13 @@
         {
           "id": "FIT-001",
           "title": "Halaman utama dan bagian layanan",
-          "description": "Halaman utama memuat navigasi, hero, tentang NFShark, layanan, portofolio, keunggulan, tiga tahap pengerjaan (Diskusi, Pratinjau Awal, Finalisasi Desain), paket harga, CTA, dan footer dengan tautan WhatsApp Channel.",
+          "description": "Halaman utama memuat navigasi, hero, tentang NFShark, layanan, portofolio, keunggulan, tiga tahap pengerjaan (Diskusi, Pratinjau Awal, Finalisasi Desain), CTA, dan footer. Informasi paket tersedia pada halaman Harga Paket Pembuatan Website terpisah.",
           "benefit": "Memberi pengunjung ringkasan layanan dan jalur informasi.",
           "priority": "Tinggi",
           "status": "Tersedia di source",
           "files": [
             "index.html",
+            "paket.html",
             "css/style-studio.css"
           ],
           "testNotes": "Pemeriksaan source mengonfirmasi elemen tiga tahap pengerjaan menggunakan kelas tata letak yang sudah tersedia serta tautan WhatsApp Channel ditambahkan pada daftar kontak footer. CSS dan JavaScript tidak diubah. Uji browser/runtime belum dilakukan."
@@ -50,14 +51,15 @@
         },
         {
           "id": "FIT-004",
-          "title": "Data dan tampilan paket",
-          "description": "JavaScript pada homepage memuat data/packages.json dan merender tabel paket, harga, fitur, estimasi, masa pemeliharaan gratis, serta tautan pemesanan. Tampilan tabel diatur melalui css/style-studio.css dengan lebar minimum 1365px agar kolom mendapat ruang tanpa mengurangi proporsi kolom lain.",
+          "title": "Data paket dan halaman harga",
+          "description": "Halaman paket terpisah memuat tabel paket yang dirender dari data/packages.json oleh js/studio-packages.js. Homepage dan navigasi Jelajahi mengarahkan pengunjung ke halaman tersebut.",
           "benefit": "Menyajikan paket dan jalur pemesanan dari data terpisah.",
           "priority": "Tinggi",
           "status": "Tersedia di source",
           "files": [
             "data/packages.json",
             "js/studio-packages.js",
+            "paket.html",
             "index.html"
           ],
           "testNotes": "Sumber data paket terpusat di data/packages.json; perubahan nilai paket akan tercermin pada homepage setelah file JSON diperbarui. Uji runtime browser/deployment tetap diperlukan."
@@ -331,7 +333,7 @@
         {
           "id": "FIT-029",
           "title": "Navigasi Jelajahi pada hero NFShark Studio",
-          "description": "Panel hero menampilkan enam tujuan layanan dan informasi dengan ikon SVG lokal. Desktop menampilkan empat item utama dan kontrol Tampilan semua untuk membuka grid lengkap; mobile menampilkan deretan horizontal yang dapat digeser. Tautan Langganan Website sementara menuju FAQ Pemeliharaan dan Paket Website menuju section #pricing sampai halaman khusus Tugas 12 dan Tugas 9 tersedia.",
+          "description": "Panel hero menampilkan enam tujuan layanan dan informasi dengan ikon SVG lokal. Desktop menampilkan empat item utama dan kontrol Tampilan semua untuk membuka grid lengkap; mobile menampilkan deretan horizontal yang dapat digeser. Tautan Langganan Website sementara menuju FAQ Pemeliharaan dan Paket Website menuju halaman Harga Paket Pembuatan Website di /paket/; Langganan Website masih menuju FAQ Pemeliharaan sampai halaman Tugas 12 tersedia.",
           "benefit": "Memberi jalur ringkas untuk menemukan langganan, pemesanan, paket, FAQ, bantuan, dan Syarat & Ketentuan.",
           "priority": "Sedang",
           "status": "Tersedia di source; pengujian browser lintas viewport belum dilakukan",
@@ -342,6 +344,22 @@
             "assets/icons/explore/icons.svg"
           ],
           "testNotes": "Source memuat enam tautan ke file/anchor yang sudah diverifikasi, state aria-expanded pada tombol grid, scroll horizontal native pada mobile, serta aturan prefers-reduced-motion. Pemeriksaan struktur dan referensi aset dilakukan; uji interaksi browser pada viewport dan keyboard belum dilakukan."
+        },
+        {
+          "id": "FIT-030",
+          "title": "Halaman Harga Paket Pembuatan Website",
+          "description": "Halaman /paket/ menampilkan tabel paket dari sumber data terpusat, informasi pendukung, tautan brief/FAQ, dan footer yang konsisten.",
+          "benefit": "Memberi tempat khusus untuk membandingkan cakupan paket dan memulai pemesanan.",
+          "priority": "Tinggi",
+          "status": "Tersedia di source; verifikasi browser melalui GitHub Actions diperlukan",
+          "files": [
+            "paket.html",
+            "data/packages.json",
+            "js/studio-packages.js",
+            "css/style-studio.css",
+            ".github/scripts/prepare_pages.py"
+          ],
+          "testNotes": "Source halaman dan pemetaan rute /paket/ ditambahkan. Pemeriksaan browser dan deployment perlu dikonfirmasi melalui workflow."
         }
       ]
     },
