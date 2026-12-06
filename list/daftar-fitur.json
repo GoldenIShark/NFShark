@@ -333,7 +333,7 @@
         {
           "id": "FIT-029",
           "title": "Navigasi Jelajahi pada hero NFShark Studio",
-          "description": "Panel hero menampilkan enam tujuan layanan dan informasi dengan ikon SVG lokal. Desktop menampilkan empat item utama dan kontrol Tampilan semua untuk membuka grid lengkap; mobile menampilkan deretan horizontal yang dapat digeser. Tautan Langganan Website sementara menuju FAQ Pemeliharaan dan Paket Website menuju halaman Harga Paket Pembuatan Website di /paket/; Langganan Website masih menuju FAQ Pemeliharaan sampai halaman Tugas 12 tersedia.",
+          "description": "Panel hero menampilkan enam tujuan layanan dan informasi dengan ikon SVG lokal. Desktop menyediakan empat item utama serta kontrol Tampilan semua; mobile menampilkan deretan horizontal yang dapat digeser. Paket Website menuju /paket/, sedangkan Langganan Website tetap menuju FAQ Pemeliharaan sampai halaman khusus Tugas 12 tersedia.",
           "benefit": "Memberi jalur ringkas untuk menemukan langganan, pemesanan, paket, FAQ, bantuan, dan Syarat & Ketentuan.",
           "priority": "Sedang",
           "status": "Tersedia di source; pengujian browser lintas viewport belum dilakukan",
