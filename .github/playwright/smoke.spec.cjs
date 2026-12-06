@@ -69,7 +69,7 @@ test("halaman harga paket menampilkan empat paket dari sumber data", async ({ pa
 test("menu Paket Website pada homepage menuju halaman harga paket", async ({ page }) => {
   await page.goto("/");
   const packageLinks = page.locator('a[href="/paket/"]');
-  await expect(packageLinks).toHaveCount(2);
+  await expect(packageLinks).toHaveCount(3);
   await expect(packageLinks.first()).toContainText("Paket");
   for (const link of await packageLinks.all()) {
     await expect(link).toHaveAttribute("href", "/paket/");
