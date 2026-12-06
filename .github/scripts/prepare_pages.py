@@ -15,7 +15,7 @@ PUBLIC_DIRECTORIES = ("assets", "css", "data", "js", "portofolio")
 ROOT_STATIC_FILES = ("CNAME", "robots.txt", "sitemap.xml", "llms.txt", "sitemap.txt", "persetujuan.md", "favicon.ico", "manifest.webmanifest", "site.webmanifest", "browserconfig.xml")
 ROUTES = {
     "brief.html": "brief", "faq.html": "faq", "feedback.html": "feedback",
-    "persetujuan.html": "persetujuan", "daftar-perubahan-S&K.html": "daftar-perubahan-s-k",
+    "persetujuan.html": "persetujuan", "daftar-perubahan-S&K.html": "daftar-perubahan-s-k", "paket.html": "paket",
     "ui-preview.html": "ui-preview",
     "403.html": "403", "404.html": "404", "500.html": "500", "error.html": "error",
 }
