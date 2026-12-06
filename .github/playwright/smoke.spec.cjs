@@ -45,3 +45,33 @@ test("homepage has no uncaught JavaScript page errors", async ({ page }) => {
   await page.goto("/");
   expect(pageErrors, "Tidak boleh ada JavaScript page error").toEqual([]);
 });
+
+
+test("halaman harga paket menampilkan empat paket dari sumber data", async ({ page }) => {
+  const response = await page.goto("/paket/");
+  expect(response && response.status()).toBe(200);
+  await expect(page).toHaveTitle(/Harga Paket Pembuatan Website/i);
+  await expect(page.locator("main h1")).toHaveText("Harga Paket Pembuatan Website");
+
+  const headerLinks = page.locator("header a");
+  await expect(headerLinks).toHaveCount(1);
+  await expect(headerLinks).toHaveText("⟨ Kembali ke halaman");
+  await expect(headerLinks).toHaveAttribute("href", "/studio/");
+
+  const rows = page.locator("#studio-package-list > tr");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toContainText("Ringan");
+  await expect(rows.nth(1)).toContainText("Populer");
+  await expect(rows.nth(2)).toContainText("Premium");
+  await expect(rows.nth(3)).toContainText("Custom");
+});
+
+test("menu Paket Website pada homepage menuju halaman harga paket", async ({ page }) => {
+  await page.goto("/");
+  const packageLinks = page.locator('a[href="/paket/"]');
+  await expect(packageLinks).toHaveCount(2);
+  await expect(packageLinks.first()).toContainText("Paket");
+  for (const link of await packageLinks.all()) {
+    await expect(link).toHaveAttribute("href", "/paket/");
+  }
+});
