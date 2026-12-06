@@ -19,6 +19,7 @@ Layanan NFShark dijadwalkan mulai beroperasi pada **15 Februari 2027**. Informas
 
 ## Halaman Website
 - Beranda dan profil layanan: https://nfshark.web.id/
+- Harga Paket Pembuatan Website: https://nfshark.web.id/paket/
 - Formulir Brief Website: https://nfshark.web.id/brief/
 - Pertanyaan yang sering diajukan (FAQ): https://nfshark.web.id/faq/
 - Masukan dan laporan kendala: https://nfshark.web.id/feedback/
