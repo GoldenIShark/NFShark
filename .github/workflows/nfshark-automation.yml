@@ -145,9 +145,9 @@ jobs:
           required_files=(
             site/index.html site/studio/index.html site/paket/index.html site/brief/index.html
             site/faq/index.html site/feedback/index.html
-            site/persetujuan/index.html site/ui-preview/index.html
+            site/persetujuan/index.html
             site/403/index.html site/404/index.html site/500/index.html
-            site/error/index.html site/js/clean-navigation.js
+            site/error/index.html
             site/assets/images/peta-alur-pengerjaan.svg site/CNAME
             site/llms.txt site/sitemap.txt site/robots.txt
             site/persetujuan.md site/persetujuan.html
