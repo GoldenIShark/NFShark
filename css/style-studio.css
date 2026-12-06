@@ -1028,7 +1028,9 @@ section[id] {
   justify-content: flex-start;
 }
 
-.package-back-link {
+ .package-back-link {
+  width: fit-content;
+  max-width: 100%;
   min-height: 42px;
   padding: 0.55rem 1rem;
   text-decoration: none;
