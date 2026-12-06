@@ -57,7 +57,12 @@ test("halaman harga paket menampilkan empat paket dari sumber data", async ({ pa
   await expect(headerLinks).toHaveCount(1);
   await expect(headerLinks).toHaveText("⟨ Kembali ke halaman");
   await expect(headerLinks).toHaveAttribute("href", "/studio/");
+  await page.keyboard.press("Tab");
+  await expect(headerLinks).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\\/studio\\/$/);
 
+  await page.goto("/paket/");
   const rows = page.locator("#studio-package-list > tr");
   await expect(rows).toHaveCount(4);
   await expect(rows.nth(0)).toContainText("Ringan");
@@ -73,5 +78,25 @@ test("menu Paket Website pada homepage menuju halaman harga paket", async ({ pag
   await expect(packageLinks.first()).toContainText("Paket");
   for (const link of await packageLinks.all()) {
     await expect(link).toHaveAttribute("href", "/paket/");
+  }
+});
+
+
+test("halaman harga paket tidak melebar pada tujuh ukuran viewport", async ({ page }) => {
+  for (const width of [320, 375, 390, 414, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/paket/");
+    await expect(page.locator("#studio-package-list > tr")).toHaveCount(4);
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth,
+      tableWrapper: document.querySelector(".table-responsive-wrapper")?.clientWidth,
+      table: document.querySelector(".studio-pricing-table")?.scrollWidth
+    }));
+    expect(
+      dimensions.document,
+      `Dokumen tidak boleh overflow pada lebar ${width}px`
+    ).toBeLessThanOrEqual(dimensions.viewport + 1);
+    expect(dimensions.table).toBeGreaterThan(dimensions.tableWrapper);
   }
 });
