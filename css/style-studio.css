@@ -1031,7 +1031,7 @@ section[id] {
  .package-back-link {
   width: fit-content;
   max-width: 100%;
-  min-height: 42px;
+  min-height: 46px;
   padding: 0.55rem 1rem;
   text-decoration: none;
 }
