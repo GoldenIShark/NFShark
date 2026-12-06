@@ -53,9 +53,6 @@ def process_html(path: Path, route: str, root_page: bool) -> None:
     canonical = f'<link rel="canonical" href="https://nfshark.web.id{route}">'
     if 'rel="canonical"' not in text:
         text = re.sub(r"</head>", f"    {canonical}\n  </head>", text, count=1, flags=re.I)
-    script_tag = '<script src="/js/clean-navigation.js" defer></script>'
-    if script_tag not in text and re.search(r"</head>", text, re.I):
-        text = re.sub(r"</head>", f"    {script_tag}\n  </head>", text, count=1, flags=re.I)
     path.write_text(text, encoding="utf-8")
 
 def main() -> None:
