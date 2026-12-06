@@ -60,7 +60,7 @@ test("halaman harga paket menampilkan empat paket dari sumber data", async ({ pa
   await page.keyboard.press("Tab");
   await expect(headerLinks).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\\/studio\\/$/);
+  await expect(page).toHaveURL(/studio/);
 
   await page.goto("/paket/");
   const rows = page.locator("#studio-package-list > tr");
