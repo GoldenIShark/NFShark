@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN_ROUTES = {
     "/": "index.html",
+    "/studio/": "index.html",
     "/brief/": "brief.html",
     "/faq/": "faq.html",
     "/feedback/": "feedback.html",
