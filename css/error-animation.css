@@ -471,3 +471,10 @@ body {
   .nf-skeleton-loading [data-nf-skeleton-media],
   .nf-skeleton-loading [data-nf-skeleton-frame]::after { animation: none !important; }
 }
+
+
+/* Cegah sorotan biru bawaan browser pada kontrol halaman error. */
+:where(a, button, input, textarea, select, summary, label, [role="button"], [role="link"]) {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+}
