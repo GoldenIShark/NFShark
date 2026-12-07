@@ -766,15 +766,42 @@
 }
 
 
+
 /* Hilangkan highlight biru bawaan browser saat card disentuh di perangkat mobile. */
 .package-card,
 .package-card * {
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
 }
-.package-card:active {
-  background-color: var(--package-surface);
+
+@media (hover: none), (pointer: coarse) {
+  .package-card,
+  .package-card:active,
+  .package-card:focus,
+  .package-card:focus-visible,
+  .package-card:focus-within {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    box-shadow: var(--package-shadow);
+  }
+
+  .package-card:active {
+    background: var(--package-surface);
+    color: var(--package-text);
+  }
+
+  .package-card * {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
-.package-card:focus:not(:focus-visible) {
-  outline: none;
+
+.package-card:focus-visible {
+  outline: 3px solid var(--package-accent);
+  outline-offset: 4px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .package-card:focus-visible {
+    outline: none;
+  }
 }
