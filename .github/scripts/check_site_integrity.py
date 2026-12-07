@@ -33,8 +33,9 @@ REQUIRED_FILES = (
     "js/skeleton-loading.js",
     "data/packages.json",
     "assets/fonts/fonts.css",
-    "list/index.json",
-    "list/daftar-fitur.json",
+    "data/nfshark-ai/manifest.json",
+    "data/nfshark-ai/informasi/faq.json",
+    "data/nfshark-ai/layanan/paket-website.json",
 )
 
 
