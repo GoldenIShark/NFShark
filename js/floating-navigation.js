@@ -41,10 +41,31 @@
 
   const collapseDelay = 1500;
   const transitionDuration = 720;
+  const idleDelay = 6000;
   let transitionTimer = 0;
+  let idleTimer = 0;
+
+  const clearIdleTimer = () => {
+    window.clearTimeout(idleTimer);
+  };
+
+  const scheduleIdleCollapse = () => {
+    clearIdleTimer();
+    if (nav.classList.contains("is-collapsed")) return;
+
+    idleTimer = window.setTimeout(() => {
+      // Jangan menutup menu ketika pengguna masih menavigasi dengan keyboard.
+      if (nav.contains(document.activeElement)) {
+        scheduleIdleCollapse();
+        return;
+      }
+      collapse();
+    }, idleDelay);
+  };
 
   const collapse = () => {
     if (!nav.isConnected || reducedMotion.matches) return;
+    clearIdleTimer();
     nav.classList.add("is-collapsed");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Buka navigasi utama");
@@ -60,13 +81,20 @@
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Tutup navigasi mengambang");
     window.clearTimeout(transitionTimer);
+    clearIdleTimer();
     transitionTimer = window.setTimeout(() => {
       toggle.disabled = false;
-      // Fokus kembali ke tautan pertama agar menu langsung dapat digunakan.
+      // Fokus ke tautan pertama, lalu mulai hitung mundur saat tidak ada aktivitas.
       const firstLink = nav.querySelector("a");
       if (firstLink) firstLink.focus({ preventScroll: true });
+      scheduleIdleCollapse();
     }, transitionDuration + 80);
   };
+
+  // Aktivitas pada tautan navigasi mengatur ulang waktu sebelum menu menutup.
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", scheduleIdleCollapse);
+  });
 
   toggle.addEventListener("click", () => {
     if (toggle.disabled) return;
