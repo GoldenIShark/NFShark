@@ -362,7 +362,7 @@
       </div>
     </footer>
 
-    <!-- SKRIP INTERAKSI AKSESIBEL (Menu Mobile & Accordion) -->
+    <!-- Skrip interaksi aksesibel untuk animasi dan accordion -->
     <script>
       document.addEventListener('DOMContentLoaded', () => {
         // 0. Animasi elemen individual saat masuk viewport (tanpa menganimasikan container).
@@ -397,34 +397,7 @@
           }
         }
 
-        // 1. Menu Mobile Handler dengan Escape & Focus Management
-        const menuToggle = document.querySelector('.menu-toggle');
-        const mainNav = document.querySelector('.main-nav');
-        const navLinks = document.querySelectorAll('.studio-nav-list a');
-
-        if (menuToggle && mainNav) {
-          function toggleMenu() {
-            const isOpened = mainNav.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', String(isOpened));
-          }
-
-          function closeMenu() {
-            mainNav.classList.remove('open');
-            menuToggle.setAttribute('aria-expanded', 'false');
-          }
-
-          menuToggle.addEventListener('click', toggleMenu);
-          navLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-          document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mainNav.classList.contains('open')) {
-              closeMenu();
-              menuToggle.focus();
-            }
-          });
-        }
-
-        // 2. Accordion Interaktif Aksesibel (ARIA)
+        // Accordion Interaktif Aksesibel (ARIA)
         const triggers = document.querySelectorAll('.accordion-trigger');
         triggers.forEach(trigger => {
           trigger.addEventListener('click', () => {
