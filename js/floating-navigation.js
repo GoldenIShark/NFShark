@@ -54,10 +54,9 @@
     if (nav.classList.contains("is-collapsed")) return;
 
     idleTimer = window.setTimeout(() => {
-      // Jangan menutup menu ketika pengguna masih menavigasi dengan keyboard.
+      // Kembalikan fokus ke tombol toggle sebelum menu menutup.
       if (nav.contains(document.activeElement)) {
-        scheduleIdleCollapse();
-        return;
+        toggle.focus({ preventScroll: true });
       }
       collapse();
     }, idleDelay);
@@ -92,6 +91,9 @@
   };
 
   // Aktivitas pada tautan navigasi mengatur ulang waktu sebelum menu menutup.
+  nav.addEventListener("focusin", scheduleIdleCollapse);
+  nav.addEventListener("pointerdown", scheduleIdleCollapse);
+  nav.addEventListener("keydown", scheduleIdleCollapse);
   nav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", scheduleIdleCollapse);
   });
