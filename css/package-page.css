@@ -615,3 +615,143 @@
     opacity: 1;
   }
 }
+
+
+/* Ringkasan kartu: jenis, harga, estimasi, dan pemeliharaan. */
+.package-card {
+  cursor: pointer;
+  outline: none;
+}
+.package-card:focus-visible {
+  outline: 3px solid var(--package-accent);
+  outline-offset: 4px;
+}
+.package-card-summary {
+  display: grid;
+  gap: 0.85rem;
+}
+.package-card-summary .package-price-block {
+  margin: 1.1rem 0 0;
+}
+.package-summary-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.package-summary-details .package-detail {
+  padding: 0.8rem;
+}
+.package-summary-details .package-detail-value {
+  font-size: 0.92rem;
+}
+.package-card-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 260ms ease, opacity 220ms ease, visibility 220ms ease;
+}
+.package-card-details-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  transition: padding-top 260ms ease;
+}
+.package-card:hover .package-card-details,
+.package-card:focus-visible .package-card-details,
+.package-card:focus-within .package-card-details,
+.package-card.is-expanded .package-card-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.package-card:hover .package-card-details-inner,
+.package-card:focus-visible .package-card-details-inner,
+.package-card:focus-within .package-card-details-inner,
+.package-card.is-expanded .package-card-details-inner {
+  padding-top: 1.15rem;
+}
+.package-card-details .package-features {
+  flex: initial;
+}
+.package-important {
+  color: #7b2424;
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: #d83b3b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+}
+.package-pricing-note {
+  line-height: 1.9;
+}
+
+/* Header dan footer memakai warna gelap identitas halaman utama. */
+.package-page-header {
+  background: rgba(5, 13, 11, 0.84);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.package-page-header .package-back-link {
+  min-height: auto;
+  padding: 0.4rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f3f7f4;
+  font-weight: 500;
+  transition: none;
+}
+.package-page-header .package-back-link span:first-child {
+  color: #a9d6b5;
+}
+.package-page-header .package-back-link:hover,
+.package-page-header .package-back-link:focus-visible {
+  border: 0;
+  background: transparent;
+  color: #a9d6b5;
+  transform: none;
+}
+.package-page-header .package-back-link:focus-visible {
+  outline: 2px solid #a9d6b5;
+  outline-offset: 5px;
+}
+.package-header-brand {
+  color: #f3f7f4;
+}
+.package-header-brand span {
+  color: #a9d6b5;
+}
+.package-footer {
+  background: rgba(5, 13, 11, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b9c4bd;
+}
+.package-footer .footer-studio-info h3,
+.package-footer .footer-nav-col strong {
+  color: #f3f7f4;
+}
+.package-footer .footer-nav-col a,
+.package-footer .studio-footer-bottom {
+  color: #b9c4bd;
+}
+.package-footer .footer-nav-col a:hover,
+.package-footer .footer-nav-col a:focus-visible {
+  color: #a9d6b5;
+}
+.package-footer .studio-footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 680px) {
+  .package-summary-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .package-card-details,
+  .package-card-details-inner {
+    transition: none;
+  }
+}
