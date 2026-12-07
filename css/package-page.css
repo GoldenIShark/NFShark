@@ -764,3 +764,17 @@
     transition: none;
   }
 }
+
+
+/* Hilangkan highlight biru bawaan browser saat card disentuh di perangkat mobile. */
+.package-card,
+.package-card * {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+}
+.package-card:active {
+  background-color: var(--package-surface);
+}
+.package-card:focus:not(:focus-visible) {
+  outline: none;
+}
