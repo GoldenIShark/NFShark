@@ -47,7 +47,7 @@ test("homepage has no uncaught JavaScript page errors", async ({ page }) => {
 });
 
 
-test("halaman harga paket menampilkan empat paket dari sumber data", async ({ page }) => {
+test("halaman harga paket menampilkan empat kartu dan seluruh rincian paket", async ({ page }) => {
   const response = await page.goto("/paket/");
   expect(response && response.status()).toBe(200);
   await expect(page).toHaveTitle(/Harga Paket Pembuatan Website/i);
@@ -63,12 +63,23 @@ test("halaman harga paket menampilkan empat paket dari sumber data", async ({ pa
   await expect(page).toHaveURL(/studio/);
 
   await page.goto("/paket/");
-  const rows = page.locator("#studio-package-list > tr");
-  await expect(rows).toHaveCount(4);
-  await expect(rows.nth(0)).toContainText("Ringan");
-  await expect(rows.nth(1)).toContainText("Populer");
-  await expect(rows.nth(2)).toContainText("Premium");
-  await expect(rows.nth(3)).toContainText("Custom");
+  const cards = page.locator("#studio-package-list > .package-card");
+  await expect(cards).toHaveCount(4);
+  await expect(cards.nth(0)).toContainText("Ringan");
+  await expect(cards.nth(1)).toContainText("Populer");
+  await expect(cards.nth(2)).toContainText("Premium");
+  await expect(cards.nth(3)).toContainText("Custom");
+
+  const expectedFeatureCounts = [8, 9, 8, 6];
+  for (let index = 0; index < expectedFeatureCounts.length; index += 1) {
+    await expect(cards.nth(index).locator(".package-feature-list > li")).toHaveCount(expectedFeatureCounts[index]);
+    await expect(cards.nth(index).locator(".package-detail")).toHaveCount(2);
+    await expect(cards.nth(index).locator(".package-card-action")).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+  }
+  await expect(cards.nth(1)).toContainText("PALING POPULER");
+  await expect(cards.nth(3)).toContainText("Harga akhir menyesuaikan kebutuhan");
+  await expect(page.locator(".package-pricing-note")).toContainText("biaya pendaftaran domain khusus");
+  await expect(page.locator(".package-support-panel")).toBeVisible();
 });
 
 test("menu Paket Website pada homepage menuju halaman harga paket", async ({ page }) => {
@@ -82,21 +93,28 @@ test("menu Paket Website pada homepage menuju halaman harga paket", async ({ pag
 });
 
 
-test("halaman harga paket tidak melebar pada tujuh ukuran viewport", async ({ page }) => {
+test("halaman harga paket responsif dan tidak melebar pada tujuh ukuran viewport", async ({ page }) => {
   for (const width of [320, 375, 390, 414, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/paket/");
-    await expect(page.locator("#studio-package-list > tr")).toHaveCount(4);
+    await expect(page.locator("#studio-package-list > .package-card")).toHaveCount(4);
     const dimensions = await page.evaluate(() => ({
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth,
-      tableWrapper: document.querySelector(".table-responsive-wrapper")?.clientWidth,
-      table: document.querySelector(".studio-pricing-table")?.scrollWidth
+      grid: document.querySelector(".package-grid")?.scrollWidth,
+      cards: [...document.querySelectorAll(".package-card")].map((card) => ({
+        width: card.getBoundingClientRect().width,
+        right: card.getBoundingClientRect().right
+      }))
     }));
     expect(
       dimensions.document,
       `Dokumen tidak boleh overflow pada lebar ${width}px`
     ).toBeLessThanOrEqual(dimensions.viewport + 1);
-    expect(dimensions.table).toBeGreaterThan(dimensions.tableWrapper);
+    expect(dimensions.grid).toBeLessThanOrEqual(dimensions.viewport + 1);
+    for (const card of dimensions.cards) {
+      expect(card.width).toBeGreaterThan(0);
+      expect(card.right).toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
   }
 });
