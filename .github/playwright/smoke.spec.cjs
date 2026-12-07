@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 test("homepage loads and displays its main heading", async ({ page }) => {
   const response = await page.goto("/");
   expect(response && response.status()).toBe(200);
-  await expect(page).toHaveTitle(/NFShark/i);
+  await expect(page).toHaveTitle("Halaman Beranda");
   await expect(page.locator("main h1").first()).toBeVisible();
 });
 
@@ -50,8 +50,8 @@ test("homepage has no uncaught JavaScript page errors", async ({ page }) => {
 test("halaman harga paket menampilkan empat kartu dan seluruh rincian paket", async ({ page }) => {
   const response = await page.goto("/paket/");
   expect(response && response.status()).toBe(200);
-  await expect(page).toHaveTitle(/Harga Paket Pembuatan Website/i);
-  await expect(page.locator("main h1")).toHaveText("Harga Paket Pembuatan Website");
+  await expect(page).toHaveTitle("Halaman Harga Paket Website");
+  await expect(page.locator("main h1")).toHaveText("Halaman Harga Paket Website");
 
   const headerLinks = page.locator("header a");
   await expect(headerLinks).toHaveCount(1);
@@ -77,6 +77,12 @@ test("halaman harga paket menampilkan empat kartu dan seluruh rincian paket", as
     await expect(cards.nth(index).locator(".package-card-action")).toHaveAttribute("href", /^https:\/\/wa\.me\//);
   }
   await expect(cards.nth(1)).toContainText("PALING POPULER");
+  await expect(cards.nth(0).locator(".package-price-block")).toBeVisible();
+  await expect(cards.nth(0).locator(".package-summary-details")).toBeVisible();
+  await expect(cards.nth(0).locator(".package-card-details")).toBeHidden();
+  await cards.nth(0).click();
+  await expect(cards.nth(0)).toHaveAttribute("aria-expanded", "true");
+  await expect(cards.nth(0).locator(".package-card-details")).toBeVisible();
   await expect(cards.nth(3)).toContainText("Harga akhir menyesuaikan kebutuhan");
   await expect(page.locator(".package-pricing-note")).toContainText("biaya pendaftaran domain khusus");
   await expect(page.locator(".package-support-panel")).toBeVisible();
