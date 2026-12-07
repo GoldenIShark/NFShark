@@ -10,20 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const questionForm = document.querySelector('#faq-question-form');
   const questionStatus = document.querySelector('#faq-question-status');
 
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
   if (siteHeader) {
     const updateHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 24);
     updateHeader();
