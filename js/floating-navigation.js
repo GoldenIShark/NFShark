@@ -3,7 +3,7 @@
   "use strict";
   const nav = document.querySelector(".nf-floating-quick-nav");
   if (!nav || !("IntersectionObserver" in window)) return;
-  const links = [...nav.querySelectorAll('a[href^="/#"]')];
+  const links = [...nav.querySelectorAll('a[href^="#"], a[href^="/#"]')];
   const sections = links
     .map((link) => document.getElementById(link.getAttribute("href").split("#")[1]))
     .filter(Boolean);
