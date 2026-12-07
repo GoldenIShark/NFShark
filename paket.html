@@ -3,75 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Bandingkan harga dan cakupan Paket Ringan, Populer, Premium, dan Custom untuk jasa pembuatan website NFShark." />
+    <meta name="description" content="Lihat harga, estimasi pengerjaan, masa pemeliharaan, dan rincian Paket Ringan, Populer, Premium, serta Custom NFShark." />
     <meta property="og:site_name" content="NFShark" />
-    <title>Harga Paket Pembuatan Website | NFShark</title>
+    <meta name="theme-color" content="#f7faf8" />
+    <title>Halaman Harga Paket Website</title>
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261105-1" />
     <link rel="stylesheet" href="css/style-studio.css?v=20261206-1" />
+    <link rel="stylesheet" href="css/package-page.css?v=20261207-2" />
     <link rel="stylesheet" href="css/loading.css?v=20261121-1" />
     <script src="js/loading.js" defer></script>
     <script src="js/studio-packages.js" defer></script>
     <link rel="icon" type="image/webp" href="/assets/Logo/Logo.webp" />
     <link rel="apple-touch-icon" href="/assets/Logo/Logo.webp" />
   </head>
-  <body class="studio-body">
+  <body class="studio-body package-page-body">
     <div class="nf-page-loader" id="nf-page-loader" role="status" aria-label="Memuat halaman NFShark">
       <span class="nf-dual-ring" aria-hidden="true"></span>
     </div>
 
     <header class="studio-header package-page-header">
       <div class="studio-container studio-header-inner">
-        <a class="btn btn-outline-editorial package-back-link" href="/studio/">⟨ Kembali ke halaman</a>
+        <a class="package-back-link" href="/studio/">⟨ Kembali ke halaman</a>
+        <span class="package-header-brand">NFSHARK <span>STUDIO</span></span>
       </div>
     </header>
 
     <main id="main-content">
-      <section id="pricing" class="studio-section studio-section--cream" aria-labelledby="pricing-title">
-        <div class="studio-container">
-          <div class="pricing-intro-center">
+      <section id="pricing" class="studio-section package-section" aria-labelledby="pricing-title">
+        <div class="studio-container package-container">
+          <div class="pricing-intro-center package-intro">
             <span class="studio-eyebrow">Investasi Transparan</span>
-            <h1 id="pricing-title" class="serif-heading">Harga Paket Pembuatan Website</h1>
-            <p>Setiap paket memiliki cakupan pengerjaan yang berbeda. Anda dapat memilih paket yang paling sesuai atau berkonsultasi apabila membutuhkan penyesuaian.</p>
+            <h1 id="pricing-title" class="serif-heading">Halaman Harga Paket Website</h1>
+            <p>Bandingkan jenis paket, harga, estimasi pengerjaan, dan masa pemeliharaan. Pilih kartu untuk melihat seluruh cakupan dan deskripsi layanan.</p>
           </div>
 
-          <div class="table-responsive-wrapper">
-            <table class="studio-pricing-table">
-              <caption>Perbandingan rincian paket layanan pembuatan website NFShark</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Paket Layanan</th>
-                  <th scope="col">Harga</th>
-                  <th scope="col">Cakupan &amp; Fitur</th>
-                  <th scope="col">Estimasi Waktu</th>
-                  <th scope="col">Pemeliharaan Gratis</th>
-                  <th scope="col" class="table-action-cell">Tindakan</th>
-                </tr>
-              </thead>
-              <tbody id="studio-package-list" aria-live="polite">
-                <tr><td colspan="6">Memuat informasi paket…</td></tr>
-              </tbody>
-            </table>
-            <p id="studio-package-status" class="package-data-status" role="status" aria-live="polite"></p>
+          <div class="package-grid" id="studio-package-list" aria-live="polite" aria-busy="true">
+            <div class="package-loading-card">Memuat informasi paket…</div>
           </div>
+          <p id="studio-package-status" class="package-data-status" role="status" aria-live="polite"></p>
 
           <p class="package-pricing-note">
-            Harga paket merupakan biaya jasa pembuatan website dan belum mencakup biaya pendaftaran domain khusus apabila diperlukan. Pelanggan dapat menggunakan domain sendiri atau berkonsultasi dengan NFShark untuk bantuan pemesanan domain. Pemesanan melalui NFShark dapat dikenakan biaya administrasi. Kebutuhan tambahan di luar cakupan paket akan dibahas dan disepakati terlebih dahulu sebelum pengerjaan. Masa pemeliharaan gratis pada tabel berlaku terlebih dahulu. Setelah masa tersebut berakhir, pelanggan dapat memilih langganan pemeliharaan bulanan sesuai tarif dan cakupannya. <a href="/faq/#pemeliharaan">Lihat rincian langganan pemeliharaan</a>.
+            Harga paket merupakan <span class="package-important">biaya jasa pembuatan website</span> dan <span class="package-important">belum mencakup biaya pendaftaran domain khusus</span> apabila diperlukan. Pelanggan dapat menggunakan domain sendiri atau berkonsultasi dengan NFShark untuk bantuan pemesanan domain. Pemesanan melalui NFShark dapat <span class="package-important">dikenakan biaya administrasi</span>. <span class="package-important">Kebutuhan tambahan di luar cakupan paket</span> akan <span class="package-important">dibahas dan disepakati terlebih dahulu</span> sebelum pengerjaan. <span class="package-important">Masa pemeliharaan gratis</span> pada tabel berlaku terlebih dahulu. <span class="package-important">Setelah masa tersebut berakhir</span>, pelanggan dapat memilih <span class="package-important">langganan pemeliharaan bulanan</span> sesuai tarif dan cakupannya. <a href="/faq/#pemeliharaan">Lihat rincian langganan pemeliharaan</a>.
           </p>
 
           <aside class="package-support-panel" aria-labelledby="package-support-title">
-            <h2 id="package-support-title" class="serif-heading">Masih menentukan kebutuhan website?</h2>
-            <p>Siapkan gambaran tujuan, informasi, dan fitur yang dibutuhkan. Anda dapat menyampaikannya melalui Brief Website atau membaca jawaban atas pertanyaan umum sebelum berkonsultasi.</p>
+            <div class="package-support-copy">
+              <span class="package-support-kicker">Butuh arahan?</span>
+              <h2 id="package-support-title" class="serif-heading">Masih menentukan kebutuhan website?</h2>
+              <p>Siapkan gambaran tujuan, informasi, dan fitur yang dibutuhkan. Anda dapat menyampaikannya melalui Brief Website atau membaca jawaban atas pertanyaan umum sebelum berkonsultasi.</p>
+            </div>
             <div class="package-support-links">
               <a class="btn btn-lime" href="/brief/">Isi Brief Website</a>
-              <a class="btn btn-outline-editorial" href="/faq/">Baca FAQ</a>
+              <a class="btn package-secondary-button" href="/faq/">Baca FAQ</a>
             </div>
           </aside>
         </div>
       </section>
     </main>
 
-    <footer class="studio-footer">
+    <footer class="studio-footer package-footer">
       <div class="studio-container">
         <div class="studio-footer-grid">
           <div class="footer-studio-info">
