@@ -616,7 +616,6 @@
   }
 }
 
-
 /* Ringkasan kartu: jenis, harga, estimasi, dan pemeliharaan. */
 .package-card {
   cursor: pointer;
@@ -675,7 +674,7 @@
   flex: initial;
 }
 .package-important {
-  color: #7b2424;
+  color: inherit;
   font-weight: 700;
   text-decoration-line: underline;
   text-decoration-color: #d83b3b;
@@ -749,6 +748,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Prevent a hovered/expanded card from stretching its grid siblings. */
+.package-grid {
+  align-items: start;
+}
+.package-card {
+  align-self: start;
+  width: 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .package-card-details,
   .package-card-details-inner {
