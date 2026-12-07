@@ -75,8 +75,10 @@ jobs:
           set -euo pipefail
           required_files=(
             index.html CNAME css/common.css js/skeleton-loading.js
-            data/packages.json assets/fonts/fonts.css list/index.json
-            list/daftar-fitur.json
+            data/packages.json assets/fonts/fonts.css
+            data/nfshark-ai/manifest.json
+            data/nfshark-ai/informasi/faq.json
+            data/nfshark-ai/layanan/paket-website.json
           )
           for file in "${required_files[@]}"; do
             if [[ ! -f "$file" ]]; then
