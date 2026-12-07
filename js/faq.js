@@ -1,9 +1,6 @@
 const FAQ_QUESTION_RECIPIENT = 'nfshark.web@gmail.com';
 
-document.addEventListener('DOMContentLoaded', () => {
-  const menuToggle = document.querySelector('.menu-toggle');
-  const mainNav = document.querySelector('.main-nav');
-  const siteHeader = document.querySelector('.site-header');
+document.addEventListener('DOMContentLoaded', () => {  const siteHeader = document.querySelector('.site-header');
   const searchInput = document.querySelector('#faq-search');
   const emptyMessage = document.querySelector('#faq-empty');
   const categories = Array.from(document.querySelectorAll('.faq-category'));
