@@ -1,28 +1,11 @@
 const FAQ_QUESTION_RECIPIENT = 'nfshark.web@gmail.com';
 
-document.addEventListener('DOMContentLoaded', () => {
-  const menuToggle = document.querySelector('.menu-toggle');
-  const mainNav = document.querySelector('.main-nav');
-  const siteHeader = document.querySelector('.site-header');
+document.addEventListener('DOMContentLoaded', () => {  const siteHeader = document.querySelector('.site-header');
   const searchInput = document.querySelector('#faq-search');
   const emptyMessage = document.querySelector('#faq-empty');
   const categories = Array.from(document.querySelectorAll('.faq-category'));
   const questionForm = document.querySelector('#faq-question-form');
   const questionStatus = document.querySelector('#faq-question-status');
-
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
 
   if (siteHeader) {
     const updateHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 24);

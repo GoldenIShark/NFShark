@@ -126,11 +126,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
 
 .btn-primary { border-color: var(--ui-white); color: var(--ui-white); background: var(--ui-grass); box-shadow: 0 0.25rem 0 rgba(57, 181, 74, 0.58), 0 0.45rem 0.8rem rgba(57, 181, 74, 0.2); }
 .btn-secondary { border-color: var(--ui-white); color: var(--ui-white); background: transparent; box-shadow: 0 0.25rem 0 rgba(255, 255, 255, 0.2), 0 0.45rem 0.8rem rgba(8, 126, 139, 0.2); }
+@media (hover: hover) and (pointer: fine) {
 .btn:hover:not(:disabled):not([aria-disabled="true"]),
 .menu-toggle:hover,
 .section-toggle:hover { transform: translateY(-1px); box-shadow: 0 0.34rem 0 rgba(8, 126, 139, 0.28); }
 .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--ui-white); color: var(--ui-white); background: var(--ui-sea); box-shadow: 0 0.32rem 0 rgba(8, 126, 139, 0.58), 0 0.55rem 0.9rem rgba(8, 126, 139, 0.22); }
 .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--ui-white); color: var(--ui-white); background: var(--ui-sea); box-shadow: 0 0.32rem 0 rgba(255, 255, 255, 0.24), 0 0.55rem 0.9rem rgba(8, 126, 139, 0.22); }
+}
 .btn:active:not(:disabled):not([aria-disabled="true"]),
 .menu-toggle:active,
 .section-toggle:active { transform: translateY(2px); box-shadow: 0 0.06rem 0 rgba(8, 126, 139, 0.28), 0 0.12rem 0.25rem rgba(8, 126, 139, 0.12); }
@@ -254,11 +256,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   box-shadow: 0 4px 14px rgba(190, 242, 100, 0.25);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .btn-lime:hover:not(:disabled) {
   background: #d9f99d;
   border-color: #d9f99d;
   color: var(--color-dark-text);
   transform: translateY(-1px);
+}
 }
 
 .btn-outline-editorial {
@@ -269,9 +273,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   border-radius: var(--radius-sm);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .btn-outline-editorial:hover:not(:disabled) {
   border-color: var(--color-mint);
   color: var(--color-mint);
+}
 }
 
 .badge-editorial {
@@ -502,4 +508,133 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   .nf-skeleton-loading [data-nf-skeleton-frame]::after {
     animation: none !important;
   }
+}
+
+
+/* Navigasi mengambang bersama untuk seluruh halaman NFShark */
+body { padding-bottom: calc(6.25rem + env(safe-area-inset-bottom)); }
+.nf-floating-quick-nav {
+  position: fixed;
+  z-index: 1200;
+  left: 50%;
+  bottom: calc(.75rem + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .35rem;
+  width: min(680px, calc(100% - 2rem));
+  height: 74px;
+  margin: 0;
+  padding: .5rem;
+  border: 1px solid rgba(114, 226, 192, .3);
+  border-radius: 1.25rem;
+  background: rgba(9, 25, 21, .96);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+  transform-origin: center;
+  transition:
+    left 720ms cubic-bezier(.22, 1, .36, 1),
+    width 720ms cubic-bezier(.22, 1, .36, 1),
+    height 720ms cubic-bezier(.22, 1, .36, 1),
+    padding 720ms cubic-bezier(.22, 1, .36, 1),
+    border-radius 620ms cubic-bezier(.22, 1, .36, 1),
+    transform 720ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 260ms ease;
+}
+.nf-floating-quick-nav a {
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  padding: .35rem .15rem;
+  border-radius: .8rem;
+  color: #b6c7be;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, opacity 180ms ease, transform 260ms ease;
+}
+.nf-floating-quick-nav a:hover,
+.nf-floating-quick-nav a:focus-visible,
+.nf-floating-quick-nav a[aria-current] { background: #17372d; color: #c7f36b; }
+.nf-floating-quick-nav a:focus-visible { outline: 2px solid #c7f36b; outline-offset: 2px; }
+.nf-floating-quick-nav svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nf-floating-quick-nav__toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #c7f36b;
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nf-floating-quick-nav__toggle:focus-visible {
+  outline: 2px solid #c7f36b;
+  outline-offset: 2px;
+}
+.nf-floating-quick-nav.is-collapsed {
+  left: max(1rem, calc(env(safe-area-inset-left) + .75rem));
+  width: 56px;
+  height: 56px;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  gap: 0;
+  padding: 3px;
+  border-radius: 50%;
+  transform: translateX(0);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+}
+.nf-floating-quick-nav.is-collapsed a {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(.65);
+}
+.nf-floating-quick-nav.is-collapsed .nf-floating-quick-nav__toggle {
+  display: inline-flex;
+}
+@media (max-width: 360px) {
+  .nf-floating-quick-nav:not(.is-collapsed) { width: calc(100% - 1rem); gap: .1rem; padding: .35rem; }
+  .nf-floating-quick-nav:not(.is-collapsed) a { font-size: .62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-floating-quick-nav,
+  .nf-floating-quick-nav a,
+  .nf-floating-quick-nav__toggle { transition: none !important; }
+}
+
+/* Hilangkan sorotan biru bawaan browser saat disentuh; fokus keyboard tetap terlihat. */
+:where(a, button, input, textarea, select, summary, label, [role="button"], [role="link"]) {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
 }
