@@ -38,7 +38,9 @@
     const top = createElement("div", "package-card-top");
     const identity = createElement("div", "package-card-identity");
     identity.append(createElement("span", "package-index", String(index + 1).padStart(2, "0")));
-    identity.append(createElement("h2", "package-card-name", pkg.name || "Paket"));
+    const heading = createElement("h2", "package-card-name", pkg.name || "Paket");
+    heading.id = "package-title-" + index;
+    identity.append(heading);
     top.append(identity);
 
     if (pkg.featured) {
@@ -47,8 +49,6 @@
       top.append(createElement("span", "package-type-label", "Fleksibel"));
     }
 
-    const heading = card.querySelector(".package-card-name");
-    heading.id = "package-title-" + index;
     card.append(top);
 
     const priceBlock = createElement("div", "package-price-block");
