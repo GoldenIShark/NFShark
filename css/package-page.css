@@ -800,8 +800,4 @@
   outline-offset: 4px;
 }
 
-@media (hover: none), (pointer: coarse) {
-  .package-card:focus-visible {
-    outline: none;
-  }
-}
+/* Keep keyboard focus visible even on devices with touch input. */
