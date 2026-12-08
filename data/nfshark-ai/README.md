@@ -5,6 +5,7 @@ Direktori ini adalah sumber resmi dokumen publik NFShark yang dibaca oleh bot Wh
 ## Struktur data
 
 - `layanan/paket-website.json`: snapshot paket yang dibuat dari sumber utama `data/packages.json`.
+- `layanan/langganan-website.json`: ringkasan data publik tarif dan ketentuan langganan pemeliharaan.
 - `layanan/layanan-lain.json`: data layanan lain.
 - `kebijakan/revisi.json`: kebijakan revisi.
 - `kebijakan/pembayaran.json`: informasi pembayaran.
@@ -19,9 +20,11 @@ Direktori ini adalah sumber resmi dokumen publik NFShark yang dibaca oleh bot Wh
 
 Field `priceNote` pada `data/packages.json` digunakan bersama oleh website dan ekspor data AI agar keterangan harga tidak berbeda.
 
-## Langganan website ditunda
+## Data langganan pemeliharaan
 
-Dokumen `layanan/langganan-website.json` belum diterbitkan. Tugas 12 pada `Otomatis/kerjaan.md` dikerjakan setelah Tugas 9 selesai dan diverifikasi. Tugas 7 masih ditunda dan bukan prasyarat Tugas 12. Karena itu tarif langganan tidak dimasukkan ke manifest sampai halaman/data langganan tersedia dan diverifikasi. Jangan menyimpulkan bahwa file langganan tersedia atau membuat tarif baru di luar keputusan pada daftar pekerjaan.
+`layanan/langganan-website.json` memuat tarif, cakupan, kuota permintaan, dan ketentuan langganan pemeliharaan yang telah diselaraskan dengan sumber kebijakan `Otomatis/KEBIJAKAN LAYANAN PEMELIHARAAN BULANAN NFSHARK.md` serta halaman publik `/langganan/`. Jangan mengedit data ini tanpa memperbarui sumber kebijakan dan halaman publik secara konsisten.
+
+Setelah perubahan Tugas 12 digabungkan ke `main`, jalankan workflow **Generate NFShark AI Manifest** secara manual pada branch `main` agar dokumen langganan masuk ke manifest yang dibaca bot WhatsApp.
 
 ## Manifest dan versi sumber
 

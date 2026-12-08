@@ -124,3 +124,51 @@ test("halaman harga paket responsif dan tidak melebar pada tujuh ukuran viewport
     }
   }
 });
+
+
+test("halaman langganan menampilkan tarif, cakupan, dan ketentuan pemeliharaan", async ({ page }) => {
+  const response = await page.goto("/langganan/");
+  expect(response && response.status()).toBe(200);
+  await expect(page).toHaveTitle("Harga Langganan Pemeliharaan Website | NFShark");
+  await expect(page.locator("main h1")).toHaveText("Langganan Website");
+  const headerLinks = page.locator("header a");
+  await expect(headerLinks).toHaveCount(1);
+  await expect(headerLinks).toHaveText("⟨ Kembali ke halaman");
+  await expect(headerLinks).toHaveAttribute("href", "/studio/");
+  const table = page.locator(".subscription-table");
+  await expect(table.locator("thead th")).toHaveCount(5);
+  await expect(table.locator("tbody tr")).toHaveCount(8);
+  for (const text of ["Rp10.000", "Rp15.000", "Rp20.000", "Maks. 1", "Maks. 3", "Maks. 5"]) await expect(table).toContainText(text);
+  const custom = page.locator(".subscription-custom-panel");
+  for (const text of ["Rp100.000", "Rp225.000", "Rp500.000"]) await expect(custom).toContainText(text);
+  await expect(page.locator(".subscription-terms")).toContainText("tidak diperpanjang secara otomatis");
+  await expect(page.locator(".subscription-terms")).toContainText("1 × 24 jam");
+  await expect(page.locator(".subscription-terms")).toContainText("bergantung pada kemampuan sistem hosting");
+  await expect(page.locator(".subscription-support-panel a[href^='https://wa.me/']")).toBeVisible();
+});
+
+test("menu Langganan Website pada navigasi Jelajahi menuju halaman langganan", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator('.explore-list a[href="/langganan/"]');
+  await expect(link).toHaveCount(1);
+  await expect(link).toContainText("Langganan Website");
+  const response = await page.request.get("/langganan/");
+  expect(response && response.status()).toBe(200);
+});
+
+test("halaman langganan responsif dan tabel tetap dapat digeser pada layar kecil", async ({ page }) => {
+  for (const width of [320, 375, 390, 414, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/langganan/");
+    await expect(page.locator(".subscription-table tbody tr")).toHaveCount(8);
+    const dimensions = await page.evaluate(() => {
+      const region = document.querySelector(".subscription-table-scroll");
+      return {viewport:window.innerWidth,document:document.documentElement.scrollWidth,regionWidth:region.getBoundingClientRect().width,regionClientWidth:region.clientWidth,tableScrollWidth:region.scrollWidth,tableWidth:region.querySelector("table").getBoundingClientRect().width};
+    });
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
+    expect(dimensions.regionWidth).toBeLessThanOrEqual(dimensions.viewport + 1);
+    expect(dimensions.regionClientWidth).toBeGreaterThan(0);
+    expect(dimensions.tableScrollWidth).toBeGreaterThanOrEqual(dimensions.regionClientWidth);
+    expect(dimensions.tableWidth).toBeGreaterThan(0);
+  }
+});

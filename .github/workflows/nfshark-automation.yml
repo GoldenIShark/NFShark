@@ -145,7 +145,7 @@ jobs:
           }
 
           required_files=(
-            site/index.html site/studio/index.html site/paket/index.html site/brief/index.html
+            site/index.html site/studio/index.html site/paket/index.html site/langganan/index.html site/brief/index.html
             site/faq/index.html site/feedback/index.html
             site/persetujuan/index.html
             site/403/index.html site/404/index.html site/500/index.html
@@ -174,12 +174,16 @@ jobs:
 
           # llms.txt may advertise both the clean HTML route and Markdown source.
           require_text site/llms.txt 'https://nfshark.web.id/paket/'
+          require_text site/llms.txt 'https://nfshark.web.id/langganan/'
+          require_text site/langganan/index.html 'Harga Langganan Pemeliharaan Website'
+          require_text site/langganan/index.html 'Rp15.000'
           require_text site/llms.txt 'https://nfshark.web.id/persetujuan/'
           require_text site/llms.txt 'https://nfshark.web.id/persetujuan.md'
           require_text site/llms.txt 'https://nfshark.web.id/daftar-perubahan-s-k/'
 
           # Sitemap contains canonical public URLs only, never Markdown or legacy .html URLs.
           require_text site/sitemap.txt 'https://nfshark.web.id/paket/'
+          require_text site/sitemap.txt 'https://nfshark.web.id/langganan/'
           require_text site/sitemap.txt 'https://nfshark.web.id/persetujuan/'
           require_text site/sitemap.txt 'https://nfshark.web.id/daftar-perubahan-s-k/'
           forbid_text site/sitemap.txt 'persetujuan.md'
