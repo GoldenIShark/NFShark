@@ -50,8 +50,8 @@ test("homepage has no uncaught JavaScript page errors", async ({ page }) => {
 test("halaman harga paket menampilkan empat kartu dan seluruh rincian paket", async ({ page }) => {
   const response = await page.goto("/paket/");
   expect(response && response.status()).toBe(200);
-  await expect(page).toHaveTitle("Halaman Harga Paket Website");
-  await expect(page.locator("main h1")).toHaveText("Halaman Harga Paket Website");
+  await expect(page).toHaveTitle("Harga Paket Pembuatan Website | NFShark");
+  await expect(page.locator("main h1")).toHaveText("Harga Paket Pembuatan Website");
 
   const headerLinks = page.locator("header a");
   await expect(headerLinks).toHaveCount(1);
