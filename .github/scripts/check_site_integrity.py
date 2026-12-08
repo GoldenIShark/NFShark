@@ -19,6 +19,7 @@ CLEAN_ROUTES = {
     "/persetujuan/": "persetujuan.html",
     "/daftar-perubahan-s-k/": "daftar-perubahan-S&K.html",
     "/paket/": "paket.html",
+    "/langganan/": "langganan.html",
     "/ui-preview/": "ui-preview.html",
     "/403/": "403.html",
     "/404/": "404.html",
@@ -28,6 +29,7 @@ CLEAN_ROUTES = {
 REQUIRED_FILES = (
     "index.html",
     "paket.html",
+    "langganan.html",
     "CNAME",
     "css/common.css",
     "js/skeleton-loading.js",
