@@ -1,6 +1,6 @@
 {
-  "commit_sha": "e5d94254f6b1cb6b653037fd9a2a4603970f9d81",
-  "data_version": "e5d94254f6b1",
+  "commit_sha": "e24326feeb2188b680b3362e714e3e93fed89720",
+  "data_version": "e24326feeb21",
   "schema_version": 1,
   "documents": [
     {
@@ -27,6 +27,11 @@
       "path": "kebijakan/revisi.json",
       "size": 4,
       "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "layanan/langganan-website.json",
+      "size": 3749,
+      "sha256": "e4c314fa3225682748e4c5d52ba5f43a12c085362f1b77c9e59a40dff751e4c4"
     },
     {
       "path": "layanan/layanan-lain.json",
