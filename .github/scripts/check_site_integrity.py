@@ -24,6 +24,10 @@ LEGACY_HTML = {
 MANAGED_PAGE_DIRS = {"brief", "faq", "feedback", "persetujuan", "daftar-perubahan-s-k", "paket", "langganan"}
 REQUIRED_FILES = (
     "index.html", "brief/index.html", "faq/index.html", "feedback/index.html",
+    "brief/css/brief.css", "brief/js/brief.js",
+    "faq/css/index.css", "faq/js/index.js",
+    "feedback/css/feedback.css", "feedback/js/feedback.js", "feedback/js/google-form-choice.js",
+    "langganan/css/subscription-page.css",
     "paket/index.html", "langganan/index.html", "persetujuan/index.html",
     "daftar-perubahan-s-k/index.html", "403.html", "404.html", "500.html", "error.html",
     "CNAME", "css/common.css", "css/package-page.css", "js/skeleton-loading.js",
