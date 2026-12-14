@@ -52,10 +52,10 @@ def process_html(path: Path, route: str, root_page: bool) -> None:
     document = path.read_text(encoding="utf-8")
     if root_page:
         base_tag = '<base href="/">'
-        if re.search(r"<base\\b[^>]*>", document, flags=re.I):
-            document = re.sub(r"<base\\b[^>]*>", base_tag, document, count=1, flags=re.I)
+        if re.search(r"<base\b[^>]*>", document, flags=re.I):
+            document = re.sub(r"<base\b[^>]*>", base_tag, document, count=1, flags=re.I)
         else:
-            document = re.sub(r"<head([^>]*)>", lambda match: match.group(0) + "\\n    " + base_tag, document, count=1, flags=re.I)
+            document = re.sub(r"<head([^>]*)>", lambda match: match.group(0) + "\n    " + base_tag, document, count=1, flags=re.I)
     pattern = re.compile(r'\b(href|src|action|poster)=(["\'])(.*?)\2', re.I)
     document = pattern.sub(lambda m: f'{m.group(1)}={m.group(2)}{clean_reference(m.group(3), route, root_page)}{m.group(2)}', document)
     canonical = f'<link rel="canonical" href="https://nfshark.web.id{route}">'
