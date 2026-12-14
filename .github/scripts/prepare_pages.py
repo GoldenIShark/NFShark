@@ -48,7 +48,7 @@ def clean_reference(value: str, current_route: str, root_page: bool) -> str:
 
 def process_html(path: Path, route: str, root_page: bool) -> None:
     document = path.read_text(encoding="utf-8")
-    if root_page and "<base " not in document.lower():
+    if root_page and route == "/" and "<base " not in document.lower():
         document = re.sub(r"<head([^>]*)>", r'<head\1>\n    <base href="/">', document, count=1, flags=re.I)
     pattern = re.compile(r'\b(href|src|action|poster)=(["\'])(.*?)\2', re.I)
     document = pattern.sub(lambda m: f'{m.group(1)}={m.group(2)}{clean_reference(m.group(3), route, root_page)}{m.group(2)}', document)
