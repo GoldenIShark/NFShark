@@ -29,6 +29,8 @@ def clean_reference(value: str, current_route: str, root_page: bool) -> str:
         return current_route + value
     match = re.match(r"^([^?#]*)([?#].*)?$", value)
     path, suffix = match.group(1), match.group(2) or ""
+    if path in ("/studio", "/studio/", "studio", "studio/"):
+        return "/" + suffix
     if path in ("", "."):
         return current_route + suffix
     if path == "index.html":
@@ -48,8 +50,12 @@ def clean_reference(value: str, current_route: str, root_page: bool) -> str:
 
 def process_html(path: Path, route: str, root_page: bool) -> None:
     document = path.read_text(encoding="utf-8")
-    if root_page and route == "/" and "<base " not in document.lower():
-        document = re.sub(r"<head([^>]*)>", r'<head\1>\n    <base href="/">', document, count=1, flags=re.I)
+    if root_page:
+        base_tag = '<base href="/">'
+        if re.search(r"<base\\b[^>]*>", document, flags=re.I):
+            document = re.sub(r"<base\\b[^>]*>", base_tag, document, count=1, flags=re.I)
+        else:
+            document = re.sub(r"<head([^>]*)>", lambda match: match.group(0) + "\\n    " + base_tag, document, count=1, flags=re.I)
     pattern = re.compile(r'\b(href|src|action|poster)=(["\'])(.*?)\2', re.I)
     document = pattern.sub(lambda m: f'{m.group(1)}={m.group(2)}{clean_reference(m.group(3), route, root_page)}{m.group(2)}', document)
     canonical = f'<link rel="canonical" href="https://nfshark.web.id{route}">'
@@ -96,10 +102,6 @@ def main() -> None:
 
     # Preserve the legacy S&K endpoint as rendered HTML.
     (OUTPUT / "persetujuan.html").write_text(agreement_html, encoding="utf-8")
-    studio = OUTPUT / "studio"
-    studio.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / "index.html", studio / "index.html")
-
     for filename in ("403.html", "404.html", "500.html", "error.html"):
         source = ROOT / filename
         if source.is_file():
@@ -116,11 +118,10 @@ def main() -> None:
 
     for page in OUTPUT.rglob("*.html"):
         rel = page.relative_to(OUTPUT)
-        if rel.parent.as_posix() == "studio": route = "/studio/"
-        elif rel.name == "index.html" and rel.parent != Path("."): route = "/" + rel.parent.as_posix().strip("/") + "/"
+        if rel.name == "index.html" and rel.parent != Path("."): route = "/" + rel.parent.as_posix().strip("/") + "/"
         elif rel.name in ROUTES: route = "/" + ROUTES[rel.name] + "/"
         else: route = "/" if rel.name == "index.html" else "/" + rel.stem + "/"
-        root_page = rel.parent == Path(".") or (rel.parent.as_posix() in (*ROUTES.values(), "studio") and rel.name == "index.html")
+        root_page = rel.parent == Path(".") or (rel.parent.as_posix() in ROUTES.values() and rel.name == "index.html")
         process_html(page, route, root_page)
 
     for filename, slug in ROUTES.items():

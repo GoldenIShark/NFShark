@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN_ROUTES = {
-    "/": "index.html", "/studio/": "index.html",
+    "/": "index.html",
     "/brief/": "brief/index.html", "/faq/": "faq/index.html",
     "/feedback/": "feedback/index.html", "/persetujuan/": "persetujuan/index.html",
     "/daftar-perubahan-s-k/": "daftar-perubahan-s-k/index.html",
@@ -24,10 +24,10 @@ LEGACY_HTML = {
 MANAGED_PAGE_DIRS = {"brief", "faq", "feedback", "persetujuan", "daftar-perubahan-s-k", "paket", "langganan"}
 REQUIRED_FILES = (
     "index.html", "brief/index.html", "faq/index.html", "feedback/index.html",
-    "brief/css/brief.css", "brief/js/brief.js",
+    "brief/css/index.css", "brief/js/index.js",
     "faq/css/index.css", "faq/js/index.js",
-    "feedback/css/feedback.css", "feedback/js/feedback.js", "feedback/js/google-form-choice.js",
-    "langganan/css/subscription-page.css",
+    "feedback/css/index.css", "feedback/js/index.js", "feedback/js/google-form-choice.js",
+    "langganan/css/index.css",
     "paket/index.html", "langganan/index.html", "persetujuan/index.html",
     "daftar-perubahan-s-k/index.html", "403.html", "404.html", "500.html", "error.html",
     "CNAME", "css/common.css", "css/package-page.css", "js/skeleton-loading.js",
@@ -53,6 +53,7 @@ def resolve_local_reference(source: Path, reference: str) -> Path | None:
     parsed = urlsplit(reference)
     if parsed.scheme or parsed.netloc or not parsed.path: return None
     raw = unquote(parsed.path)
+    if raw in ("/studio", "/studio/"): return ROOT / "index.html"
     if raw in CLEAN_ROUTES: return ROOT / CLEAN_ROUTES[raw]
     normalized_raw = raw.lstrip("/")
     if normalized_raw in LEGACY_HTML: return ROOT / LEGACY_HTML[normalized_raw]

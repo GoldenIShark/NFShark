@@ -75,9 +75,9 @@ jobs:
           set -euo pipefail
           required_files=(
             index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html persetujuan/index.html daftar-perubahan-s-k/index.html CNAME css/common.css js/skeleton-loading.js
-            brief/css/brief.css brief/js/brief.js faq/css/index.css faq/js/index.js
-            feedback/css/feedback.css feedback/js/feedback.js feedback/js/google-form-choice.js
-            langganan/css/subscription-page.css
+            brief/css/index.css brief/js/index.js faq/css/index.css faq/js/index.js
+            feedback/css/index.css feedback/js/index.js feedback/js/google-form-choice.js
+            langganan/css/index.css
             data/packages.json assets/fonts/fonts.css
             data/nfshark-ai/manifest.json
             data/nfshark-ai/informasi/faq.json
@@ -148,12 +148,12 @@ jobs:
           }
 
           required_files=(
-            site/index.html site/studio/index.html site/paket/index.html site/langganan/index.html site/brief/index.html
+            site/index.html site/paket/index.html site/langganan/index.html site/brief/index.html
             site/faq/index.html site/feedback/index.html
-            site/brief/css/brief.css site/brief/js/brief.js
+            site/brief/css/index.css site/brief/js/index.js
             site/faq/css/index.css site/faq/js/index.js
-            site/feedback/css/feedback.css site/feedback/js/feedback.js site/feedback/js/google-form-choice.js
-            site/langganan/css/subscription-page.css
+            site/feedback/css/index.css site/feedback/js/index.js site/feedback/js/google-form-choice.js
+            site/langganan/css/index.css
             site/persetujuan/index.html
             site/403/index.html site/404/index.html site/500/index.html
             site/error/index.html
@@ -211,6 +211,11 @@ jobs:
               exit 1
             fi
           done
+
+          if [[ -e site/studio ]]; then
+            echo "::error::Direktori /studio/ tidak boleh dibuat; beranda harus berada di root."
+            exit 1
+          fi
 
           echo "Paket publik lulus seluruh pemeriksaan."
 
