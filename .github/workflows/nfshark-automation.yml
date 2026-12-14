@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           required_files=(
-            index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html persetujuan/index.html daftar-perubahan-s-k/index.html CNAME css/common.css js/skeleton-loading.js
+            index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html persetujuan/index.html daftar-perubahan-s-k/index.html CNAME css/common.css js/skeleton-loading.js\n            brief/css/brief.css brief/js/brief.js faq/css/index.css faq/js/index.js\n            feedback/css/feedback.css feedback/js/feedback.js feedback/js/google-form-choice.js\n            langganan/css/subscription-page.css
             data/packages.json assets/fonts/fonts.css
             data/nfshark-ai/manifest.json
             data/nfshark-ai/informasi/faq.json
@@ -146,7 +146,7 @@ jobs:
 
           required_files=(
             site/index.html site/studio/index.html site/paket/index.html site/langganan/index.html site/brief/index.html
-            site/faq/index.html site/feedback/index.html
+            site/faq/index.html site/feedback/index.html\n            site/brief/css/brief.css site/brief/js/brief.js\n            site/faq/css/index.css site/faq/js/index.js\n            site/feedback/css/feedback.css site/feedback/js/feedback.js site/feedback/js/google-form-choice.js\n            site/langganan/css/subscription-page.css
             site/persetujuan/index.html
             site/403/index.html site/404/index.html site/500/index.html
             site/error/index.html
