@@ -134,7 +134,7 @@ test("halaman langganan menampilkan tarif, cakupan, dan ketentuan pemeliharaan",
   const headerLinks = page.locator("header a");
   await expect(headerLinks).toHaveCount(1);
   await expect(headerLinks).toHaveText("⟨ Kembali ke halaman");
-  await expect(headerLinks).toHaveAttribute("href", "/studio/");
+  await expect(headerLinks).toHaveAttribute("href", "/");
   const table = page.locator(".subscription-table");
   await expect(table.locator("thead th")).toHaveCount(5);
   await expect(table.locator("tbody tr")).toHaveCount(8);
