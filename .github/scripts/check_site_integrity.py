@@ -54,8 +54,9 @@ def resolve_local_reference(source: Path, reference: str) -> Path | None:
     if parsed.scheme or parsed.netloc or not parsed.path: return None
     raw = unquote(parsed.path)
     if raw in CLEAN_ROUTES: return ROOT / CLEAN_ROUTES[raw]
-    if raw in LEGACY_HTML: return ROOT / LEGACY_HTML[raw]
-    if raw.startswith("/"): candidate = ROOT / raw.lstrip("/")
+    normalized_raw = raw.lstrip("/")
+    if normalized_raw in LEGACY_HTML: return ROOT / LEGACY_HTML[normalized_raw]
+    if raw.startswith("/"): candidate = ROOT / normalized_raw
     else: candidate = source.parent / raw
     candidate = candidate.resolve()
     try: candidate.relative_to(ROOT.resolve())
