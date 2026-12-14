@@ -56,11 +56,11 @@ test("halaman harga paket menampilkan empat kartu dan seluruh rincian paket", as
   const headerLinks = page.locator("header a");
   await expect(headerLinks).toHaveCount(1);
   await expect(headerLinks).toHaveText("⟨ Kembali ke halaman");
-  await expect(headerLinks).toHaveAttribute("href", "/studio/");
+  await expect(headerLinks).toHaveAttribute("href", "/");
   await page.keyboard.press("Tab");
   await expect(headerLinks).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/studio/);
+  await expect(page).toHaveURL(/\/$/);
 
   await page.goto("/paket/");
   const cards = page.locator("#studio-package-list > .package-card");
@@ -171,4 +171,33 @@ test("halaman langganan responsif dan tabel tetap dapat digeser pada layar kecil
     expect(dimensions.tableScrollWidth).toBeGreaterThanOrEqual(dimensions.regionClientWidth);
     expect(dimensions.tableWidth).toBeGreaterThan(0);
   }
+});
+
+test("halaman bertingkat memuat semua aset CSS, JavaScript, dan media lokal tanpa 404", async ({ page }) => {
+  const failedResources = [];
+  page.on("response", (response) => {
+    const url = new URL(response.url());
+    if (
+      url.origin === "http://127.0.0.1:4173" &&
+      response.status() >= 400 &&
+      ["stylesheet", "script", "image", "font"].includes(response.request().resourceType())
+    ) {
+      failedResources.push({ status: response.status(), url: response.url() });
+    }
+  });
+
+  for (const route of [
+    "/paket/",
+    "/langganan/",
+    "/brief/",
+    "/faq/",
+    "/feedback/",
+    "/persetujuan/",
+    "/daftar-perubahan-s-k/"
+  ]) {
+    const response = await page.goto(route, { waitUntil: "load" });
+    expect(response && response.status(), `Halaman ${route} harus tersedia`).toBe(200);
+  }
+
+  expect(failedResources, "Tidak boleh ada aset CSS/JS/media lokal yang gagal dimuat").toEqual([]);
 });
