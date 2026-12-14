@@ -85,6 +85,15 @@ def main() -> None:
         if content is None: shutil.copy2(source, route_dir / "index.html")
         else: (route_dir / "index.html").write_text(content, encoding="utf-8")
 
+    # Copy page-specific assets beside each organized page. Shared CSS/JS stay global.
+    for filename, source_relative in PAGE_SOURCES.items():
+        source_dir = (ROOT / source_relative).parent
+        route_dir = OUTPUT / ROUTES[filename]
+        for asset_dir in ("css", "js"):
+            source_assets = source_dir / asset_dir
+            if source_assets.is_dir():
+                shutil.copytree(source_assets, route_dir / asset_dir)
+
     # Preserve the legacy S&K endpoint as rendered HTML.
     (OUTPUT / "persetujuan.html").write_text(agreement_html, encoding="utf-8")
     studio = OUTPUT / "studio"
