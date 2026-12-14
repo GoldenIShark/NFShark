@@ -52,9 +52,6 @@ def resolve_local_reference(source: Path, reference: str) -> Path | None:
     if raw in CLEAN_ROUTES: return ROOT / CLEAN_ROUTES[raw]
     if raw in LEGACY_HTML: return ROOT / LEGACY_HTML[raw]
     if raw.startswith("/"): candidate = ROOT / raw.lstrip("/")
-    elif source.parent.name in MANAGED_PAGE_DIRS and source.name == "index.html":
-        # Build adds <base href="/"> to these first-party page documents.
-        candidate = ROOT / raw
     else: candidate = source.parent / raw
     candidate = candidate.resolve()
     try: candidate.relative_to(ROOT.resolve())
