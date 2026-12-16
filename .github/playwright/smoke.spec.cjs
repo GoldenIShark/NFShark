@@ -25,6 +25,77 @@ test("main navigation destinations are available", async ({ page }) => {
   }
 });
 
+
+test("navigasi Jelajahi menampilkan enam tujuan aktif dan tombol Tampilan semua pada desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const list = page.locator("#explore-list");
+  const links = list.locator("a.explore-item");
+  const toggle = page.locator("#explore-toggle");
+  await expect(page.locator("#explore-title")).toHaveText("Jelajahi");
+  await expect(links).toHaveCount(6);
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  const expected = ["/langganan/", "/brief/", "/paket/", "/faq/", "/faq/#bantuan", "/persetujuan/"];
+  expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(expected);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(list).toHaveClass(/is-expanded/);
+  await expect(toggle).toHaveText("Tampilkan lebih sedikit");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(list).not.toHaveClass(/is-expanded/);
+  await expect(toggle).toHaveText("Tampilan semua");
+});
+
+test("navigasi Jelajahi dapat digunakan dengan keyboard dan tetap ringkas pada desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto("/");
+  const toggle = page.locator("#explore-toggle");
+  await toggle.focus();
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#explore-list > li")).toHaveCount(6);
+});
+
+test("navigasi Jelajahi menjadi deretan geser horizontal pada tujuh viewport mobile dan tablet", async ({ page }) => {
+  for (const width of [320, 375, 390, 414, 600, 767, 768]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    const dimensions = await page.locator("#explore-list").evaluate((list) => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth,
+      scrollWidth: list.scrollWidth,
+      clientWidth: list.clientWidth,
+      itemCount: list.children.length
+    }));
+    expect(dimensions.document, `Tidak boleh ada overflow halaman pada ${width}px`).toBeLessThanOrEqual(dimensions.viewport + 1);
+    expect(dimensions.itemCount).toBe(6);
+    if (width <= 767) expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+  }
+});
+
+test("tautan Jelajahi mengarah ke halaman dan anchor yang tersedia", async ({ page }) => {
+  await page.goto("/");
+  const targets = ["/langganan/", "/brief/", "/paket/", "/faq/", "/persetujuan/"];
+  for (const target of targets) {
+    const response = await page.request.get(target);
+    expect(response && response.status(), `Tujuan ${target} harus tersedia`).toBe(200);
+  }
+  await page.goto("/faq/#bantuan");
+  await expect(page.locator("#bantuan")).toBeAttached();
+  await page.goto("/faq/#pemeliharaan");
+  await expect(page.locator("#pemeliharaan")).toBeAttached();
+});
+
+test("navigasi Jelajahi menghormati reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const transitionDuration = await page.locator(".explore-item").first().evaluate((item) => getComputedStyle(item).transitionDuration);
+  expect(transitionDuration.split(",").every((value) => Number.parseFloat(value) === 0)).toBeTruthy();
+});
+
 test("homepage fits a common mobile viewport without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
