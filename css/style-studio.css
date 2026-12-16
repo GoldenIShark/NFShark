@@ -874,7 +874,7 @@ section[id] {
 
 
 /* ==========================================================================
-   NAVIGASI JELAJAHI — full-width horizontal navigation
+   NAVIGASI JELAJAHI — horizontal mobile, compact desktop, expandable grid
    ========================================================================== */
 .explore-strip {
   width: 100%;
@@ -886,13 +886,21 @@ section[id] {
 }
 
 .explore-panel {
-  width: calc(100% - 3rem);
+  box-sizing: border-box;
+  width: calc(100% - 2.5rem);
   max-width: 1180px;
   min-width: 0;
   margin-inline: auto;
+  padding: 0.15rem clamp(0.85rem, 2vw, 1.4rem);
+  border-inline: 1px solid var(--studio-dark-border);
+  background: transparent;
 }
 
 .explore-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0 0 0.9rem;
 }
 
@@ -902,32 +910,50 @@ section[id] {
   font-size: clamp(1.55rem, 3vw, 2rem);
 }
 
+.explore-toggle {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--studio-dark-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--studio-light-text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.explore-toggle:hover,
+.explore-toggle:focus-visible {
+  border-color: var(--studio-mint);
+  background: rgba(45, 212, 191, 0.1);
+}
+
+.explore-toggle:focus-visible {
+  outline: 2px solid var(--studio-lime);
+  outline-offset: 3px;
+}
+
 .explore-list {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 0.75rem;
   width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 0.15rem 0 0.7rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0.15rem;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(45, 212, 191, 0.65) rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0 0.35rem;
   list-style: none;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
+}
+
+.explore-list.is-expanded {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .explore-list > li {
   display: flex;
-  flex: 1 0 150px;
   min-width: 0;
-  max-width: 190px;
-  scroll-snap-align: start;
 }
 
 .explore-item {
@@ -940,7 +966,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.75rem 0.65rem;
+  padding: 0.75rem 0.55rem;
   border: 1px solid rgba(45, 212, 191, 0.2);
   border-radius: 12px;
   background: rgba(9, 25, 21, 0.28);
@@ -978,41 +1004,38 @@ section[id] {
   outline-offset: 2px;
 }
 
-.explore-list::-webkit-scrollbar { height: 5px; }
-.explore-list::-webkit-scrollbar-track {
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-}
-.explore-list::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(45, 212, 191, 0.65);
+@media (min-width: 768px) and (max-width: 1023px) {
+  .explore-list { gap: 0.55rem; }
+  .explore-item { min-height: 100px; font-size: 0.76rem; }
+  .explore-list.is-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
-  .explore-strip {
-    padding: 1.1rem 0;
-  }
-
-  .explore-header {
-    margin-bottom: 0.75rem;
-  }
-
+  .explore-strip { padding: 1.1rem 0; }
+  .explore-panel { width: calc(100% - 2rem); padding-inline: 0.75rem; }
+  .explore-header { margin-bottom: 0.75rem; }
+  .explore-toggle { display: none; }
   .explore-list {
+    display: flex;
     gap: 0.65rem;
-    padding-bottom: 0.65rem;
+    padding: 0.15rem 0 0.65rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.15rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(45, 212, 191, 0.65) rgba(255, 255, 255, 0.08);
+    -webkit-overflow-scrolling: touch;
   }
-
   .explore-list > li {
     flex: 0 0 clamp(124px, 36vw, 150px);
-    max-width: none;
+    scroll-snap-align: start;
   }
-
-  .explore-item {
-    min-height: 100px;
-    padding: 0.75rem 0.55rem;
-    font-size: 0.78rem;
-  }
-
+  .explore-item { min-height: 100px; font-size: 0.78rem; }
+  .explore-list::-webkit-scrollbar { height: 5px; }
+  .explore-list::-webkit-scrollbar-track { border-radius: 999px; background: rgba(255,255,255,.08); }
+  .explore-list::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(45,212,191,.65); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1021,7 +1044,6 @@ section[id] {
   .explore-item:focus-visible { transform: none; }
   .explore-list { scroll-behavior: auto; }
 }
-
 
 /* Halaman Harga Paket Pembuatan Website */
 .package-page-header .studio-header-inner {
