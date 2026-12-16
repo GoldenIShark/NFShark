@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/style-studio.css?v=20261129-1" />
     <link rel="stylesheet" href="css/loading.css?v=20261121-1" />
     <script src="js/loading.js" defer></script>    <script src="js/skeleton-loading.js" defer></script>
+    <script src="/js/explore-navigation.js" defer></script>
     <link rel="icon" type="image/webp" href="/assets/Logo/Logo.webp" />
     <link rel="apple-touch-icon" href="/assets/Logo/Logo.webp" />
       <link rel="icon" type="image/webp" href="/assets/Logo/Logo.webp" />
@@ -60,15 +61,18 @@
           <div class="studio-container explore-panel">
             <div class="explore-header">
               <h2 class="serif-heading explore-title" id="explore-title">Jelajahi</h2>
+              <button class="explore-toggle" id="explore-toggle" type="button" aria-expanded="false" aria-controls="explore-list" hidden>
+                Tampilan semua
+              </button>
             </div>
-            <nav aria-label="Jelajahi layanan dan informasi NFShark">
+            <nav aria-labelledby="explore-title" aria-label="Jelajahi layanan dan informasi NFShark">
               <ul class="explore-list" id="explore-list">
-                <li><a class="explore-item" href="/langganan/"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/explore/icons.svg#repeat"></use></svg><span>Langganan Website</span></a></li>
-                <li><a class="explore-item" href="brief.html"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/explore/icons.svg#message-square"></use></svg><span>Pesan Website</span></a></li>
-                <li><a class="explore-item" href="/paket/"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/explore/icons.svg#layers"></use></svg><span>Paket Website</span></a></li>
-                <li><a class="explore-item" href="faq.html"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/explore/icons.svg#circle-question-mark"></use></svg><span>FAQ</span></a></li>
-                <li><a class="explore-item" href="faq.html#bantuan"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/explore/icons.svg#life-buoy"></use></svg><span>Bantuan</span></a></li>
-                <li><a class="explore-item" href="persetujuan.html"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/explore/icons.svg#file-text"></use></svg><span>Syarat &amp; Ketentuan</span></a></li>
+                <li><a class="explore-item" href="/langganan/"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/explore/icons.svg#repeat"></use></svg><span>Langganan Website</span></a></li>
+                <li><a class="explore-item" href="/brief/"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/explore/icons.svg#message-square"></use></svg><span>Pesan Website</span></a></li>
+                <li><a class="explore-item" href="/paket/"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/explore/icons.svg#layers"></use></svg><span>Paket Website</span></a></li>
+                <li><a class="explore-item" href="/faq/"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/explore/icons.svg#circle-question-mark"></use></svg><span>FAQ</span></a></li>
+                <li><a class="explore-item" href="/faq/#bantuan"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/explore/icons.svg#life-buoy"></use></svg><span>Bantuan</span></a></li>
+                <li><a class="explore-item" href="/persetujuan/"><svg class="explore-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/explore/icons.svg#file-text"></use></svg><span>Syarat &amp; Ketentuan</span></a></li>
               </ul>
             </nav>
             
