@@ -26,54 +26,135 @@ test("main navigation destinations are available", async ({ page }) => {
 });
 
 
-test("navigasi Jelajahi menampilkan enam tujuan aktif dan tombol Tampilan semua pada desktop", async ({ page }) => {
+test("navigasi Jelajahi menampilkan enam tautan aktif dan tata letak desktop yang dapat diperluas", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   const list = page.locator("#explore-list");
   const links = list.locator("a.explore-item");
   const toggle = page.locator("#explore-toggle");
+
   await expect(page.locator("#explore-title")).toHaveText("Jelajahi");
+  await expect(page.locator('nav[aria-label="Jelajahi layanan dan informasi NFShark"]')).toBeVisible();
   await expect(links).toHaveCount(6);
   await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveText("Tampilan semua");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAttribute("aria-controls", "explore-list");
+
   const expected = ["/langganan/", "/brief/", "/paket/", "/faq/", "/faq/#bantuan", "/persetujuan/"];
   expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(expected);
+
+  const compactLayout = await list.evaluate((element) => ({
+    rows: new Set([...element.children].map((item) => Math.round(item.getBoundingClientRect().top))).size,
+    columns: getComputedStyle(element).gridTemplateColumns.split(" ").length
+  }));
+  expect(compactLayout.rows).toBe(1);
+  expect(compactLayout.columns).toBe(6);
+
+  const targetSizes = await links.evaluateAll((items) => items.map((item) => {
+    const rect = item.getBoundingClientRect();
+    return { width: rect.width, height: rect.height };
+  }));
+  for (const size of targetSizes) {
+    expect(size.width).toBeGreaterThanOrEqual(44);
+    expect(size.height).toBeGreaterThanOrEqual(44);
+  }
+  const toggleHeight = await toggle.evaluate((element) => element.getBoundingClientRect().height);
+  expect(toggleHeight).toBeGreaterThanOrEqual(44);
+
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(list).toHaveClass(/is-expanded/);
   await expect(toggle).toHaveText("Tampilkan lebih sedikit");
+  const expandedLayout = await list.evaluate((element) => ({
+    rows: new Set([...element.children].map((item) => Math.round(item.getBoundingClientRect().top))).size,
+    columns: getComputedStyle(element).gridTemplateColumns.split(" ").length
+  }));
+  expect(expandedLayout.rows).toBe(2);
+  expect(expandedLayout.columns).toBe(3);
+
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(list).not.toHaveClass(/is-expanded/);
   await expect(toggle).toHaveText("Tampilan semua");
 });
 
-test("navigasi Jelajahi dapat digunakan dengan keyboard dan tetap ringkas pada desktop", async ({ page }) => {
+test("navigasi Jelajahi mendukung keyboard, urutan fokus, dan aktivasi tautan", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto("/");
   const toggle = page.locator("#explore-toggle");
+  const firstLink = page.locator("#explore-list a.explore-item").first();
+
   await toggle.focus();
   await expect(toggle).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("#explore-list > li")).toHaveCount(6);
+  await page.keyboard.press("Space");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+  await toggle.focus();
+  await page.keyboard.press("Tab");
+  await expect(firstLink).toBeFocused();
+  const focusStyle = await firstLink.evaluate((element) => ({
+    outlineStyle: getComputedStyle(element).outlineStyle,
+    outlineWidth: getComputedStyle(element).outlineWidth
+  }));
+  expect(focusStyle.outlineStyle).not.toBe("none");
+  expect(Number.parseFloat(focusStyle.outlineWidth)).toBeGreaterThan(0);
+
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/langganan\/$/);
 });
 
-test("navigasi Jelajahi menjadi deretan geser horizontal pada tujuh viewport mobile dan tablet", async ({ page }) => {
-  for (const width of [320, 375, 390, 414, 600, 767, 768]) {
+test("navigasi Jelajahi responsif pada sembilan ukuran mobile, tablet, dan desktop", async ({ page }) => {
+  for (const width of [320, 375, 390, 414, 600, 767, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("/");
-    const dimensions = await page.locator("#explore-list").evaluate((list) => ({
+    const list = page.locator("#explore-list");
+    const dimensions = await list.evaluate((element) => ({
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth,
-      scrollWidth: list.scrollWidth,
-      clientWidth: list.clientWidth,
-      itemCount: list.children.length
+      scrollWidth: element.scrollWidth,
+      clientWidth: element.clientWidth,
+      itemCount: element.children.length,
+      overflowX: getComputedStyle(element).overflowX,
+      rows: new Set([...element.children].map((item) => Math.round(item.getBoundingClientRect().top))).size
     }));
+
     expect(dimensions.document, `Tidak boleh ada overflow halaman pada ${width}px`).toBeLessThanOrEqual(dimensions.viewport + 1);
     expect(dimensions.itemCount).toBe(6);
-    if (width <= 767) expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+    if (width <= 767) {
+      expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+      expect(dimensions.overflowX).toBe("auto");
+      const sizes = await list.locator("a.explore-item").evaluateAll((items) => items.map((item) => {
+        const rect = item.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      }));
+      for (const size of sizes) {
+        expect(size.width).toBeGreaterThanOrEqual(44);
+        expect(size.height).toBeGreaterThanOrEqual(44);
+      }
+    } else {
+      expect(dimensions.rows).toBe(1);
+    }
   }
+});
+
+test("navigasi Jelajahi dapat digeser horizontal tanpa mengganggu scroll vertikal halaman", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const list = page.locator("#explore-list");
+  await list.hover();
+  await page.mouse.wheel(260, 0);
+  await expect.poll(() => list.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+
+  const horizontalPosition = await list.evaluate((element) => element.scrollLeft);
+  const verticalPosition = await page.evaluate(() => window.scrollY);
+  await list.hover();
+  await page.mouse.wheel(0, 260);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(verticalPosition);
+  await expect.poll(() => list.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  expect(horizontalPosition).toBeGreaterThan(0);
 });
 
 test("tautan Jelajahi mengarah ke halaman dan anchor yang tersedia", async ({ page }) => {
@@ -92,21 +173,22 @@ test("tautan Jelajahi mengarah ke halaman dan anchor yang tersedia", async ({ pa
 test("navigasi Jelajahi menghormati reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const transitionDurations = await page.locator(".explore-item").first().evaluate((item) =>
-    getComputedStyle(item).transitionDuration.split(",").map((value) => {
+  const firstItem = page.locator(".explore-item").first();
+  const motionStyles = await firstItem.evaluate((item) => ({
+    transitionDurations: getComputedStyle(item).transitionDuration.split(",").map((value) => {
       const match = value.trim().match(/^([\d.eE+-]+)(ms|s)$/);
       if (!match) return Number.POSITIVE_INFINITY;
       const duration = Number(match[1]);
       return match[2] === "s" ? duration * 1000 : duration;
-    })
-  );
-  expect(transitionDurations.length).toBeGreaterThan(0);
-  expect(transitionDurations.every((duration) => duration <= 0.01)).toBeTruthy();
+    }),
+    scrollBehavior: getComputedStyle(document.querySelector("#explore-list")).scrollBehavior
+  }));
+  expect(motionStyles.transitionDurations.length).toBeGreaterThan(0);
+  expect(motionStyles.transitionDurations.every((duration) => duration <= 0.01)).toBeTruthy();
+  expect(motionStyles.scrollBehavior).toBe("auto");
 
-  const firstItem = page.locator(".explore-item").first();
   await firstItem.hover();
-  const hoverTransform = await firstItem.evaluate((item) => getComputedStyle(item).transform);
-  expect(hoverTransform).toBe("none");
+  await expect.poll(() => firstItem.evaluate((item) => getComputedStyle(item).transform)).toBe("none");
 });
 
 test("homepage fits a common mobile viewport without horizontal overflow", async ({ page }) => {
