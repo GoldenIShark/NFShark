@@ -1,7 +1,7 @@
 # Rancangan dan Arahan Navigasi Jelajahi NFShark
 
 ## Tujuan
-Menambahkan navigasi ringkas bernama **Jelajahi** pada halaman `/studio` sebagai pengganti container informasi yang saat ini berisi:
+Menambahkan navigasi ringkas bernama **Jelajahi** pada homepage studio (`/`, sumber `index.html`) sebagai pengganti container informasi yang sebelumnya berisi:
 - Minimalist Editorial
 - Website yang dirancang mengikuti kebutuhan Anda.
 - Fleksibel dalam desain, nyaman digunakan, dan responsif di berbagai perangkat.
@@ -23,21 +23,21 @@ Gunakan judul **Jelajahi**.
 - Pertahankan gaya visual, tipografi, warna, radius, dan pola interaksi yang sudah berlaku pada website NFShark. Gunakan desain mobile-first.
 
 ### Menu dan tujuan
-Urutan menu yang direncanakan:
-1. **Langganan Website** — sementara menuju `faq.html#pemeliharaan` karena FAQ saat ini sudah memuat informasi tarif dan cakupan pemeliharaan. Setelah halaman khusus pada Tugas 12 tersedia, ganti tujuan ke halaman tersebut.
-2. **Pesan Website** — menuju `brief.html` yang sudah ada; jangan membuat formulir pemesanan duplikat.
-3. **Paket Website** — selama Tugas 7 menuju anchor `#pricing` pada homepage. Pertahankan section dan tabel paket di homepage sampai Tugas 9; pemindahan konten dan penggantian tujuan tautan menjadi tanggung jawab Tugas 9.
-4. **FAQ** — menuju `faq.html` yang sudah ada.
-5. **Bantuan** — menuju bagian bantuan `faq.html#bantuan` yang sudah ada.
-6. **Syarat & Ketentuan** — menuju `persetujuan.html` yang sudah ada.
+Urutan menu dan tujuan final setelah halaman-halaman terkait tersedia:
+1. **Langganan Website** — `/langganan/`, halaman khusus yang diselesaikan pada Tugas 12.
+2. **Pesan Website** — `/brief/`, halaman Brief yang sudah ada; jangan membuat formulir pemesanan duplikat.
+3. **Paket Website** — `/paket/`, halaman Harga Paket Pembuatan Website yang diselesaikan pada Tugas 9.
+4. **FAQ** — `/faq/`.
+5. **Bantuan** — `/faq/#bantuan`.
+6. **Syarat & Ketentuan** — `/persetujuan/`.
 
-Catatan ruang lingkup: penambahan fitur baru tahap awal adalah **Langganan Website**. Pada Tugas 7, gunakan tujuan sementara yang benar-benar tersedia: FAQ Pemeliharaan untuk Langganan Website dan anchor #pricing untuk Paket Website. Halaman khusus Langganan Website dikerjakan pada Tugas 12, sedangkan pemindahan konten paket dan penggantian URL dilakukan pada Tugas 9. Menu lain hanya ditampilkan jika halaman atau anchor tujuannya sudah tersedia dan dapat diverifikasi.
+Tautan sementara yang tercantum pada rancangan awal telah digantikan oleh rute final di atas karena Tugas 9 dan Tugas 12 sudah selesai. Struktur direktori halaman kemudian diselaraskan pada Tugas 11. Jangan mengembalikan tautan ke file HTML lama atau anchor sementara jika rute final tersedia.
 
-### Tujuan sementara sampai halaman khusus tersedia
-- **Langganan Website:** gunakan `faq.html#pemeliharaan`, yaitu bagian FAQ yang sudah tersedia dan berisi tarif serta cakupan pemeliharaan. Setelah Tugas 12 membuat halaman khusus, ubah tautan ke URL aktual halaman tersebut.
-- **Paket Website:** gunakan `#pricing`, anchor nyata pada homepage. Jangan menghapus, memindahkan, atau menduplikasi section/tabel paket selama Tugas 7. Tugas 9 akan memindahkan konten paket ke halaman baru dan mengganti tautan ini dengan URL aktualnya.
-- **Pesan Website, FAQ, Bantuan, dan Syarat & Ketentuan:** gunakan file/anchor yang sudah ada dan diverifikasi pada repository.
-- Jangan membuat URL fiktif atau membiarkan placeholder `#` tanpa tujuan. Jika target sementara yang disebut di atas tidak lagi tersedia saat implementasi, tunda tautan tersebut dan catat hambatannya.
+### Batasan setelah penyelesaian tugas terkait
+- **Langganan Website:** gunakan halaman khusus `/langganan/`; FAQ Pemeliharaan bukan lagi tujuan utama menu ini.
+- **Paket Website:** gunakan halaman khusus `/paket/`; section/tabel paket telah dipindahkan oleh Tugas 9. Jangan mengembalikan, memindahkan ulang, atau menduplikasi tabel paket ke homepage.
+- **Pesan Website, FAQ, Bantuan, dan Syarat & Ketentuan:** gunakan rute aktual yang tercantum di atas dan pastikan target anchor `#bantuan` tersedia.
+- Jangan membuat URL fiktif atau membiarkan placeholder `#` tanpa tujuan.
 
 ## Perilaku
 - Setiap item harus berupa tautan atau kontrol yang jelas dan dapat diakses dengan keyboard.
@@ -97,10 +97,10 @@ Jangan menulis klaim lisensi yang tidak didukung halaman aset atau ketentuan res
 1. Baca dokumen ini dan semua instruksi repository yang relevan.
 2. Periksa halaman studio, halaman Brief, halaman paket, FAQ, bantuan, dan S&K yang benar-benar ada. Pastikan URL tujuan tidak ditebak.
 3. Periksa container yang akan diganti dan identifikasi CSS/JS yang terkait agar tidak menghapus fungsi lain.
-4. Cari ikon pada sumber yang ditentukan, periksa lisensi per aset, lalu pilih satu gaya ikon yang konsisten.
+4. Periksa ikon SVG lokal yang sudah digunakan serta metadata lisensinya pada `assets/icons/explore/README.md` dan `assets/icons/explore/LICENSE.txt`. Pertahankan keluarga ikon yang konsisten; tidak perlu mengunduh aset baru jika aset yang ada memenuhi kebutuhan.
 5. Simpan metadata lisensi dan atribusi setiap ikon.
 6. Implementasikan navigasi sesuai perilaku responsif di atas. Jangan mengerjakan isi/mesin layanan langganan di luar kebutuhan tautan dan tampilan navigasi.
-7. Pertahankan informasi paket pada homepage dan hubungkan Paket Website ke anchor #pricing. Pemindahan section/tabel ke halaman tersendiri serta penggantian tautan dilakukan pada Tugas 9; jangan mengerjakan pemindahan tersebut dalam Tugas 7.
+7. Tugas 9 telah memindahkan section/tabel paket ke halaman `/paket/`. Pertahankan halaman dan sumber data paket tersebut, hubungkan menu Paket Website ke `/paket/`, dan jangan mengembalikan atau menduplikasi tabel paket pada homepage. Jangan mengubah harga, fitur, atau ketentuan paket.
 8. Uji HP, tablet, desktop, horizontal scroll, tombol Tampilan semua, keyboard, fokus, tautan, dan kondisi reduced motion.
 9. Pastikan tidak ada tautan mati, ikon tanpa catatan lisensi, kesalahan konsol yang relevan, atau regresi pada halaman studio.
 10. Catat file yang berubah dan hasil verifikasi sesuai prosedur `Otomatis/Intruksi.md`.
