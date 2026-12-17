@@ -103,9 +103,9 @@ test("navigasi Jelajahi menghormati reduced motion", async ({ page }) => {
   expect(transitionDurations.length).toBeGreaterThan(0);
   expect(transitionDurations.every((duration) => duration <= 0.01)).toBeTruthy();
 
-  const hoverTransform = await page.locator(".explore-item").first().evaluate((item) =>
-    getComputedStyle(item).transform
-  );
+  const firstItem = page.locator(".explore-item").first();
+  await firstItem.hover();
+  const hoverTransform = await firstItem.evaluate((item) => getComputedStyle(item).transform);
   expect(hoverTransform).toBe("none");
 });
 
