@@ -175,7 +175,7 @@ test("navigasi Jelajahi menghormati reduced motion", async ({ page }) => {
   const firstItem = page.locator(".explore-item").first();
   const motionStyles = await firstItem.evaluate((item) => ({
     transitionDurations: getComputedStyle(item).transitionDuration.split(",").map((value) => {
-      const match = value.trim().match(/^([\\d.eE+-]+)(ms|s)$/);
+      const match = value.trim().match(/^([\d.eE+-]+)(ms|s)$/);
       if (!match) return Number.POSITIVE_INFINITY;
       const duration = Number(match[1]);
       return match[2] === "s" ? duration * 1000 : duration;
