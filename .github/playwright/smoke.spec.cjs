@@ -92,8 +92,21 @@ test("tautan Jelajahi mengarah ke halaman dan anchor yang tersedia", async ({ pa
 test("navigasi Jelajahi menghormati reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const transitionDuration = await page.locator(".explore-item").first().evaluate((item) => getComputedStyle(item).transitionDuration);
-  expect(transitionDuration.split(",").every((value) => Number.parseFloat(value) === 0)).toBeTruthy();
+  const transitionDurations = await page.locator(".explore-item").first().evaluate((item) =>
+    getComputedStyle(item).transitionDuration.split(",").map((value) => {
+      const match = value.trim().match(/^([\d.eE+-]+)(ms|s)$/);
+      if (!match) return Number.POSITIVE_INFINITY;
+      const duration = Number(match[1]);
+      return match[2] === "s" ? duration * 1000 : duration;
+    })
+  );
+  expect(transitionDurations.length).toBeGreaterThan(0);
+  expect(transitionDurations.every((duration) => duration <= 0.01)).toBeTruthy();
+
+  const hoverTransform = await page.locator(".explore-item").first().evaluate((item) =>
+    getComputedStyle(item).transform
+  );
+  expect(hoverTransform).toBe("none");
 });
 
 test("homepage fits a common mobile viewport without horizontal overflow", async ({ page }) => {
