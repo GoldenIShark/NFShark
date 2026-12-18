@@ -367,3 +367,60 @@ test("halaman bertingkat memuat semua aset CSS, JavaScript, dan media lokal tanp
 
   expect(failedResources, "Tidak boleh ada aset CSS/JS/media lokal yang gagal dimuat").toEqual([]);
 });
+
+test("seluruh halaman utama, layanan, portofolio, dan error berjalan pada ponsel, tablet, dan desktop", async ({ page }) => {
+  test.setTimeout(120000);
+  const routes = [
+    "/",
+    "/brief/",
+    "/faq/",
+    "/feedback/",
+    "/paket/",
+    "/langganan/",
+    "/persetujuan/",
+    "/daftar-perubahan-s-k/",
+    "/portofolio/bisnis/",
+    "/portofolio/proposal/",
+    "/portofolio/restoran-basic/",
+    "/portofolio/restoran/",
+    "/portofolio/sekolah/",
+    "/portofolio/toko/",
+    "/403.html",
+    "/404.html",
+    "/500.html",
+    "/error.html"
+  ];
+  const pageErrors = [];
+  const failedResources = [];
+
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("response", (response) => {
+    const url = new URL(response.url());
+    if (
+      url.origin === "http://127.0.0.1:4173" &&
+      response.status() >= 400 &&
+      ["stylesheet", "script", "image", "font"].includes(response.request().resourceType())
+    ) {
+      failedResources.push({ status: response.status(), url: response.url() });
+    }
+  });
+
+  const viewports = [
+    { name: "ponsel", width: 390, height: 844 },
+    { name: "tablet", width: 768, height: 1024 },
+    { name: "desktop", width: 1280, height: 900 }
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    for (const route of routes) {
+      const response = await page.goto(route, { waitUntil: "load" });
+      expect(response && response.status(), `Halaman ${route} harus tersedia pada ${viewport.name}`).toBe(200);
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width, `Halaman ${route} tidak boleh overflow pada ${viewport.name}`).toBeLessThanOrEqual(viewport.width + 1);
+    }
+  }
+
+  expect(pageErrors, "Tidak boleh ada JavaScript page error pada seluruh halaman").toEqual([]);
+  expect(failedResources, "Tidak boleh ada aset CSS/JavaScript/media lokal yang gagal dimuat").toEqual([]);
+});
