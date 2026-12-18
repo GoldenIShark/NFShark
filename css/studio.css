@@ -1,4 +1,205 @@
 /* ==========================================================================
+   Template UI & UX Modular (Editorial Minimalist Kit)
+   ========================================================================== */
+
+/* --- 1. Card Components --- */
+.card-editorial {
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  border: 1px solid transparent;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.card-editorial-dark {
+  background: var(--color-dark-surface);
+  border-color: var(--color-dark-border);
+  color: var(--color-light-text);
+}
+
+.card-editorial-cream {
+  background: var(--color-cream-surface);
+  border-color: var(--color-cream-border);
+  color: var(--color-dark-text);
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-mint);
+}
+
+/* --- 2. Button & Badge Components --- */
+.btn-lime {
+  background: var(--color-lime);
+  color: var(--color-dark-text);
+  border: 2px solid var(--color-lime);
+  font-weight: 700;
+  min-height: var(--button-min-height);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 14px rgba(190, 242, 100, 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+.btn-lime:hover:not(:disabled) {
+  background: #d9f99d;
+  border-color: #d9f99d;
+  color: var(--color-dark-text);
+  transform: translateY(-1px);
+}
+}
+
+.btn-outline-editorial {
+  background: transparent;
+  border: 1px solid var(--color-dark-border);
+  color: var(--color-light-text);
+  min-height: var(--button-min-height);
+  border-radius: var(--radius-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+.btn-outline-editorial:hover:not(:disabled) {
+  border-color: var(--color-mint);
+  color: var(--color-mint);
+}
+}
+
+.badge-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-mint {
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--color-mint);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+}
+
+.badge-lime {
+  background: rgba(190, 242, 100, 0.18);
+  color: #3f6212;
+  border: 1px solid rgba(190, 242, 100, 0.45);
+}
+
+/* --- 3. Form & UI Input Components --- */
+.form-group-editorial {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.label-editorial {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.input-editorial,
+.textarea-editorial {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.input-editorial:focus,
+.textarea-editorial:focus {
+  outline: none;
+  border-color: var(--color-mint);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+}
+
+.textarea-editorial {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* --- 4. Accordion Components (Aksesibel ARIA) --- */
+.accordion-editorial {
+  border-top: 1px solid var(--border);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 1rem 0;
+  background: none;
+  border: none;
+  color: inherit;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.accordion-trigger:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 4px;
+}
+
+.accordion-icon {
+  display: inline-block;
+  transition: transform var(--transition-smooth);
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+  transform: rotate(45deg);
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-smooth), padding var(--transition-smooth);
+  overflow: hidden;
+}
+
+.accordion-panel[aria-hidden="false"],
+.accordion-trigger[aria-expanded="true"] + .accordion-panel {
+  grid-template-rows: 1fr;
+  padding-bottom: 1.25rem;
+}
+
+.accordion-panel-inner {
+  min-height: 0;
+}
+
+/* --- 5. Media Aspect-Ratio Frames --- */
+.frame-editorial {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+  aspect-ratio: 16 / 10;
+}
+
+.frame-editorial img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+
+/* ==========================================================================
    NFShark Studio — Minimalist Editorial Stylesheet
    Digital Agency / Web Design Studio Single-Page Landing Page
    ========================================================================== */

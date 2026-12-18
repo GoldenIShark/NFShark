@@ -4,9 +4,12 @@ Dokumen katalog UI lama telah disederhanakan setelah halaman pratinjau `ui-previ
 
 ## Sumber komponen yang masih aktif
 
-- `css/common.css`: token warna, tipografi, tombol, kartu editorial, formulir editorial, navigasi, footer, dan komponen bersama yang digunakan halaman aktif.
-- `css/style-studio.css`: tata letak dan komponen khusus halaman NFShark Studio.
-- `css/page-template.css`, `css/brief.css`, `css/faq.css`, `css/feedback.css`, dan `css/persetujuan.css`: gaya khusus halaman sesuai namanya.
+- `css/base.css`: variabel, reset, tombol, header, footer, navigasi bersama, dan komponen dasar.
+- `css/studio.css`: desain NFShark Studio dan komponen editorial.
+- `css/effects.css`: loader, skeleton loading, touch feedback, dan efek bersama.
+- `css/effects/transitions.css` serta `css/effects/error-animation.css`: transisi bersama dan animasi halaman error.
+- `css/templates/page-template.css`, `css/studio/package-page.css`, dan `css/legal/persetujuan.css`: gaya bersama untuk kelompok halaman template, paket/langganan, dan persetujuan.
+- CSS khusus halaman tetap berada di direktori masing-masing, seperti `brief/css/index.css`, `faq/css/index.css`, `feedback/css/index.css`, dan `langganan/css/index.css`.
 
 ## Ketentuan pemeliharaan
 

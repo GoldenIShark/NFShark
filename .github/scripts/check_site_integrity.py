@@ -30,7 +30,7 @@ REQUIRED_FILES = (
     "langganan/css/index.css",
     "paket/index.html", "langganan/index.html", "persetujuan/index.html",
     "daftar-perubahan-s-k/index.html", "403.html", "404.html", "500.html", "error.html",
-    "CNAME", "css/common.css", "css/package-page.css", "js/skeleton-loading.js",
+    "CNAME", "css/base.css", "css/studio.css", "css/effects.css", "css/effects/transitions.css", "css/effects/error-animation.css", "css/templates/page-template.css", "css/studio/package-page.css", "css/legal/persetujuan.css", "js/common.js", "js/navigation.js", "js/studio.js", "js/error.js",
     "data/packages.json", "assets/fonts/fonts.css", "data/nfshark-ai/manifest.json",
     "data/nfshark-ai/informasi/faq.json", "data/nfshark-ai/layanan/paket-website.json",
 )
