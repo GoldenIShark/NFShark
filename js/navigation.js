@@ -79,7 +79,7 @@
 
     const currentY = Math.max(0, window.scrollY);
     const delta = currentY - lastScrollY;
-    if (Math.abs(delta) < 3) return;
+    if (Math.abs(delta) < 20) return;
 
     lastScrollY = currentY;
     if (delta > 0) show();
