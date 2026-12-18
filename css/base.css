@@ -230,11 +230,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
     align-items: end;
     gap: .2rem;
     width: 100%;
-    min-height: 76px;
+    min-height: 88px;
     margin: 0;
-    padding: .45rem max(.5rem, env(safe-area-inset-left)) calc(.45rem + env(safe-area-inset-bottom)) max(.5rem, env(safe-area-inset-right));
+    padding: .6rem max(.55rem, env(safe-area-inset-left)) calc(.6rem + env(safe-area-inset-bottom)) max(.55rem, env(safe-area-inset-right));
     border: 0;
-    border-top: 1px solid rgba(45, 212, 191, .24);
     border-radius: 0;
     background: linear-gradient(to top, rgba(45, 212, 191, .88) 0%, rgba(45, 212, 191, .58) 48%, rgba(45, 212, 191, .08) 100%);
     box-shadow: 0 -8px 28px rgba(0, 50, 48, .10);
@@ -259,14 +258,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   .nf-floating-quick-nav a {
     display: flex;
     min-width: 0;
-    min-height: 3.4rem;
+    min-height: 3.8rem;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: .25rem;
-    padding: .35rem .1rem;
+    padding: .45rem .15rem;
     border-radius: .8rem;
-    color: #075b59;
+    background: rgba(234, 255, 251, .86);
+    color: #064b49;
+    box-shadow: 0 2px 9px rgba(0, 55, 52, .12);
     font-size: clamp(.58rem, 1.8vw, .72rem);
     font-weight: 700;
     line-height: 1.15;
@@ -276,8 +277,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   }
 
   .nf-floating-quick-nav a:hover {
-    background: transparent;
-    color: #075b59;
+    background: rgba(234, 255, 251, .86);
+    color: #064b49;
   }
 
   .nf-floating-quick-nav a:focus-visible {
@@ -287,7 +288,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
 
   .nf-floating-quick-nav a[aria-current] {
     color: #003f3e;
-    background: rgba(255, 255, 255, .24);
+    background: rgba(255, 255, 255, .96);
   }
 
   .nf-floating-quick-nav a.nf-floating-quick-nav__center {
