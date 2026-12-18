@@ -216,7 +216,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   .main-nav ul { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Navigasi mengambang NFShark — khusus HP dan tablet (hingga 1024px). */
+/* Navigasi bawah bergaya aplikasi — khusus HP dan tablet. */
 @media (max-width: 1024px), (min-width: 1025px) and (max-width: 1366px) and (pointer: coarse) {
   body { padding-bottom: 0; }
 
@@ -228,17 +228,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: end;
-    gap: .2rem;
+    gap: .25rem;
     width: 100%;
-    min-height: 88px;
+    min-height: 92px;
     margin: 0;
-    padding: .6rem max(.55rem, env(safe-area-inset-left)) calc(.6rem + env(safe-area-inset-bottom)) max(.55rem, env(safe-area-inset-right));
+    padding: .65rem max(.65rem, env(safe-area-inset-left)) calc(.65rem + env(safe-area-inset-bottom)) max(.65rem, env(safe-area-inset-right));
     border: 0;
     border-radius: 0;
-    background: linear-gradient(to top, rgba(45, 212, 191, .88) 0%, rgba(45, 212, 191, .58) 48%, rgba(45, 212, 191, .08) 100%);
-    box-shadow: 0 -8px 28px rgba(0, 50, 48, .10);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: linear-gradient(to top, rgba(5, 47, 48, .96) 0%, rgba(8, 82, 83, .78) 46%, rgba(8, 82, 83, 0) 100%);
+    box-shadow: 0 -8px 26px rgba(0, 25, 27, .12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transform: translateY(110%);
     opacity: 0;
     visibility: hidden;
@@ -258,34 +258,34 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   .nf-floating-quick-nav a {
     display: flex;
     min-width: 0;
-    min-height: 3.25rem;
+    min-height: 3.05rem;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: .18rem;
-    padding: .3rem .1rem;
-    border: 1px solid #39b54a;
-    border-radius: .7rem;
-    background: rgba(255, 255, 255, .16);
-    color: #238b35;
-    font-size: clamp(.55rem, 1.7vw, .68rem);
-    font-weight: 700;
+    gap: .2rem;
+    padding: .25rem .08rem;
+    border: 1px solid rgba(94, 234, 212, .72);
+    border-radius: .8rem;
+    background: transparent;
+    color: #b8fff0;
+    font-size: clamp(.55rem, 1.65vw, .66rem);
+    font-weight: 600;
     line-height: 1.15;
     text-align: center;
     text-decoration: none;
+    cursor: default;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .nf-floating-quick-nav a:hover,
   .nf-floating-quick-nav a[aria-current] {
-    border-color: #39b54a;
-    background: #087e8b;
-    color: #ffffff;
+    border-color: #5eead4;
+    color: #5eead4;
+    background: rgba(45, 212, 191, .08);
   }
 
   .nf-floating-quick-nav a:focus-visible {
-    outline: 2px solid #003f3e;
-    outline-offset: 2px;
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
   }
 
   .nf-floating-quick-nav a.nf-floating-quick-nav__center {
@@ -293,28 +293,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
     z-index: 1;
     align-self: start;
     justify-self: center;
-    width: 56px;
-    height: 56px;
-    min-height: 56px;
-    margin-top: -1.05rem;
-    padding: .35rem;
-    border: 2px solid #ffffff;
+    width: 68px;
+    height: 68px;
+    min-height: 68px;
+    margin-top: -1.25rem;
+    padding: .4rem;
+    border: 2px solid #a7fff0;
     border-radius: 50%;
-    background: #39b54a;
+    background: linear-gradient(145deg, #20c997 0%, #087e8b 100%);
     color: #ffffff;
-    box-shadow: 0 5px 16px rgba(0, 55, 52, .28);
-  }
-
-  .nf-floating-quick-nav a.nf-floating-quick-nav__center:hover,
-  .nf-floating-quick-nav a.nf-floating-quick-nav__center[aria-current] {
-    border-color: #ffffff;
-    background: #087e8b;
-    color: #ffffff;
+    box-shadow: 0 7px 22px rgba(0, 35, 38, .42), 0 0 0 5px rgba(94, 234, 212, .12);
+    font-weight: 700;
   }
 
   .nf-floating-quick-nav svg {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1.05rem;
+    height: 1.05rem;
     flex: 0 0 auto;
     fill: none;
     stroke: currentColor;
@@ -324,8 +318,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   }
 
   .nf-floating-quick-nav__center svg {
-    width: 1.4rem;
-    height: 1.4rem;
+    width: 1.7rem;
+    height: 1.7rem;
   }
 }
 
@@ -335,14 +329,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
 }
 
 @media (max-width: 360px) {
-  .nf-floating-quick-nav { gap: 0; padding-inline: .25rem; }
-  .nf-floating-quick-nav a { font-size: .56rem; }
-  .nf-floating-quick-nav a.nf-floating-quick-nav__center { width: 52px; height: 52px; min-height: 52px; }
+  .nf-floating-quick-nav { gap: .1rem; padding-inline: .25rem; }
+  .nf-floating-quick-nav a { font-size: .54rem; }
+  .nf-floating-quick-nav a.nf-floating-quick-nav__center { width: 60px; height: 60px; min-height: 60px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nf-floating-quick-nav,
-  .nf-floating-quick-nav a {
+  .nf-floating-quick-nav {
     transition: none !important;
     scroll-behavior: auto !important;
   }
