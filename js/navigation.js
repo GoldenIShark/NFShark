@@ -31,7 +31,7 @@
   const nav = document.querySelector(".nf-floating-quick-nav");
   if (!nav) return;
 
-  const mobileTablet = window.matchMedia("(max-width: 1024px)");
+  const mobileTablet = window.matchMedia("(max-width: 1024px), (min-width: 1025px) and (max-width: 1366px) and (pointer: coarse)");
   const links = [...nav.querySelectorAll('a[href^="#"], a[href^="/#"]')];
   const sections = links
     .map((link) => document.getElementById(link.getAttribute("href").split("#")[1]))
