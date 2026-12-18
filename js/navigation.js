@@ -56,7 +56,8 @@
   let lastScrollY = Math.max(0, window.scrollY);
   let idleTimer = 0;
   let framePending = false;
-  const idleDelay = 900;
+  let accumulatedScrollDelta = 0;
+  const idleDelay = 5000;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const hide = () => {
@@ -79,11 +80,22 @@
 
     const currentY = Math.max(0, window.scrollY);
     const delta = currentY - lastScrollY;
-    if (Math.abs(delta) < 20) return;
-
     lastScrollY = currentY;
-    if (delta > 0) show();
-    else hide();
+
+    if (delta === 0) return;
+    if (Math.sign(delta) !== Math.sign(accumulatedScrollDelta)) {
+      accumulatedScrollDelta = delta;
+    } else {
+      accumulatedScrollDelta += delta;
+    }
+
+    if (accumulatedScrollDelta >= 20) {
+      accumulatedScrollDelta = 0;
+      show(); // Scroll ke bawah: navigasi muncul.
+    } else if (accumulatedScrollDelta <= -20) {
+      accumulatedScrollDelta = 0;
+      hide(); // Scroll ke atas: navigasi menghilang.
+    }
   };
 
   const onScroll = () => {
@@ -97,6 +109,7 @@
 
   const syncViewport = () => {
     lastScrollY = Math.max(0, window.scrollY);
+    accumulatedScrollDelta = 0;
     hide();
   };
 
