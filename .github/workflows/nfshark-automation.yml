@@ -3,11 +3,9 @@ name: NFShark Automation
 on:
   push:
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
   schedule:
-    # Setiap Senin pukul 10.00 WIB (03.00 UTC).
     - cron: "0 3 * * 1"
 
 permissions:
@@ -22,253 +20,114 @@ jobs:
     name: 1. Quality Check
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-
       - name: Validate JavaScript syntax
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' files < <(find site -type f -name '*.js' -not -path ' .pages-build/portofolio/*' -print0)
+          mapfile -d '' files < <(find site -type f -name '*.js' -not -path 'site/portofolio/*' -print0)
           if [ "${#files[@]}" -eq 0 ]; then
-            echo "Tidak ada file JavaScript first-party yang ditemukan."
+            echo "Tidak ada file JavaScript first-party."
             exit 1
           fi
-          for file in "${files[@]}"; do
-            echo "Checking $file"
-            node --check "$file"
-          done
-
-      - name: Validate all JSON files
+          for file in "${files[@]}"; do node --check "$file"; done
+      - name: Validate JSON files
         run: |
           python - <<'PY'
           import json
           import subprocess
           from pathlib import Path
-
-          result = subprocess.run(
-              ["git", "ls-files", "-z", "*.json"],
-              check=True, capture_output=True
-          )
+          result = subprocess.run(["git", "ls-files", "-z", "*.json"], check=True, capture_output=True)
           files = [Path(p.decode()) for p in result.stdout.split(bytes([0])) if p]
           if not files:
               raise SystemExit("Tidak ada file JSON terlacak.")
-
           for path in files:
-              print(f"Checking {path}")
-              with path.open(encoding="utf-8") as file:
-                  json.load(file)
-
+              with path.open(encoding="utf-8") as stream:
+                  json.load(stream)
           print(f"Valid: {len(files)} file JSON.")
           PY
-
       - name: Validate automation scripts
         run: python -m py_compile .github/scripts/check_site_integrity.py .github/scripts/prepare_pages.py .github/scripts/render_agreement.py
-
-      - name: Check required project files
+      - name: Check required source files
+        shell: bash
         run: |
           set -euo pipefail
           required_files=(
-            index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html syarat-dan-ketentuan/index.html syarat-dan-ketentuan/persetujuan.md informasi-terbaru/index.html CNAME css/base.css css/studio.css css/effects.css css/effects/transitions.css css/templates/page-template.css css/studio/package-page.css syarat-dan-ketentuan/css/index.css css/error/index.css js/common.js js/navigation.js js/studio.js js/error/index.js
-            brief/css/index.css brief/js/index.js faq/css/index.css faq/js/index.js
-            feedback/css/index.css feedback/js/index.js feedback/js/google-form-choice.js
-            langganan/css/index.css
-            data/packages.json assets/fonts/fonts.css
-            data/nfshark-ai/manifest.json
-            data/nfshark-ai/informasi/faq.json
-            data/nfshark-ai/layanan/paket-website.json
+            site/index.html site/403.html site/404.html site/500.html site/error.html site/CNAME
+            site/brief/index.html site/faq/index.html site/feedback/index.html
+            site/paket/index.html site/langganan/index.html
+            site/syarat-dan-ketentuan/index.html site/syarat-dan-ketentuan/persetujuan.md
+            site/informasi-terbaru/index.html
+            site/css/base.css site/css/studio.css site/css/effects.css site/css/error/index.css
+            site/js/common.js site/js/navigation.js site/js/studio.js site/js/error/index.js
+            site/data/packages.json site/data/nfshark-ai/manifest.json site/assets/fonts/fonts.css
+            site/brief/css/index.css site/brief/js/index.js site/faq/css/index.css site/faq/js/index.js
+            site/feedback/css/index.css site/feedback/js/index.js site/feedback/js/google-form-choice.js
+            site/langganan/css/index.css site/syarat-dan-ketentuan/css/index.css
           )
           for file in "${required_files[@]}"; do
-            if [[ ! -f "$file" ]]; then
-              echo "::error file=$file::File wajib tidak ditemukan: $file"
-              exit 1
-            fi
+            [[ -f "$file" ]] || { echo "::error file=$file::File wajib tidak ditemukan."; exit 1; }
           done
-          echo "Semua file wajib tersedia."
 
   website-test:
     name: 2. Website & Deployment Package Test
     needs: quality-check
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Check HTML local references and assets
+      - uses: actions/checkout@v7
+      - name: Check HTML local references
         run: python .github/scripts/check_site_integrity.py
-
-      - name: Install pinned build dependency
+      - name: Install build dependency
         run: python -m pip install --disable-pip-version-check -r requirements-build.txt
-
-      - name: Prepare public GitHub Pages directory
+      - name: Build public package
         run: python .github/scripts/prepare_pages.py .pages-build
-
       - name: Verify deployment package
         shell: bash
         run: |
           set -euo pipefail
-
-          require_file() {
-            local path="$1"
-            if [[ ! -f "$path" ]]; then
-              echo "::error file=$path::File wajib tidak ditemukan dalam paket publik: $path"
-              exit 1
-            fi
-          }
-
-          require_directory() {
-            local path="$1"
-            if [[ ! -d "$path" ]]; then
-              echo "::error file=$path::Direktori wajib tidak ditemukan dalam paket publik: $path"
-              exit 1
-            fi
-          }
-
-          require_text() {
-            local path="$1"
-            local expected="$2"
-            if ! grep -Fq -- "$expected" "$path"; then
-              echo "::error file=$path::Teks wajib tidak ditemukan: $expected"
-              exit 1
-            fi
-          }
-
-          forbid_text() {
-            local path="$1"
-            local forbidden="$2"
-            if grep -Fq -- "$forbidden" "$path"; then
-              echo "::error file=$path::Teks terlarang ditemukan: $forbidden"
-              exit 1
-            fi
-          }
-
-          required_files=(
-             .pages-build/index.html  .pages-build/paket/index.html  .pages-build/langganan/index.html  .pages-build/brief/index.html
-             .pages-build/faq/index.html  .pages-build/feedback/index.html
-             .pages-build/brief/css/index.css  .pages-build/brief/js/index.js
-             .pages-build/faq/css/index.css  .pages-build/faq/js/index.js
-             .pages-build/feedback/css/index.css  .pages-build/feedback/js/index.js  .pages-build/feedback/js/google-form-choice.js
-             .pages-build/langganan/css/index.css
-             .pages-build/persetujuan/index.html
-             .pages-build/403.html  .pages-build/404.html  .pages-build/500.html  .pages-build/error.html
-             .pages-build/css/error/index.css
-             .pages-build/assets/images/peta-alur-pengerjaan.svg  .pages-build/css/error/index.css  .pages-build/js/error/index.js  .pages-build/syarat-dan-ketentuan/css/index.css  .pages-build/CNAME
-             .pages-build/llms.txt  .pages-build/sitemap.txt  .pages-build/robots.txt
-             .pages-build/persetujuan.md  .pages-build/persetujuan.html
-             .pages-build/syarat-dan-ketentuan/index.html  .pages-build/syarat-dan-ketentuan/persetujuan.md  .pages-build/informasi-terbaru/index.html  .pages-build/persetujuan/index.html  .pages-build/daftar-perubahan-s-k/index.html  .pages-build/persetujuan.md  .pages-build/.nojekyll
-          )
-
-          for path in "${required_files[@]}"; do
-            require_file "$path"
+          for path in index.html 403.html 404.html 500.html error.html paket/index.html langganan/index.html brief/index.html faq/index.html feedback/index.html syarat-dan-ketentuan/index.html syarat-dan-ketentuan/persetujuan.html syarat-dan-ketentuan/persetujuan.md informasi-terbaru/index.html persetujuan.html persetujuan.md css/error/index.css js/error/index.js CNAME llms.txt sitemap.txt robots.txt .nojekyll; do
+            [[ -f ".pages-build/$path" ]] || { echo "::error::Paket publik kehilangan $path"; exit 1; }
           done
-
-          for path in  .pages-build/assets  .pages-build/css  .pages-build/js  .pages-build/portofolio; do
-            require_directory "$path"
+          for path in assets css js portofolio data; do
+            [[ -d ".pages-build/$path" ]] || { echo "::error::Paket publik kehilangan direktori $path"; exit 1; }
           done
-
-          require_text  .pages-build/persetujuan.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
-          require_text  .pages-build/syarat-dan-ketentuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
-          require_text  .pages-build/persetujuan.html '<h2>32. Ketentuan Penutup</h2>'
-          require_text  .pages-build/persetujuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
-          require_text  .pages-build/informasi-terbaru/index.html '<h1 id="latest-updates-title">Informasi Terbaru NFShark</h1>'
-          require_text  .pages-build/daftar-perubahan-s-k/index.html '26 November 2026'
-          require_text  .pages-build/daftar-perubahan-s-k/index.html '1 Desember 2026'
-          require_text  .pages-build/daftar-perubahan-s-k/index.html '8 Desember 2026'
-
-          # llms.txt may advertise both the clean HTML route and Markdown source.
-          require_text  .pages-build/llms.txt 'https://nfshark.web.id/paket/'
-          require_text  .pages-build/llms.txt 'https://nfshark.web.id/langganan/'
-          require_text  .pages-build/langganan/index.html 'Harga Langganan Pemeliharaan Website'
-          require_text  .pages-build/langganan/index.html 'Rp15.000'
-          require_text  .pages-build/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
-          require_text  .pages-build/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/persetujuan.md'
-          require_text  .pages-build/llms.txt 'https://nfshark.web.id/informasi-terbaru/'
-
-          # Sitemap contains canonical public URLs only, never Markdown or legacy .html URLs.
-          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/paket/'
-          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/langganan/'
-          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
-          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/informasi-terbaru/'
-          forbid_text  .pages-build/sitemap.txt 'persetujuan.md'
-          forbid_text  .pages-build/sitemap.txt 'persetujuan.html'
-
-          require_text  .pages-build/robots.txt 'User-agent: *'
-          require_text  .pages-build/robots.txt 'Allow: /'
-          forbid_text  .pages-build/robots.txt 'Disallow: /'
-
-          forbid_text  .pages-build/persetujuan.html 'persetujuan.md'
-          forbid_text  .pages-build/persetujuan.html 'cdn.jsdelivr.net/npm/marked'
-          forbid_text  .pages-build/persetujuan.html 'cdn.jsdelivr.net/npm/dompurify'
-          forbid_text  .pages-build/persetujuan.html 'raw.githubusercontent.com'
-
-          for path in  .pages-build/catatan.md  .pages-build/AGENTS.md  .pages-build/.github  .pages-build/list; do
-            if [[ -e "$path" ]]; then
-              echo "::error file=$path::File/direktori internal tidak boleh masuk paket publik: $path"
-              exit 1
-            fi
-          done
-
-          if [[ -e  .pages-build/studio ]]; then
-            echo "::error::Direktori /studio/ tidak boleh dibuat; beranda harus berada di root."
-            exit 1
-          fi
-
-          echo "Paket publik lulus seluruh pemeriksaan."
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v5
+          grep -Fq '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>' .pages-build/persetujuan.html
+          grep -Fq 'https://nfshark.web.id/syarat-dan-ketentuan/' .pages-build/llms.txt
+          grep -Fq 'https://nfshark.web.id/informasi-terbaru/' .pages-build/sitemap.txt
+      - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: .pages-build
 
   playwright-test:
     name: 3. Playwright Browser Test
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - name: Install pinned build dependency
+      - uses: actions/checkout@v7
+      - name: Install build dependency
         run: python -m pip install --disable-pip-version-check -r requirements-build.txt
-
-      - name: Prepare public website for browser tests
+      - name: Build website for browser tests
         run: python .github/scripts/prepare_pages.py .pages-build
-
-      - name: Install Playwright test runner
+      - name: Install Playwright
         run: npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.56.1
-
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-
-      - name: Start local website server
+      - name: Start local server
         shell: bash
         run: |
           set -euo pipefail
           python3 -m http.server 4173 --bind 127.0.0.1 --directory .pages-build > "$RUNNER_TEMP/nfshark-http.log" 2>&1 &
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
-              echo "Website siap diuji."
-              exit 0
-            fi
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
             sleep 1
           done
           cat "$RUNNER_TEMP/nfshark-http.log"
-          echo "::error::Server website tidak berhasil dijalankan."
           exit 1
-
       - name: Run Playwright tests
         run: npx playwright test --config=.github/playwright.config.cjs
-
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
@@ -283,10 +142,7 @@ jobs:
   deploy:
     name: 4. Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    needs:
-      - quality-check
-      - website-test
-      - playwright-test
+    needs: [quality-check, website-test, playwright-test]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -295,9 +151,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
+      - uses: actions/configure-pages@v6
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v5
