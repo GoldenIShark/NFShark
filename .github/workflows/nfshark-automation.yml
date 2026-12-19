@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' files < <(find . -type f -name '*.js' -not -path './portofolio/*' -not -path './history/*' -not -path './site/*' -print0)
+          mapfile -d '' files < <(find site -type f -name '*.js' -not -path ' .pages-build/portofolio/*' -print0)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "Tidak ada file JavaScript first-party yang ditemukan."
             exit 1
@@ -106,7 +106,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements-build.txt
 
       - name: Prepare public GitHub Pages directory
-        run: python .github/scripts/prepare_pages.py site
+        run: python .github/scripts/prepare_pages.py .pages-build
 
       - name: Verify deployment package
         shell: bash
@@ -148,72 +148,72 @@ jobs:
           }
 
           required_files=(
-            site/index.html site/paket/index.html site/langganan/index.html site/brief/index.html
-            site/faq/index.html site/feedback/index.html
-            site/brief/css/index.css site/brief/js/index.js
-            site/faq/css/index.css site/faq/js/index.js
-            site/feedback/css/index.css site/feedback/js/index.js site/feedback/js/google-form-choice.js
-            site/langganan/css/index.css
-            site/persetujuan/index.html
-            site/403.html site/404.html site/500.html site/error.html
-            site/css/error/index.css
-            site/assets/images/peta-alur-pengerjaan.svg site/css/error/index.css site/js/error/index.js site/syarat-dan-ketentuan/css/index.css site/CNAME
-            site/llms.txt site/sitemap.txt site/robots.txt
-            site/persetujuan.md site/persetujuan.html
-            site/syarat-dan-ketentuan/index.html site/syarat-dan-ketentuan/persetujuan.md site/informasi-terbaru/index.html site/persetujuan/index.html site/daftar-perubahan-s-k/index.html site/persetujuan.md site/.nojekyll
+             .pages-build/index.html  .pages-build/paket/index.html  .pages-build/langganan/index.html  .pages-build/brief/index.html
+             .pages-build/faq/index.html  .pages-build/feedback/index.html
+             .pages-build/brief/css/index.css  .pages-build/brief/js/index.js
+             .pages-build/faq/css/index.css  .pages-build/faq/js/index.js
+             .pages-build/feedback/css/index.css  .pages-build/feedback/js/index.js  .pages-build/feedback/js/google-form-choice.js
+             .pages-build/langganan/css/index.css
+             .pages-build/persetujuan/index.html
+             .pages-build/403.html  .pages-build/404.html  .pages-build/500.html  .pages-build/error.html
+             .pages-build/css/error/index.css
+             .pages-build/assets/images/peta-alur-pengerjaan.svg  .pages-build/css/error/index.css  .pages-build/js/error/index.js  .pages-build/syarat-dan-ketentuan/css/index.css  .pages-build/CNAME
+             .pages-build/llms.txt  .pages-build/sitemap.txt  .pages-build/robots.txt
+             .pages-build/persetujuan.md  .pages-build/persetujuan.html
+             .pages-build/syarat-dan-ketentuan/index.html  .pages-build/syarat-dan-ketentuan/persetujuan.md  .pages-build/informasi-terbaru/index.html  .pages-build/persetujuan/index.html  .pages-build/daftar-perubahan-s-k/index.html  .pages-build/persetujuan.md  .pages-build/.nojekyll
           )
 
           for path in "${required_files[@]}"; do
             require_file "$path"
           done
 
-          for path in site/assets site/css site/js site/portofolio; do
+          for path in  .pages-build/assets  .pages-build/css  .pages-build/js  .pages-build/portofolio; do
             require_directory "$path"
           done
 
-          require_text site/persetujuan.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
-          require_text site/syarat-dan-ketentuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
-          require_text site/persetujuan.html '<h2>32. Ketentuan Penutup</h2>'
-          require_text site/persetujuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
-          require_text site/informasi-terbaru/index.html '<h1 id="latest-updates-title">Informasi Terbaru NFShark</h1>'
-          require_text site/daftar-perubahan-s-k/index.html '26 November 2026'
-          require_text site/daftar-perubahan-s-k/index.html '1 Desember 2026'
-          require_text site/daftar-perubahan-s-k/index.html '8 Desember 2026'
+          require_text  .pages-build/persetujuan.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
+          require_text  .pages-build/syarat-dan-ketentuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
+          require_text  .pages-build/persetujuan.html '<h2>32. Ketentuan Penutup</h2>'
+          require_text  .pages-build/persetujuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
+          require_text  .pages-build/informasi-terbaru/index.html '<h1 id="latest-updates-title">Informasi Terbaru NFShark</h1>'
+          require_text  .pages-build/daftar-perubahan-s-k/index.html '26 November 2026'
+          require_text  .pages-build/daftar-perubahan-s-k/index.html '1 Desember 2026'
+          require_text  .pages-build/daftar-perubahan-s-k/index.html '8 Desember 2026'
 
           # llms.txt may advertise both the clean HTML route and Markdown source.
-          require_text site/llms.txt 'https://nfshark.web.id/paket/'
-          require_text site/llms.txt 'https://nfshark.web.id/langganan/'
-          require_text site/langganan/index.html 'Harga Langganan Pemeliharaan Website'
-          require_text site/langganan/index.html 'Rp15.000'
-          require_text site/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
-          require_text site/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/persetujuan.md'
-          require_text site/llms.txt 'https://nfshark.web.id/informasi-terbaru/'
+          require_text  .pages-build/llms.txt 'https://nfshark.web.id/paket/'
+          require_text  .pages-build/llms.txt 'https://nfshark.web.id/langganan/'
+          require_text  .pages-build/langganan/index.html 'Harga Langganan Pemeliharaan Website'
+          require_text  .pages-build/langganan/index.html 'Rp15.000'
+          require_text  .pages-build/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
+          require_text  .pages-build/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/persetujuan.md'
+          require_text  .pages-build/llms.txt 'https://nfshark.web.id/informasi-terbaru/'
 
           # Sitemap contains canonical public URLs only, never Markdown or legacy .html URLs.
-          require_text site/sitemap.txt 'https://nfshark.web.id/paket/'
-          require_text site/sitemap.txt 'https://nfshark.web.id/langganan/'
-          require_text site/sitemap.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
-          require_text site/sitemap.txt 'https://nfshark.web.id/informasi-terbaru/'
-          forbid_text site/sitemap.txt 'persetujuan.md'
-          forbid_text site/sitemap.txt 'persetujuan.html'
+          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/paket/'
+          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/langganan/'
+          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
+          require_text  .pages-build/sitemap.txt 'https://nfshark.web.id/informasi-terbaru/'
+          forbid_text  .pages-build/sitemap.txt 'persetujuan.md'
+          forbid_text  .pages-build/sitemap.txt 'persetujuan.html'
 
-          require_text site/robots.txt 'User-agent: *'
-          require_text site/robots.txt 'Allow: /'
-          forbid_text site/robots.txt 'Disallow: /'
+          require_text  .pages-build/robots.txt 'User-agent: *'
+          require_text  .pages-build/robots.txt 'Allow: /'
+          forbid_text  .pages-build/robots.txt 'Disallow: /'
 
-          forbid_text site/persetujuan.html 'persetujuan.md'
-          forbid_text site/persetujuan.html 'cdn.jsdelivr.net/npm/marked'
-          forbid_text site/persetujuan.html 'cdn.jsdelivr.net/npm/dompurify'
-          forbid_text site/persetujuan.html 'raw.githubusercontent.com'
+          forbid_text  .pages-build/persetujuan.html 'persetujuan.md'
+          forbid_text  .pages-build/persetujuan.html 'cdn.jsdelivr.net/npm/marked'
+          forbid_text  .pages-build/persetujuan.html 'cdn.jsdelivr.net/npm/dompurify'
+          forbid_text  .pages-build/persetujuan.html 'raw.githubusercontent.com'
 
-          for path in site/catatan.md site/AGENTS.md site/.github site/list; do
+          for path in  .pages-build/catatan.md  .pages-build/AGENTS.md  .pages-build/.github  .pages-build/list; do
             if [[ -e "$path" ]]; then
               echo "::error file=$path::File/direktori internal tidak boleh masuk paket publik: $path"
               exit 1
             fi
           done
 
-          if [[ -e site/studio ]]; then
+          if [[ -e  .pages-build/studio ]]; then
             echo "::error::Direktori /studio/ tidak boleh dibuat; beranda harus berada di root."
             exit 1
           fi
@@ -242,7 +242,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements-build.txt
 
       - name: Prepare public website for browser tests
-        run: python .github/scripts/prepare_pages.py site
+        run: python .github/scripts/prepare_pages.py .pages-build
 
       - name: Install Playwright test runner
         run: npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.56.1
@@ -254,7 +254,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/nfshark-http.log" 2>&1 &
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory .pages-build > "$RUNNER_TEMP/nfshark-http.log" 2>&1 &
           for attempt in {1..30}; do
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
               echo "Website siap diuji."
