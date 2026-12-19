@@ -10,27 +10,27 @@ ROOT = Path(__file__).resolve().parents[2]
 CLEAN_ROUTES = {
     "/": "index.html",
     "/brief/": "brief/index.html", "/faq/": "faq/index.html",
-    "/feedback/": "feedback/index.html", "/persetujuan/": "persetujuan/index.html",
-    "/daftar-perubahan-s-k/": "daftar-perubahan-s-k/index.html",
+    "/feedback/": "feedback/index.html", "/syarat-dan-ketentuan/": "syarat-dan-ketentuan/index.html", "/informasi-terbaru/": "informasi-terbaru/index.html", "/persetujuan/": "syarat-dan-ketentuan/index.html",
+    "/daftar-perubahan-s-k/": "informasi-terbaru/index.html",
     "/paket/": "paket/index.html", "/langganan/": "langganan/index.html",
-    "/403/": "403.html", "/404/": "404.html", "/500/": "500.html", "/error/": "error.html",
+    
 }
 LEGACY_HTML = {
     "brief.html": "brief/index.html", "faq.html": "faq/index.html",
-    "feedback.html": "feedback/index.html", "persetujuan.html": "persetujuan/index.html",
-    "daftar-perubahan-S&K.html": "daftar-perubahan-s-k/index.html",
+    "feedback.html": "feedback/index.html", "persetujuan.html": "syarat-dan-ketentuan/index.html",
+    "daftar-perubahan-S&K.html": "informasi-terbaru/index.html",
     "paket.html": "paket/index.html", "langganan.html": "langganan/index.html",
 }
-MANAGED_PAGE_DIRS = {"brief", "faq", "feedback", "persetujuan", "daftar-perubahan-s-k", "paket", "langganan"}
+MANAGED_PAGE_DIRS = {"brief", "faq", "feedback", "syarat-dan-ketentuan", "informasi-terbaru", "persetujuan", "daftar-perubahan-s-k", "paket", "langganan"}
 REQUIRED_FILES = (
     "index.html", "brief/index.html", "faq/index.html", "feedback/index.html",
     "brief/css/index.css", "brief/js/index.js",
     "faq/css/index.css", "faq/js/index.js",
     "feedback/css/index.css", "feedback/js/index.js", "feedback/js/google-form-choice.js",
     "langganan/css/index.css",
-    "paket/index.html", "langganan/index.html", "persetujuan/index.html",
+    "paket/index.html", "langganan/index.html", "syarat-dan-ketentuan/index.html", "syarat-dan-ketentuan/persetujuan.md", "informasi-terbaru/index.html",
     "daftar-perubahan-s-k/index.html", "403.html", "404.html", "500.html", "error.html",
-    "CNAME", "css/base.css", "css/studio.css", "css/effects.css", "css/effects/transitions.css", "css/effects/error-animation.css", "css/templates/page-template.css", "css/studio/package-page.css", "css/legal/persetujuan.css", "js/common.js", "js/navigation.js", "js/studio.js", "js/error.js",
+    "CNAME", "css/base.css", "css/studio.css", "css/effects.css", "css/effects/transitions.css", "css/effects/error-animation.css", "css/templates/page-template.css", "css/studio/package-page.css", "syarat-dan-ketentuan/css/index.css", "css/error/index.css", "js/common.js", "js/navigation.js", "js/studio.js", "js/error/index.js",
     "data/packages.json", "assets/fonts/fonts.css", "data/nfshark-ai/manifest.json",
     "data/nfshark-ai/informasi/faq.json", "data/nfshark-ai/layanan/paket-website.json",
 )
@@ -53,6 +53,7 @@ def resolve_local_reference(source: Path, reference: str) -> Path | None:
     parsed = urlsplit(reference)
     if parsed.scheme or parsed.netloc or not parsed.path: return None
     raw = unquote(parsed.path)
+    raw = {"css/effects/error-animation.css": "/css/error/index.css", "js/error.js": "/js/error/index.js"}.get(raw.lstrip("/"), raw)
     if raw in ("/studio", "/studio/"): return ROOT / "index.html"
     if raw in CLEAN_ROUTES: return ROOT / CLEAN_ROUTES[raw]
     normalized_raw = raw.lstrip("/")
