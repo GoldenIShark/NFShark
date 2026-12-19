@@ -35,8 +35,8 @@ jobs:
           import json
           from pathlib import Path
 
-          source = Path("data/packages.json")
-          target = Path("data/nfshark-ai/layanan/paket-website.json")
+          source = Path("site/data/packages.json")
+          target = Path("site/data/nfshark-ai/layanan/paket-website.json")
           packages = json.loads(source.read_text(encoding="utf-8"))
 
           required_names = ["Ringan", "Populer", "Premium", "Custom"]
@@ -66,7 +66,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add data/nfshark-ai/layanan/paket-website.json
+          git add site/data/nfshark-ai/layanan/paket-website.json
 
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): generate NFShark AI package snapshot"
@@ -91,7 +91,7 @@ jobs:
           import os
           from pathlib import Path
 
-          root = Path("data/nfshark-ai")
+          root = Path("site/data/nfshark-ai")
           commit_sha = os.environ["DATA_COMMIT_SHA"]
 
           if len(commit_sha) != 40 or any(ch not in "0123456789abcdef" for ch in commit_sha):
@@ -149,7 +149,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add data/nfshark-ai/manifest.json
+          git add site/data/nfshark-ai/manifest.json
 
           if git diff --cached --quiet; then
             echo "Manifest tidak berubah."
@@ -162,7 +162,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          URL="https://raw.githubusercontent.com/GoldenIShark/NFShark/main/data/nfshark-ai/manifest.json"
+          URL="https://raw.githubusercontent.com/GoldenIShark/NFShark/main/site/data/nfshark-ai/manifest.json"
           curl --fail --silent --show-error "$URL" -o "$RUNNER_TEMP/published-manifest.json"
           python - "$RUNNER_TEMP/published-manifest.json" <<'PY'
           import json
