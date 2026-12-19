@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           required_files=(
-            index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html syarat-dan-ketentuan/index.html syarat-dan-ketentuan/persetujuan.md informasi-terbaru/index.html CNAME css/base.css css/studio.css css/effects.css css/effects/transitions.css css/error/index.css css/templates/page-template.css css/studio/package-page.css syarat-dan-ketentuan/css/index.css css/error/index.css js/common.js js/navigation.js js/studio.js js/error/index.js
+            index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html syarat-dan-ketentuan/index.html syarat-dan-ketentuan/persetujuan.md informasi-terbaru/index.html CNAME css/base.css css/studio.css css/effects.css css/effects/transitions.css css/templates/page-template.css css/studio/package-page.css syarat-dan-ketentuan/css/index.css css/error/index.css js/common.js js/navigation.js js/studio.js js/error/index.js
             brief/css/index.css brief/js/index.js faq/css/index.css faq/js/index.js
             feedback/css/index.css feedback/js/index.js feedback/js/google-form-choice.js
             langganan/css/index.css
@@ -172,6 +172,7 @@ jobs:
           done
 
           require_text site/persetujuan.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
+          require_text site/syarat-dan-ketentuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
           require_text site/persetujuan.html '<h2>32. Ketentuan Penutup</h2>'
           require_text site/persetujuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
           require_text site/informasi-terbaru/index.html '<h1 id="latest-updates-title">Informasi Terbaru NFShark</h1>'
