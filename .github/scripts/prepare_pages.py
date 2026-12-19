@@ -8,17 +8,17 @@ from render_agreement import render_markdown, verify_rendered_content
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = (ROOT / sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "site"
 PUBLIC_DIRECTORIES = ("assets", "css", "data", "js", "portofolio")
-ROOT_STATIC_FILES = ("CNAME", "robots.txt", "sitemap.xml", "llms.txt", "sitemap.txt", "persetujuan.md", "favicon.ico", "manifest.webmanifest", "site.webmanifest", "browserconfig.xml")
+ROOT_STATIC_FILES = ("CNAME", "robots.txt", "sitemap.xml", "llms.txt", "sitemap.txt", "favicon.ico", "manifest.webmanifest", "site.webmanifest", "browserconfig.xml")
 ROUTES = {
     "brief.html": "brief", "faq.html": "faq", "feedback.html": "feedback",
-    "persetujuan.html": "persetujuan", "daftar-perubahan-S&K.html": "daftar-perubahan-s-k",
+    "persetujuan.html": "syarat-dan-ketentuan", "daftar-perubahan-S&K.html": "informasi-terbaru",
     "paket.html": "paket", "langganan.html": "langganan", "ui-preview.html": "ui-preview",
-    "403.html": "403", "404.html": "404", "500.html": "500", "error.html": "error",
+    
 }
 PAGE_SOURCES = {
     "brief.html": "brief/index.html", "faq.html": "faq/index.html",
-    "feedback.html": "feedback/index.html", "persetujuan.html": "persetujuan/index.html",
-    "daftar-perubahan-S&K.html": "daftar-perubahan-s-k/index.html",
+    "feedback.html": "feedback/index.html", "persetujuan.html": "syarat-dan-ketentuan/index.html",
+    "daftar-perubahan-S&K.html": "informasi-terbaru/index.html",
     "paket.html": "paket/index.html", "langganan.html": "langganan/index.html",
 }
 
@@ -56,6 +56,7 @@ def process_html(path: Path, route: str, root_page: bool) -> None:
             document = re.sub(r"<base\b[^>]*>", base_tag, document, count=1, flags=re.I)
         else:
             document = re.sub(r"<head([^>]*)>", lambda match: match.group(0) + "\n    " + base_tag, document, count=1, flags=re.I)
+    document = document.replace("css/effects/error-animation.css", "css/error/index.css").replace("js/error.js", "js/error/index.js")
     pattern = re.compile(r'\b(href|src|action|poster)=(["\'])(.*?)\2', re.I)
     document = pattern.sub(lambda m: f'{m.group(1)}={m.group(2)}{clean_reference(m.group(3), route, root_page)}{m.group(2)}', document)
     canonical = f'<link rel="canonical" href="https://nfshark.web.id{route}">'
@@ -69,8 +70,8 @@ def main() -> None:
     else:
         raise SystemExit("Output deployment harus berada di dalam repository.")
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    agreement_markdown = (ROOT / "persetujuan.md").read_text(encoding="utf-8")
-    agreement_template = (ROOT / "persetujuan" / "index.html").read_text(encoding="utf-8")
+    agreement_markdown = (ROOT / "syarat-dan-ketentuan" / "persetujuan.md").read_text(encoding="utf-8")
+    agreement_template = (ROOT / "syarat-dan-ketentuan" / "index.html").read_text(encoding="utf-8")
     marker = "<!-- AGREEMENT_CONTENT -->"
     if agreement_template.count(marker) != 1:
         raise SystemExit("Template persetujuan/index.html harus memiliki tepat satu marker AGREEMENT_CONTENT.")
@@ -100,14 +101,11 @@ def main() -> None:
             if source_assets.is_dir():
                 shutil.copytree(source_assets, route_dir / asset_dir)
 
-    # Preserve the legacy S&K endpoint as rendered HTML.
+    for legacy, canonical in {"persetujuan": "syarat-dan-ketentuan", "daftar-perubahan-s-k": "informasi-terbaru"}.items():
+        shutil.copytree(OUTPUT / canonical, OUTPUT / legacy)
     (OUTPUT / "persetujuan.html").write_text(agreement_html, encoding="utf-8")
-    for filename in ("403.html", "404.html", "500.html", "error.html"):
-        source = ROOT / filename
-        if source.is_file():
-            route_dir = OUTPUT / ROUTES[filename]
-            route_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, route_dir / "index.html")
+    (OUTPUT / "persetujuan.md").write_text(agreement_markdown, encoding="utf-8")
+    (OUTPUT / "syarat-dan-ketentuan" / "persetujuan.md").write_text(agreement_markdown, encoding="utf-8")
 
     for name in ROOT_STATIC_FILES:
         source = ROOT / name
@@ -118,10 +116,12 @@ def main() -> None:
 
     for page in OUTPUT.rglob("*.html"):
         rel = page.relative_to(OUTPUT)
-        if rel.name == "index.html" and rel.parent != Path("."): route = "/" + rel.parent.as_posix().strip("/") + "/"
+        if rel.name == "index.html" and rel.parent != Path("."):
+            legacy_routes = {"persetujuan": "/syarat-dan-ketentuan/", "daftar-perubahan-s-k": "/informasi-terbaru/"}
+            route = legacy_routes.get(rel.parent.as_posix(), "/" + rel.parent.as_posix().strip("/") + "/")
         elif rel.name in ROUTES: route = "/" + ROUTES[rel.name] + "/"
         else: route = "/" if rel.name == "index.html" else "/" + rel.stem + "/"
-        root_page = rel.parent == Path(".") or (rel.parent.as_posix() in ROUTES.values() and rel.name == "index.html")
+        root_page = rel.parent == Path(".") or (rel.parent.as_posix() in (*ROUTES.values(), "persetujuan", "daftar-perubahan-s-k") and rel.name == "index.html")
         process_html(page, route, root_page)
 
     for filename, slug in ROUTES.items():
@@ -132,7 +132,7 @@ def main() -> None:
     copy = OUTPUT / "persetujuan.md"
     if not copy.is_file() or copy.read_text(encoding="utf-8") != agreement_markdown:
         raise SystemExit("persetujuan.md tidak tersalin identik ke paket publik.")
-    for rendered in (OUTPUT / "persetujuan.html", OUTPUT / "persetujuan" / "index.html"):
+    for rendered in (OUTPUT / "persetujuan.html", OUTPUT / "syarat-dan-ketentuan" / "index.html", OUTPUT / "persetujuan" / "index.html"):
         if not rendered.is_file(): raise SystemExit(f"Halaman hasil render tidak ditemukan: {rendered}")
         verify_rendered_content(agreement_markdown, rendered.read_text(encoding="utf-8"))
     (OUTPUT / ".nojekyll").write_text("", encoding="utf-8")
