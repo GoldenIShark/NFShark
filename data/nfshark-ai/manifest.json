@@ -1,0 +1,47 @@
+{
+  "commit_sha": "e24326feeb2188b680b3362e714e3e93fed89720",
+  "data_version": "e24326feeb21",
+  "schema_version": 1,
+  "documents": [
+    {
+      "path": "informasi/faq.json",
+      "size": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "informasi/tentang-nfshark.json",
+      "size": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    {
+      "path": "kebijakan/ketentuan.json",
+      "size": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "kebijakan/pembayaran.json",
+      "size": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "kebijakan/revisi.json",
+      "size": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "layanan/langganan-website.json",
+      "size": 3749,
+      "sha256": "e4c314fa3225682748e4c5d52ba5f43a12c085362f1b77c9e59a40dff751e4c4"
+    },
+    {
+      "path": "layanan/layanan-lain.json",
+      "size": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "layanan/paket-website.json",
+      "size": 743,
+      "sha256": "1ac512d39bbd8d98a5baa7a175e6a0c595fb7cf80ba8827ac05bef1eee46c227"
+    }
+  ]
+}

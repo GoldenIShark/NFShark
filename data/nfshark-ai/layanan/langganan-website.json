@@ -1,0 +1,99 @@
+{
+  "service_name": "Langganan Pemeliharaan Website NFShark",
+  "public_page": "https://nfshark.web.id/langganan/",
+  "billing_period": "per bulan",
+  "free_maintenance_applies_first": true,
+  "plans": [
+    {
+      "name": "Ringan",
+      "monthly_price_idr": 10000,
+      "monthly_request_limit": 1,
+      "included_services": [
+        "Pemeriksaan website berkala",
+        "Perbaikan bug ringan",
+        "Perbaikan tautan atau tampilan bermasalah"
+      ],
+      "content_changes_included": false
+    },
+    {
+      "name": "Populer",
+      "monthly_price_idr": 15000,
+      "monthly_request_limit": 3,
+      "included_services": [
+        "Seluruh layanan Ringan",
+        "Perubahan konten ringan dengan batas tertentu"
+      ],
+      "content_changes_included": true
+    },
+    {
+      "name": "Premium",
+      "monthly_price_idr": 20000,
+      "monthly_request_limit": 5,
+      "included_services": [
+        "Seluruh layanan Populer",
+        "Optimasi performa website",
+        "Pemeriksaan responsivitas dan kompatibilitas"
+      ],
+      "content_changes_included": true,
+      "request_limit_note": "Maksimal 5 permintaan total per bulan, bukan kuota Populer ditambah kuota Premium."
+    },
+    {
+      "name": "Custom",
+      "monthly_price_idr": null,
+      "pricing_rule": [
+        {
+          "website_build_price_max_idr": 100000,
+          "monthly_maintenance_price_idr": 10000,
+          "equivalent_level": "Ringan"
+        },
+        {
+          "website_build_price_min_exclusive_idr": 100000,
+          "website_build_price_max_idr": 225000,
+          "monthly_maintenance_price_idr": 15000,
+          "equivalent_level": "Populer"
+        },
+        {
+          "website_build_price_min_exclusive_idr": 225000,
+          "website_build_price_max_idr": 500000,
+          "monthly_maintenance_price_idr": 20000,
+          "equivalent_level": "Premium"
+        },
+        {
+          "website_build_price_min_exclusive_idr": 500000,
+          "monthly_maintenance_price_idr": null,
+          "equivalent_level": "Dibahas dan disepakati langsung dengan NFShark"
+        }
+      ],
+      "scope_and_request_limits": "Ditentukan berdasarkan kesepakatan dengan pelanggan."
+    }
+  ],
+  "terms": {
+    "duration": "Pelanggan dapat memilih durasi sampai bulan tertentu.",
+    "payment": "Pembayaran dilakukan di awal periode.",
+    "auto_renewal": false,
+    "cancellation": "Pelanggan bebas berhenti setelah masa langganan berakhir tanpa biaya pembatalan.",
+    "initial_response": "Maksimal 1 x 24 jam pada hari kerja; respons awal bukan jaminan pekerjaan selesai dalam 24 jam.",
+    "weekend_and_holiday_requests": "Mulai dihitung pada hari kerja berikutnya.",
+    "work_queue": "Pengerjaan menyesuaikan tingkat kesulitan dan antrean; masalah kritis mendapat prioritas.",
+    "expiration_notifications": [
+      "Saat langganan berakhir",
+      "Satu bulan setelah berakhir",
+      "Dua bulan setelah berakhir"
+    ],
+    "possible_temporary_deactivation": "Setelah tiga bulan tidak diperpanjang, website dapat dinonaktifkan sementara. Pelaksanaannya bergantung pada sistem hosting yang digunakan.",
+    "files_retained": true,
+    "automatic_deactivation_available_for_all_hosting": false
+  },
+  "request_quota_notes": [
+    "Batas Populer dan Premium merupakan batas total permintaan per bulan.",
+    "Perbaikan bug dan masalah teknis yang termasuk cakupan pemeliharaan tidak mengurangi kuota.",
+    "Permintaan di luar kuota atau cakupan dikonsultasikan langsung; biaya dan ruang lingkup disepakati sebelum pengerjaan."
+  ],
+  "support": {
+    "optional_ai_explanation": [
+      "Google Gemini",
+      "ChatGPT"
+    ],
+    "confirmation_channel": "Hubungi NFShark untuk konfirmasi tarif dan cakupan layanan Custom."
+  }
+}

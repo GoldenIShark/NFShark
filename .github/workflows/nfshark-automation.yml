@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           required_files=(
-            index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html persetujuan/index.html daftar-perubahan-s-k/index.html CNAME css/base.css css/studio.css css/effects.css css/effects/transitions.css css/effects/error-animation.css css/templates/page-template.css css/studio/package-page.css css/legal/persetujuan.css js/common.js js/navigation.js js/studio.js js/error.js
+            index.html brief/index.html faq/index.html feedback/index.html paket/index.html langganan/index.html syarat-dan-ketentuan/index.html syarat-dan-ketentuan/persetujuan.md informasi-terbaru/index.html CNAME css/base.css css/studio.css css/effects.css css/effects/transitions.css css/effects/error-animation.css css/templates/page-template.css css/studio/package-page.css syarat-dan-ketentuan/css/index.css css/error/index.css js/common.js js/navigation.js js/studio.js js/error/index.js
             brief/css/index.css brief/js/index.js faq/css/index.css faq/js/index.js
             feedback/css/index.css feedback/js/index.js feedback/js/google-form-choice.js
             langganan/css/index.css
@@ -155,12 +155,12 @@ jobs:
             site/feedback/css/index.css site/feedback/js/index.js site/feedback/js/google-form-choice.js
             site/langganan/css/index.css
             site/persetujuan/index.html
-            site/403/index.html site/404/index.html site/500/index.html
+            site/403.html site/404.html site/500.html site/error.html
             site/error/index.html
-            site/assets/images/peta-alur-pengerjaan.svg site/CNAME
+            site/assets/images/peta-alur-pengerjaan.svg site/css/error/index.css site/js/error/index.js site/syarat-dan-ketentuan/css/index.css site/CNAME
             site/llms.txt site/sitemap.txt site/robots.txt
             site/persetujuan.md site/persetujuan.html
-            site/persetujuan/index.html site/daftar-perubahan-s-k/index.html site/.nojekyll
+            site/syarat-dan-ketentuan/index.html site/syarat-dan-ketentuan/persetujuan.md site/informasi-terbaru/index.html site/persetujuan/index.html site/daftar-perubahan-s-k/index.html site/persetujuan.md site/.nojekyll
           )
 
           for path in "${required_files[@]}"; do
@@ -174,7 +174,7 @@ jobs:
           require_text site/persetujuan.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
           require_text site/persetujuan.html '<h2>32. Ketentuan Penutup</h2>'
           require_text site/persetujuan/index.html '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>'
-          require_text site/daftar-perubahan-s-k/index.html '<h1 id="change-log-title">Daftar Perubahan Syarat dan Ketentuan</h1>'
+          require_text site/informasi-terbaru/index.html '<h1 id="latest-updates-title">Informasi Terbaru NFShark</h1>'
           require_text site/daftar-perubahan-s-k/index.html '26 November 2026'
           require_text site/daftar-perubahan-s-k/index.html '1 Desember 2026'
           require_text site/daftar-perubahan-s-k/index.html '8 Desember 2026'
@@ -184,15 +184,15 @@ jobs:
           require_text site/llms.txt 'https://nfshark.web.id/langganan/'
           require_text site/langganan/index.html 'Harga Langganan Pemeliharaan Website'
           require_text site/langganan/index.html 'Rp15.000'
-          require_text site/llms.txt 'https://nfshark.web.id/persetujuan/'
-          require_text site/llms.txt 'https://nfshark.web.id/persetujuan.md'
-          require_text site/llms.txt 'https://nfshark.web.id/daftar-perubahan-s-k/'
+          require_text site/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
+          require_text site/llms.txt 'https://nfshark.web.id/syarat-dan-ketentuan/persetujuan.md'
+          require_text site/llms.txt 'https://nfshark.web.id/informasi-terbaru/'
 
           # Sitemap contains canonical public URLs only, never Markdown or legacy .html URLs.
           require_text site/sitemap.txt 'https://nfshark.web.id/paket/'
           require_text site/sitemap.txt 'https://nfshark.web.id/langganan/'
-          require_text site/sitemap.txt 'https://nfshark.web.id/persetujuan/'
-          require_text site/sitemap.txt 'https://nfshark.web.id/daftar-perubahan-s-k/'
+          require_text site/sitemap.txt 'https://nfshark.web.id/syarat-dan-ketentuan/'
+          require_text site/sitemap.txt 'https://nfshark.web.id/informasi-terbaru/'
           forbid_text site/sitemap.txt 'persetujuan.md'
           forbid_text site/sitemap.txt 'persetujuan.html'
 
