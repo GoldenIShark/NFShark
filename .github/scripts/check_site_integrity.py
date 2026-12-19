@@ -29,8 +29,8 @@ REQUIRED_FILES = (
     "feedback/css/index.css", "feedback/js/index.js", "feedback/js/google-form-choice.js",
     "langganan/css/index.css",
     "paket/index.html", "langganan/index.html", "syarat-dan-ketentuan/index.html", "syarat-dan-ketentuan/persetujuan.md", "informasi-terbaru/index.html",
-    "daftar-perubahan-s-k/index.html", "403.html", "404.html", "500.html", "error.html",
-    "CNAME", "css/base.css", "css/studio.css", "css/effects.css", "css/effects/transitions.css", "css/effects/error-animation.css", "css/templates/page-template.css", "css/studio/package-page.css", "syarat-dan-ketentuan/css/index.css", "css/error/index.css", "js/common.js", "js/navigation.js", "js/studio.js", "js/error/index.js",
+"403.html", "404.html", "500.html", "error.html",
+    "CNAME", "css/base.css", "css/studio.css", "css/effects.css", "css/effects/transitions.css", "css/templates/page-template.css", "css/studio/package-page.css", "syarat-dan-ketentuan/css/index.css", "css/error/index.css", "js/common.js", "js/navigation.js", "js/studio.js", "js/error/index.js",
     "data/packages.json", "assets/fonts/fonts.css", "data/nfshark-ai/manifest.json",
     "data/nfshark-ai/informasi/faq.json", "data/nfshark-ai/layanan/paket-website.json",
 )
