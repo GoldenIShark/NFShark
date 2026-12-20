@@ -30,7 +30,7 @@
    - Tidak menghilang atau berganti secara otomatis.
 3. Teks pendukung:
 
-   “Tenang, NFShark menyediakan jasa pembuatan website dengan desain yang fleksibel dan dapat disesuaikan dengan kebutuhan Anda. Mulai dari website informasi hingga website bisnis, katalog produk, dan kebutuhan khusus—dirancang agar tampil profesional, ringan, serta nyaman digunakan di berbagai perangkat.”
+   “Tenang, NFShark menyediakan jasa membuat website dengan desain yang fleksibel dan dapat disesuaikan dengan kebutuhan Anda. Mulai dari website informasi hingga website bisnis, katalog produk, dan kebutuhan khusus. dirancang agar tampil profesional, ringan, serta nyaman digunakan di berbagai perangkat.”
 
 4. Bagian pembuka tidak menggunakan tombol.
 
