@@ -34,6 +34,7 @@ Tampilkan card atau panel kalkulasi yang memperlihatkan:
 1. **Jenis paket yang dipilih** — mengikuti pilihan pada bagian B.
 2. **Jumlah perpanjangan bulan** — kontrol untuk menentukan durasi langganan.
 3. **Hasil akhir total harga (Rp)** — dihitung otomatis berdasarkan tarif paket dan jumlah bulan.
+4. **tombol pemesanan** - tombol yang mengarahkan ke WhatsApp beserta hasil pemilihan perpanjangan.
 
 Rumus perhitungan:
 - Paket Ringan: Rp10.000 × jumlah bulan.
