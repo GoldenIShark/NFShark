@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+  --green: #287342;
+  --green-dark: #1d5632;
+  --green-soft: #edf5ef;
+  --blue: #246b83;
+  --blue-soft: #edf5f8;
+  --ink: #19231d;
+  --muted: #59665e;
+  --line: #d6e0d8;
+  --paper: #ffffff;
+  --surface: #f5f8f5;
+  --surface-strong: #eaf0eb;
+  --content: 1120px;
+  --radius: 4px;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--green-dark); text-underline-offset: 0.2em; }
+a:hover { color: var(--blue); }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+::selection { color: #fff; background: var(--green); }
+.skip-link {
+  position: absolute; left: 1rem; top: -5rem; z-index: 10;
+  padding: .65rem 1rem; background: var(--ink); color: #fff;
+}
+.skip-link:focus { top: 1rem; }
+.container { width: min(var(--content), calc(100% - 2.5rem)); margin-inline: auto; }
+.section { padding: 4.5rem 0; }
+.section--soft { background: var(--surface); }
+.section-heading { max-width: 700px; margin: 0 0 2rem; }
+.section-heading h2 { margin: .4rem 0 .65rem; font-size: clamp(1.65rem, 4vw, 2.35rem); line-height: 1.18; letter-spacing: -.035em; }
+.section-heading p { margin: 0; color: var(--muted); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem;
+  color: var(--green-dark); font: 700 .72rem/1.4 "Roboto Mono", "Courier New", monospace;
+  letter-spacing: .09em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--blue); display: inline-block; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+h1, h2, h3 { color: var(--ink); }
+p { margin-top: 0; }
+@media (max-width: 600px) {
+  .container { width: min(100% - 2rem, var(--content)); }
+  .section { padding: 3.25rem 0; }
+}
