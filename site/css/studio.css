@@ -120,3 +120,16 @@
   .package-detail { padding: 1.2rem; }
   .footer-grid { gap: 1.35rem; }
 }
+
+/* Tambahan tata letak halaman beranda: tetap statis dan tanpa transisi. */
+.service-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.navigation-card { display: block; color: inherit; text-decoration: none; }
+.navigation-card:hover { border-color: var(--green); color: inherit; }
+.mission-list { margin: .25rem 0 0; padding-left: 1.15rem; color: var(--muted); }
+.mission-list li { margin: .35rem 0; }
+@media (max-width: 900px) {
+  .service-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .service-grid--four { grid-template-columns: 1fr; }
+}
