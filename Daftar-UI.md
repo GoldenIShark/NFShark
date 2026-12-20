@@ -1,6 +1,6 @@
 # Daftar Komponen UI & UX — NFShark
 
-Dokumen katalog UI lama telah disederhanakan setelah halaman pratinjau `ui-preview.html` dan stylesheet khusus `css/ui-components.css` dipensiunkan pada 2026-12-05.
+
 
 ## Sumber komponen yang masih aktif
 
