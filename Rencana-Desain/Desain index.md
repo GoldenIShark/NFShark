@@ -21,6 +21,7 @@
 1. Menampilkan identitas/logo NFShark.
 2. Identitas hanya berfungsi sebagai penanda merek, bukan tombol.
 3. Tidak menggunakan nama tambahan “Studio”.
+4. tidak menggunakan navbar.
 
 ### B. Pembuka
 
@@ -36,13 +37,13 @@
 
 ### C. Navigasi Jelajah
 
-Membuat ulang bagian navigasi jelajah sebagai akses menuju tiga halaman berikut:
+Membuat ulang bagian navigasi jelajah dengan navigasi horizontal menggunakan icon dan sebagai akses menuju tiga halaman berikut:
 
-1. FAQ — informasi dan jawaban atas pertanyaan umum.
-2. Syarat dan Ketentuan (S&K) — ketentuan layanan NFShark.
-3. Feedback — tempat mengirim masukan atau laporan.
+1. FAQ
+2. Syarat dan Ketentuan
+3. Feedback
 
-### D. Tentang Jasa Kami
+### D. Tentang Jasa NFShark
 
 1. **Deskripsi layanan utama**
 
@@ -94,7 +95,7 @@ Bagian portofolio tidak ditampilkan pada halaman beranda dalam rancangan ini.
 1. Header — identitas NFShark.
 2. Pembuka — judul utama dan deskripsi layanan.
 3. Navigasi Jelajah — FAQ, S&K, dan Feedback.
-4. Tentang Jasa Kami — deskripsi, visi, dan misi.
+4. Tentang Jasa NFShark — deskripsi, visi, dan misi.
 5. Layanan NFShark — empat kategori layanan.
 6. Container Ajakan — ajakan untuk memesan website.
 7. Footer — navigasi, kontak/platform, dan hak cipta.
@@ -102,7 +103,9 @@ Bagian portofolio tidak ditampilkan pada halaman beranda dalam rancangan ini.
 ## Catatan Rancangan
 
 - Tidak menampilkan portofolio.
+- Tidak menggunakan label.
 - Tidak menampilkan tombol pada bagian pembuka maupun container ajakan dalam rancangan awal.
 - Judul pembuka harus statis, hanya muncul satu kali, dan tidak menggunakan efek pergantian teks.
 - Identitas pada header hanya berupa logo/identitas NFShark, tanpa kata “Studio” dan tanpa perilaku tombol.
 - Teks deskripsi, visi, misi, dan ajakan di atas merupakan draf awal untuk ditinjau sebelum tahap desain visual dan implementasi.
+- menggunakan desain pixel anime.
