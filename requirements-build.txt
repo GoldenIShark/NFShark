@@ -1,2 +1,0 @@
-# Dependensi build-only untuk menghasilkan halaman GitHub Pages.
-mistune==3.2.1
