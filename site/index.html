@@ -3,90 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NFShark menyediakan jasa pembuatan website dengan desain fleksibel, profesional, ringan, dan responsif sesuai kebutuhan.">
+  <meta name="description" content="NFShark menyediakan jasa pembuatan website dengan desain fleksibel, profesional, ringan, dan responsif sesuai kebutuhan Anda.">
   <meta name="theme-color" content="#ffffff">
   <title>Halaman Beranda | NFShark</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
-  <header class="site-header">
+  <header class="site-header home-header">
     <div class="container header-row">
       <div class="brand" aria-label="NFShark">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         <span class="brand-name">NFShark</span>
       </div>
-      <nav class="site-nav" aria-label="Navigasi utama">
-        <a href="#layanan">Layanan</a>
-        <a href="paket/">Harga Paket</a>
-        <a href="langganan/">Langganan</a>
-        <a href="faq/">FAQ</a>
-        <a href="https://www.nfshark.web.id/persetujuan.html">S&amp;K</a>
-        <a href="feedback/">Feedback</a>
-      </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <h1>Butuh website yang sesuai dengan kebutuhan Anda?</h1>
-            <p class="hero-copy">Tenang, NFShark menyediakan jasa membuat website dengan desain yang fleksibel dan dapat disesuaikan dengan kebutuhan Anda. Mulai dari website informasi hingga website bisnis, katalog produk, dan kebutuhan khusus. Dirancang agar tampil profesional, ringan, serta nyaman digunakan di berbagai perangkat.</p>
-          </div>
-          <aside class="hero-note">
-            <span class="eyebrow">Prinsip layanan</span>
-            <strong>Jelas, ringan, dan sesuai kebutuhan.</strong>
-            <p>Setiap halaman disusun dengan memperhatikan tujuan, informasi utama, dan kenyamanan pengunjung.</p>
-          </aside>
+    <section class="hero home-hero">
+      <div class="container home-hero-grid">
+        <div class="home-hero-copy">
+          <h1>Butuh website yang sesuai dengan kebutuhan Anda?</h1>
+          <p>Tenang, NFShark menyediakan jasa membuat website dengan desain yang fleksibel dan dapat disesuaikan dengan kebutuhan Anda. Mulai dari website informasi hingga website bisnis, katalog produk, dan kebutuhan khusus. Dirancang agar tampil profesional, ringan, serta nyaman digunakan di berbagai perangkat.</p>
+        </div>
+        <div class="home-pixel-art" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="jelajah-title">
+    <section class="section home-explore" aria-labelledby="explore-title">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Jelajahi NFShark</span>
-          <h2 id="jelajah-title">Temukan informasi yang Anda perlukan.</h2>
-          <p>Akses informasi layanan, ketentuan, dan saluran untuk menyampaikan masukan.</p>
+          <h2 id="explore-title">Jelajahi NFShark</h2>
+          <p>Akses informasi dan saluran yang Anda perlukan.</p>
         </div>
-        <div class="service-grid">
-          <a class="plain-card navigation-card" href="faq/">
-            <span class="card-index">01 / BANTUAN</span>
-            <h3>FAQ</h3>
-            <p>Temukan jawaban untuk pertanyaan umum mengenai layanan dan proses pembuatan website.</p>
-            <span class="inline-link">Buka FAQ →</span>
+        <nav class="explore-nav" aria-label="Navigasi Jelajah">
+          <a class="explore-link" href="faq/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.1-2 1.4-2 3"/><path d="M12 17.5h.01"/></svg>
+            <span>FAQ</span>
           </a>
-          <a class="plain-card navigation-card" href="https://www.nfshark.web.id/persetujuan.html">
-            <span class="card-index">02 / KETENTUAN</span>
-            <h3>Syarat dan Ketentuan</h3>
-            <p>Baca ketentuan layanan yang menjadi acuan kerja sama antara NFShark dan pelanggan.</p>
-            <span class="inline-link">Baca ketentuan →</span>
+          <a class="explore-link" href="persetujuan/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20H6z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6"/></svg>
+            <span>Syarat dan Ketentuan</span>
           </a>
-          <a class="plain-card navigation-card" href="feedback/">
-            <span class="card-index">03 / MASUKAN</span>
-            <h3>Feedback</h3>
-            <p>Sampaikan saran, masukan, atau laporan terkait website NFShark.</p>
-            <span class="inline-link">Kirim masukan →</span>
+          <a class="explore-link" href="feedback/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+            <span>Feedback</span>
           </a>
-        </div>
+        </nav>
       </div>
     </section>
 
     <section class="section section--soft" aria-labelledby="about-title">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Tentang jasa kami</span>
-          <h2 id="about-title">Website yang mengikuti tujuan dan kebutuhan Anda.</h2>
+          <h2 id="about-title">Tentang Jasa NFShark</h2>
           <p>NFShark membantu kebutuhan pembuatan website melalui tampilan dan susunan halaman yang disesuaikan dengan tujuan setiap pelanggan. Setiap website dirancang dengan memperhatikan kejelasan informasi, kenyamanan penggunaan, responsivitas, dan performa.</p>
         </div>
         <div class="term-grid">
-          <article class="term-item">
-            <h3>Visi</h3>
-            <p>Menjadi penyedia layanan pembuatan website yang menghadirkan solusi digital profesional, mudah diakses, dan sesuai dengan kebutuhan pelanggan.</p>
-          </article>
+          <article class="term-item"><h3>Visi</h3><p>Menjadi penyedia layanan pembuatan website yang menghadirkan solusi digital profesional, mudah diakses, dan sesuai dengan kebutuhan pelanggan.</p></article>
           <article class="term-item">
             <h3>Misi</h3>
             <ul class="mission-list">
@@ -103,35 +81,14 @@
     <section class="section" id="layanan" aria-labelledby="services-title">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Layanan NFShark</span>
-          <h2 id="services-title">Jenis website untuk berbagai kebutuhan.</h2>
-          <p>Pilih jenis website berdasarkan informasi dan tujuan yang ingin disampaikan.</p>
+          <h2 id="services-title">Layanan NFShark</h2>
+          <p>Jenis website untuk berbagai kebutuhan.</p>
         </div>
         <div class="service-grid service-grid--four">
-          <article class="plain-card">
-            <span class="card-index">01 / INFORMASI</span>
-            <h3>Website Informasi</h3>
-            <p>Untuk menyampaikan profil, informasi, pengumuman, atau informasi organisasi.</p>
-          </article>
-          <article class="plain-card">
-            <span class="card-index">02 / BISNIS</span>
-            <h3>Website Bisnis atau Pemasaran</h3>
-            <p>Untuk memperkenalkan usaha, layanan, dan mendukung kegiatan pemasaran.</p>
-          </article>
-          <article class="plain-card">
-            <span class="card-index">03 / KATALOG</span>
-            <h3>Website Katalog Produk</h3>
-            <p>Untuk menampilkan produk beserta informasi dan kategorinya.</p>
-          </article>
-          <article class="plain-card">
-            <span class="card-index">04 / KHUSUS</span>
-            <h3>Website Kebutuhan Khusus</h3>
-            <p>Untuk kebutuhan dengan struktur dan fitur yang disesuaikan melalui diskusi.</p>
-          </article>
-        </div>
-        <div class="section-actions">
-          <a class="button button--outline" href="paket/">Lihat Harga Paket Website</a>
-          <a class="button button--outline" href="langganan/">Lihat Langganan Pemeliharaan</a>
+          <article class="plain-card"><span class="service-number">01</span><h3>Website Informasi</h3><p>Website untuk menyampaikan profil, informasi, pengumuman, atau informasi organisasi.</p></article>
+          <article class="plain-card"><span class="service-number">02</span><h3>Website Bisnis atau Pemasaran</h3><p>Website untuk memperkenalkan usaha, layanan, dan mendukung kegiatan pemasaran.</p></article>
+          <article class="plain-card"><span class="service-number">03</span><h3>Website Katalog Produk</h3><p>Website untuk menampilkan produk beserta informasi dan kategorinya.</p></article>
+          <article class="plain-card"><span class="service-number">04</span><h3>Website Kebutuhan Khusus</h3><p>Website dengan struktur dan fitur yang disesuaikan dengan kebutuhan tertentu.</p></article>
         </div>
       </div>
     </section>
@@ -139,7 +96,6 @@
     <section class="section section--soft">
       <div class="container">
         <div class="cta-panel">
-          <span class="eyebrow">Langkah berikutnya</span>
           <h2>Tertarik Memesan Website?</h2>
           <p>Ceritakan kebutuhan website yang ingin Anda wujudkan. NFShark siap membantu merancang solusi website yang sesuai dengan tujuan, kebutuhan, dan karakter layanan Anda.</p>
         </div>
@@ -151,7 +107,7 @@
     <div class="container">
       <div class="footer-grid">
         <div><h2>NFShark</h2><p>Layanan pembuatan website dengan desain fleksibel, profesional, ringan, dan responsif.</p></div>
-        <div><h3>Jelajahi</h3><ul><li><a href="paket/">Harga Paket</a></li><li><a href="langganan/">Langganan Website</a></li><li><a href="faq/">FAQ</a></li><li><a href="https://www.nfshark.web.id/persetujuan.html">Syarat dan Ketentuan</a></li><li><a href="feedback/">Feedback</a></li></ul></div>
+        <div><h3>Jelajahi</h3><ul><li><a href="faq/">FAQ</a></li><li><a href="persetujuan/">Syarat dan Ketentuan</a></li><li><a href="feedback/">Feedback</a></li><li><a href="paket/">Harga Paket</a></li><li><a href="langganan/">Langganan Website</a></li></ul></div>
         <div><h3>Kontak</h3><ul><li><a href="https://wa.me/6289630984238" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:nfshark.web@gmail.com">nfshark.web@gmail.com</a></li><li><a href="https://www.instagram.com/nf.shark22/" target="_blank" rel="noopener noreferrer">Instagram</a></li></ul></div>
       </div>
       <div class="footer-bottom">© 2026 NFShark. Hak cipta dilindungi.</div>

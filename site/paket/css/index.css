@@ -1,0 +1,26 @@
+.package-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.package-choice { min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
+.package-choice h2 { margin: .35rem 0 .25rem; font-size: 1.35rem; }
+.package-choice .price { margin: .45rem 0; }
+.package-choice p { margin-bottom: .4rem; color: var(--muted); }
+.package-choice--featured { border: 2px solid var(--green); background: var(--green-soft); }
+.package-choice[ data-selected="true" ] { outline: 3px solid var(--blue); outline-offset: 2px; }
+.package-choice .package-meta { margin: auto 0 0; }
+.package-choice details { border-top: 1px solid var(--line); padding-top: .75rem; }
+.package-choice summary { color: var(--green-dark); font-weight: 700; cursor: pointer; }
+.package-choice details ul { margin: .7rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+.package-choice details li { margin: .3rem 0; }
+.package-select { min-height: 46px; width: 100%; padding: .65rem .8rem; border: 1px solid var(--green); background: transparent; color: var(--green-dark); font-weight: 700; cursor: pointer; }
+.package-select[aria-pressed="true"] { background: var(--green); color: #fff; }
+.package-select:focus-visible, .package-choice summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.package-next { display: grid; justify-items: center; gap: .75rem; margin-top: 1.75rem; padding: 1.5rem; border: 1px solid var(--line); background: var(--surface); text-align: center; }
+.package-next p { margin: 0; color: var(--muted); }
+.package-next .button:disabled { border-color: #aab5ad; background: #dce3de; color: #56645b; cursor: not-allowed; }
+.package-subscription-note { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); }
+.package-subscription-note h2 { margin: 0 0 .35rem; font-size: 1.3rem; }
+.package-subscription-note p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) {
+  .package-choice-grid { grid-template-columns: 1fr; }
+  .package-subscription-note { align-items: stretch; flex-direction: column; }
+  .package-subscription-note .button { width: 100%; }
+}

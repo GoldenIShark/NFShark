@@ -1,0 +1,8 @@
+.brief-form { display: grid; gap: 1.15rem; width: min(100%, 760px); margin-inline: auto; padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line); background: var(--paper); }
+.brief-field { display: grid; gap: .45rem; }
+.brief-field label { color: var(--ink); font-weight: 700; }
+.brief-field input, .brief-field select, .brief-field textarea { width: 100%; min-height: 48px; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+.brief-field textarea { min-height: 150px; resize: vertical; }
+.brief-field input:focus-visible, .brief-field select:focus-visible, .brief-field textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.brief-form .button { width: 100%; }
+.brief-form .small-note { margin: 0; }

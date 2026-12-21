@@ -1,19 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Formulir singkat kebutuhan pembuatan website bersama NFShark." />
-  <meta property="og:site_name" content="NFShark" />
-  <title>Halaman Brief Website</title>
-  
-    <link rel="icon" type="image/webp" href="/assets/Logo/Logo.webp" />
-    <link rel="apple-touch-icon" href="/assets/Logo/Logo.webp" />
-      <link rel="icon" type="image/webp" href="/assets/Logo/Logo.webp" />
-    <link rel="apple-touch-icon" href="/assets/Logo/Logo.webp" />
-  </head>
-<body class="editorial-page brief-page">
-
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sampaikan kebutuhan website Anda kepada NFShark melalui brief pemesanan.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Halaman Brief Website | NFShark</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/studio.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="page-top"><div class="container"><a class="back-link" href="../paket/">⟨ Kembali ke Harga Paket</a></div></header>
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <h1>Brief Website</h1>
+        <p>Ceritakan kebutuhan website yang ingin Anda buat. Informasi ini akan disiapkan sebagai pesan WhatsApp untuk tim NFShark.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <form class="brief-form" id="website-brief">
+          <div class="brief-field"><label for="brief-name">Nama</label><input id="brief-name" name="nama" type="text" autocomplete="name" required></div>
+          <div class="brief-field"><label for="brief-package">Paket website</label><select id="brief-package" name="paket" required><option value="">Pilih paket</option><option value="Ringan">Ringan</option><option value="Populer">Populer</option><option value="Premium">Premium</option><option value="Custom">Custom</option></select></div>
+          <div class="brief-field"><label for="brief-type">Jenis website</label><select id="brief-type" name="jenis" required><option value="">Pilih jenis website</option><option>Website Informasi</option><option>Website Bisnis atau Pemasaran</option><option>Website Katalog Produk</option><option>Website Kebutuhan Khusus</option></select></div>
+          <div class="brief-field"><label for="brief-details">Tujuan dan kebutuhan website</label><textarea id="brief-details" name="kebutuhan" rows="6" placeholder="Jelaskan tujuan website, informasi yang ingin ditampilkan, dan kebutuhan khusus jika ada." required></textarea></div>
+          <button class="button" type="submit">Kirim Brief via WhatsApp</button>
+          <p class="small-note">Brief akan dikirim melalui WhatsApp. Tidak ada data yang disimpan di halaman ini.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h2>NFShark</h2><p>Diskusikan kebutuhan website Anda bersama NFShark.</p></div><div><h3>Navigasi</h3><ul><li><a href="../">Beranda</a></li><li><a href="../paket/">Harga Paket</a></li><li><a href="../faq/">FAQ</a></li></ul></div><div><h3>Kontak</h3><ul><li><a href="mailto:nfshark.web@gmail.com">nfshark.web@gmail.com</a></li></ul></div></div><div class="footer-bottom">© 2026 NFShark</div></div></footer>
 </body>
 </html>
