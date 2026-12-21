@@ -9,6 +9,7 @@
 .ui-transition-transform {
   transition: transform 220ms ease;
 }
+.ui-transition-transform:hover { transform: translateY(-5px); }
 
 /* [Transisi]-[Perubahan Opasitas] */
 .ui-transition-opacity {
