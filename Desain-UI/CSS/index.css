@@ -242,3 +242,23 @@ p { margin-top: 0; }
     .code-note { margin-top: 1rem; padding: .8rem; background: var(--surface); color: var(--muted); font: .78rem/1.5 "Courier New",monospace; overflow-wrap: anywhere; }
     @media (max-width:700px) { .ui-grid { grid-template-columns: 1fr; } }
   
+
+/* Kategori katalog UI: satu wadah induk per jenis komponen. */
+.ui-categories { display: grid; gap: 2.25rem; }
+.ui-category { min-width: 0; padding: 1.25rem; border: 1px solid var(--line); background: var(--surface); }
+.ui-category-heading { margin-bottom: 1.1rem; }
+.ui-category-heading h3 { margin: .35rem 0; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.ui-category-heading p { margin: 0; color: var(--muted); font-size: .9rem; }
+.ui-category-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ui-category-items .ui-item { display: flex; flex-direction: column; min-width: 0; }
+.ui-category-items .ui-preview { flex: 1; align-content: center; }
+.ui-category-items .ui-preview > * { max-width: 100%; }
+.ui-category-items .site-footer { padding: 1rem; }
+.ui-category-items .site-footer p { margin: .4rem 0 0; }
+.ui-category-items .brand-mark { flex: 0 0 34px; }
+.ui-category-items .package-subscription-note { flex-direction: column; align-items: flex-start; padding: 1rem; }
+.ui-category-items .package-subscription-note .button { width: auto; }
+@media (max-width: 700px) {
+  .ui-category { padding: .85rem; }
+  .ui-category-items { grid-template-columns: 1fr; }
+}
