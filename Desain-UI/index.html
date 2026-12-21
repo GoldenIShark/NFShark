@@ -22,116 +22,338 @@
       <h2>Template elemen UI</h2>
       <p>Aturan dasar berada di direktori CSS. Penyesuaian khusus halaman nantinya ditulis pada CSS halaman dan hanya perlu mendeklarasikan properti yang ingin diubah.</p>
     </div>
-    <div class="ui-grid">
-      <article class="ui-item">
+    <div class="ui-categories">
+
+      <section class="ui-category" aria-labelledby="category-1">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-1">Tombol</h3>
+          <p>4 contoh UI dalam kategori tombol.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Hijau</span></div>
         <h2>Tombol Hijau</h2><p>Aksi utama dengan warna identitas hijau.</p>
         <div class="ui-preview"><button class="ui-button-green" type="button">Pesan Website</button></div>
         <div class="code-note">.ui-button-green</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Outline</span></div>
         <h2>Tombol Outline</h2><p>Aksi sekunder dengan latar transparan.</p>
         <div class="ui-preview"><button class="ui-button-outline" type="button">Pelajari Detail</button></div>
         <div class="code-note">.ui-button-outline</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Biru</span></div>
         <h2>Tombol Biru</h2><p>Aksi alternatif menggunakan warna biru laut.</p>
         <div class="ui-preview"><button class="ui-button-blue" type="button">Lihat Informasi</button></div>
         <div class="code-note">.ui-button-blue</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Pilih Paket</span></div><h2>Tombol Pilih Paket</h2><p>Tombol untuk menentukan paket website.</p><div class="ui-preview"><button class="package-select" type="button" aria-pressed="true">Pilih paket Ringan</button></div>
+        <div class="code-note">.package-select · [data-package-choice]</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-2">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-2">Kartu</h3>
+          <p>5 contoh UI dalam kategori kartu.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Standar</span></div>
         <h2>Kartu Standar</h2><p>Wadah konten umum dengan garis pembatas.</p>
         <div class="ui-preview"><div class="ui-card"><strong>Judul Kartu</strong><p style="margin:.4rem 0 0">Deskripsi singkat komponen.</p></div></div>
         <div class="code-note">.ui-card</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Sorotan</span></div>
         <h2>Kartu Sorotan</h2><p>Kartu untuk konten atau pilihan unggulan.</p>
         <div class="ui-preview"><div class="ui-card-featured"><strong>Paket Populer</strong><p style="margin:.4rem 0 0">Pilihan yang disorot.</p></div></div>
         <div class="code-note">.ui-card-featured</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Layanan</span></div><h2>Kartu Layanan</h2><p>Kartu ringkas kategori layanan website.</p><div class="ui-preview"><article class="plain-card"><span class="service-number">01</span><h3>Website Informasi</h3><p>Website untuk menyampaikan informasi.</p></article></div>
+        <div class="code-note">.service-grid · .service-grid--four · .plain-card · .service-number</div></article>
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Paket</span></div><h2>Kartu Paket</h2><p>Kartu pilihan Ringan, Populer, Premium, dan Custom.</p><div class="ui-preview"><article class="package-card plain-card"><span class="card-index">01</span><h3>Ringan</h3><strong class="price">Rp100.000</strong><p>Website satu halaman.</p><button class="package-select" type="button">Pilih paket</button></article></div>
+        <div class="code-note">.package-grid · .package-choice-grid · .package-card · .package-choice · .package-choice--featured</div></article>
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Langganan</span></div><h2>Kartu Langganan</h2><p>Kartu pilihan pemeliharaan Ringan, Populer, Premium, dan Custom.</p><div class="ui-preview"><article class="subscription-card plain-card"><h3>Ringan</h3><strong class="price">Rp10.000 <small>/ bulan</small></strong><p class="quota-label">Maksimal 1 permintaan per bulan</p><button class="plan-select" type="button">Pilih Ringan</button></article></div>
+        <div class="code-note">.subscription-grid · .subscription-choice-grid · .subscription-card · .subscription-choice · .subscription-choice--featured</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-3">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-3">Formulir</h3>
+          <p>2 contoh UI dalam kategori formulir.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Formulir</span><span>Nama UI: Input Teks</span></div>
         <h2>Input Teks</h2><p>Kolom masukan teks standar.</p>
         <div class="ui-preview"><div class="ui-form-sample"><input class="ui-input" type="text" placeholder="Masukkan nama"></div></div>
         <div class="code-note">.ui-input</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Formulir</span><span>Nama UI: Input Durasi Langganan</span></div><h2>Input Durasi Langganan</h2><p>Kolom untuk menentukan jumlah bulan berlangganan.</p><div class="ui-preview"><div class="calculator-fields"><label for="example-months">Jumlah bulan</label><input id="example-months" type="number" min="1" value="1"></div></div>
+        <div class="code-note">.subscription-calculator · .calculator-fields · #subscription-months</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-4">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-4">Navigasi</h3>
+          <p>2 contoh UI dalam kategori navigasi.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Navigasi</span><span>Nama UI: Tautan Navigasi</span></div>
         <h2>Tautan Navigasi</h2><p>Tautan untuk berpindah antarhalaman atau bagian.</p>
         <div class="ui-preview"><a class="ui-nav-link" href="#animasi">Lihat animasi →</a></div>
         <div class="code-note">.ui-nav-link</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Navigasi</span><span>Nama UI: Navigasi Jelajah</span></div><h2>Navigasi Jelajah</h2><p>Kumpulan tautan FAQ, Syarat dan Ketentuan, dan Feedback.</p><div class="ui-preview"><nav class="explore-nav" style="width:100%"><a class="explore-link" href="#contoh">FAQ</a><a class="explore-link" href="#contoh">Harga Paket</a></nav></div>
+        <div class="code-note">.home-explore · .explore-nav · .explore-link</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-5">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-5">Label</h3>
+          <p>1 contoh UI dalam kategori label.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Label</span><span>Nama UI: Label Status</span></div>
         <h2>Label Status</h2><p>Penanda ringkas untuk status atau kategori.</p>
         <div class="ui-preview"><span class="ui-label">TERSEDIA</span></div>
         <div class="code-note">.ui-label</div>
       </article>
-      <article class="ui-item" id="animasi">
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-6">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-6">Animasi</h3>
+          <p>2 contoh UI dalam kategori animasi.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item" id="animasi">
         <div class="ui-meta"><span>Jenis UI: Animasi</span><span>Nama UI: Fade In</span></div>
         <h2>Fade In</h2><p>Animasi masuk dengan perubahan opasitas.</p>
         <div class="ui-preview"><div class="ui-card ui-animation-fade-in ui-animation-demo">Preview Fade In</div></div>
         <div class="code-note">.ui-animation-fade-in — @keyframes ui-fade-in</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Animasi</span><span>Nama UI: Geser Naik</span></div>
         <h2>Geser Naik</h2><p>Animasi masuk dengan pergeseran vertikal.</p>
         <div class="ui-preview"><div class="ui-card ui-animation-slide-up ui-animation-demo">Preview Geser Naik</div></div>
         <div class="code-note">.ui-animation-slide-up — @keyframes ui-slide-up</div>
       </article>
+        </div>
+      </section>
 
-      <article class="ui-item">
+      <section class="ui-category" aria-labelledby="category-7">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-7">Transisi</h3>
+          <p>2 contoh UI dalam kategori transisi.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Transisi</span><span>Nama UI: Perubahan Warna</span></div>
         <h2>Perubahan Warna</h2><p>Transisi halus untuk warna teks, latar, dan garis ketika state berubah.</p>
         <div class="ui-preview"><button class="ui-button-green ui-transition-color" type="button">Arahkan kursor</button></div>
         <div class="code-note">.ui-transition-color</div>
       </article>
-      <article class="ui-item">
+          <article class="ui-item">
         <div class="ui-meta"><span>Jenis UI: Transisi</span><span>Nama UI: Pergerakan</span></div>
         <h2>Pergerakan</h2><p>Transisi transformasi untuk perpindahan atau perubahan posisi komponen.</p>
         <div class="ui-preview"><div class="ui-card ui-transition-transform">Arahkan kursor</div></div>
         <div class="code-note">.ui-transition-transform</div>
       </article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-8">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-8">Header</h3>
+          <p>2 contoh UI dalam kategori header.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Header</span><span>Nama UI: Header Beranda</span></div><h2>Header Beranda</h2><p>Header berisi identitas merek NFShark.</p><div class="ui-preview"><header class="site-header" style="width:100%;padding:.5rem"><div class="container header-row"><strong>NFShark</strong><span class="small-note">Studio</span></div></header></div>
+        <div class="code-note">.site-header · .home-header · .header-row</div></article>
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Header</span><span>Nama UI: Header Halaman Dalam</span></div><h2>Header Halaman Dalam</h2><p>Area atas halaman dengan tombol kembali.</p><div class="ui-preview"><header class="page-top"><a class="back-link" href="#contoh">⟨ Kembali</a></header></div>
+        <div class="code-note">.page-top · .back-link</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-9">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-9">Identitas</h3>
+          <p>1 contoh UI dalam kategori identitas.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Identitas</span><span>Nama UI: Logo dan Nama Merek</span></div><h2>Logo dan Nama Merek</h2><p>Mark pixel dan teks nama NFShark.</p><div class="ui-preview"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="brand-name">NFShark</span></div></div>
+        <div class="code-note">.brand · .brand-mark · .brand-name</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-10">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-10">Aksesibilitas</h3>
+          <p>1 contoh UI dalam kategori aksesibilitas.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Aksesibilitas</span><span>Nama UI: Lewati ke Konten</span></div><h2>Lewati ke Konten</h2><p>Tautan akses cepat menuju konten utama.</p><div class="ui-preview"><a class="skip-link" href="#contoh">Lewati ke konten utama</a></div>
+        <div class="code-note">.skip-link</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-11">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-11">Hero</h3>
+          <p>2 contoh UI dalam kategori hero.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Hero</span><span>Nama UI: Hero Beranda</span></div><h2>Hero Beranda</h2><p>Judul, deskripsi layanan, dan area ilustrasi pixel.</p><div class="ui-preview"><section class="hero home-hero" style="width:100%;padding:1rem"><h3>Butuh website yang sesuai?</h3><p>Solusi website ringan dan responsif.</p></section></div>
+        <div class="code-note">.hero · .home-hero · .home-hero-grid · .home-hero-copy · .home-pixel-art</div></article>
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Hero</span><span>Nama UI: Intro Halaman</span></div><h2>Intro Halaman</h2><p>Judul dan keterangan pembuka halaman Paket dan Langganan.</p><div class="ui-preview"><section class="page-intro" style="width:100%;padding:1rem"><h3>Harga Membuat Website</h3><p>Pilih paket sesuai kebutuhan.</p></section></div>
+        <div class="code-note">.page-intro</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-12">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-12">Judul</h3>
+          <p>1 contoh UI dalam kategori judul.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Judul</span><span>Nama UI: Heading Section</span></div><h2>Heading Section</h2><p>Judul dan deskripsi pembuka setiap bagian.</p><div class="ui-preview"><div class="section-heading"><h3>Judul Bagian</h3><p>Deskripsi singkat bagian.</p></div></div>
+        <div class="code-note">.section-heading</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-13">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-13">Konten</h3>
+          <p>3 contoh UI dalam kategori konten.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Item Visi dan Misi</span></div><h2>Item Visi dan Misi</h2><p>Wadah informasi visi dan daftar misi.</p><div class="ui-preview"><div class="term-grid" style="width:100%"><article class="term-item"><h3>Visi</h3><p>Memberikan solusi website.</p></article><article class="term-item"><h3>Misi</h3><ul class="mission-list"><li>Desain responsif</li></ul></article></div></div>
+        <div class="code-note">.term-grid · .term-item · .mission-list</div></article>
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Catatan Langganan</span></div><h2>Catatan Langganan</h2><p>Ringkasan tautan menuju layanan pemeliharaan.</p><div class="ui-preview"><div class="package-subscription-note"><div><h3>Setelah masa gratis</h3><p>Lanjutkan dengan pemeliharaan bulanan.</p></div><a class="button button--outline" href="#contoh">Lihat langganan</a></div></div>
+        <div class="code-note">.package-subscription-note · .button · .button--outline</div></article>
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Ketentuan Langganan</span></div><h2>Ketentuan Langganan</h2><p>Kumpulan ketentuan layanan dalam bentuk item informasi.</p><div class="ui-preview"><div class="term-grid" style="width:100%"><article class="term-item"><h3>Pembayaran</h3><p>Dibayar di awal periode.</p></article><article class="term-item"><h3>Kuota</h3><p>Mengikuti paket yang dipilih.</p></article></div></div>
+        <div class="code-note">#ketentuan · .subscription-terms · .term-grid · .term-item</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-14">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-14">CTA</h3>
+          <p>1 contoh UI dalam kategori cta.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: CTA</span><span>Nama UI: Panel Ajakan</span></div><h2>Panel Ajakan</h2><p>Bagian ajakan untuk menghubungi NFShark.</p><div class="ui-preview"><section class="cta-panel" style="width:100%"><h3>Tertarik memesan website?</h3><p>Ceritakan kebutuhan Anda.</p><a class="button" href="#contoh">Hubungi NFShark</a></section></div>
+        <div class="code-note">.cta-panel</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-15">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-15">Footer</h3>
+          <p>1 contoh UI dalam kategori footer.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Footer</span><span>Nama UI: Footer Website</span></div><h2>Footer Website</h2><p>Identitas, navigasi, kontak, dan hak cipta.</p><div class="ui-preview"><footer class="site-footer" style="width:100%;padding:1rem"><strong>NFShark</strong><p>© 2026 NFShark</p></footer></div>
+        <div class="code-note">.site-footer · .footer-grid · .footer-bottom</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-16">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-16">Harga</h3>
+          <p>1 contoh UI dalam kategori harga.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Harga</span><span>Nama UI: Informasi Harga Paket</span></div><h2>Informasi Harga Paket</h2><p>Nomor kartu, harga, estimasi, dan masa pemeliharaan.</p><div class="ui-preview"><div class="package-meta"><strong class="price">Rp100.000</strong><span>Estimasi: 1–3 hari kerja</span><span>Pemeliharaan gratis: 1 bulan</span></div></div>
+        <div class="code-note">.card-index · .price · .package-meta · .small-note</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-17">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-17">Detail</h3>
+          <p>1 contoh UI dalam kategori detail.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Detail</span><span>Nama UI: Rincian Paket</span></div><h2>Rincian Paket</h2><p>Detail paket yang dapat dibuka dan ditutup.</p><div class="ui-preview"><details open><summary>Lihat rincian paket</summary><ul><li>1 halaman website</li><li>Tampilan responsif</li></ul></details></div>
+        <div class="code-note">details · summary</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-18">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-18">Status</h3>
+          <p>1 contoh UI dalam kategori status.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Status</span><span>Nama UI: Status Pilihan Paket</span></div><h2>Status Pilihan Paket</h2><p>Pesan status pilihan sebelum melanjutkan ke brief.</p><div class="ui-preview"><div class="package-next"><p id="example-status">Paket Ringan dipilih.</p><button class="button" type="button">Lanjutkan</button></div></div>
+        <div class="code-note">.package-next · #package-selection-status · #package-brief-button</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-19">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-19">Informasi</h3>
+          <p>1 contoh UI dalam kategori informasi.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Informasi</span><span>Nama UI: Tarif dan Kuota Langganan</span></div><h2>Tarif dan Kuota Langganan</h2><p>Harga per bulan, kuota, dan daftar cakupan layanan.</p><div class="ui-preview"><div class="plain-card"><strong class="price">Rp15.000 / bulan</strong><p class="quota-label">Maksimal 3 permintaan per bulan</p><ul class="detail-list"><li>Perubahan konten ringan</li></ul></div></div>
+        <div class="code-note">.quota-label · .detail-list · .plan-select · [data-plan-choice]</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-20">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-20">Kalkulator</h3>
+          <p>1 contoh UI dalam kategori kalkulator.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kalkulator</span><span>Nama UI: Hasil Perhitungan Langganan</span></div><h2>Hasil Perhitungan Langganan</h2><p>Nama paket, total biaya, keterangan hitungan, dan tautan pemesanan.</p><div class="ui-preview"><div class="calculator-result"><span class="card-index">TOTAL BIAYA</span><strong>Rp10.000</strong><p>Rp10.000 × 1 bulan.</p><a class="button" href="#contoh">Pesan Langganan</a></div></div>
+        <div class="code-note">.calculator-plan · .calculator-result · #selected-plan-name · #subscription-total · #subscription-explanation · #subscription-order</div></article>
+        </div>
+      </section>
+
+      <section class="ui-category" aria-labelledby="category-21">
+        <div class="ui-category-heading">
+          <span class="eyebrow">Kategori UI</span>
+          <h3 id="category-21">Tautan</h3>
+          <p>1 contoh UI dalam kategori tautan.</p>
+        </div>
+        <div class="ui-category-items">
+          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Tautan</span><span>Nama UI: Tautan Kebijakan</span></div><h2>Tautan Kebijakan</h2><p>Tautan menuju informasi FAQ atau ketentuan terkait.</p><div class="ui-preview"><p class="subscription-policy-link"><a href="#contoh">Lihat selengkapnya di FAQ</a></p></div>
+        <div class="code-note">.subscription-policy-link</div></article>
+        </div>
+      </section>
     </div>
-
-    <section class="section" aria-labelledby="page-ui-title">
-      <div class="section-heading">
-        <span class="eyebrow">Hasil pemeriksaan halaman</span>
-        <h2 id="page-ui-title">UI dari tiga halaman website</h2>
-        <p>Nama UI berikut diambil dari elemen dan komponen yang digunakan pada bagian body halaman Beranda, Harga Paket, dan Langganan. Nama kelas yang sudah ada dipertahankan sebagai referensi CSS.</p>
-      </div>
-      <div class="ui-grid">
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Header</span><span>Nama UI: Header Beranda</span></div><h2>Header Beranda</h2><p>Header berisi identitas merek NFShark.</p><div class="code-note">.site-header · .home-header · .header-row</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Identitas</span><span>Nama UI: Logo dan Nama Merek</span></div><h2>Logo dan Nama Merek</h2><p>Mark pixel dan teks nama NFShark.</p><div class="code-note">.brand · .brand-mark · .brand-name</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Aksesibilitas</span><span>Nama UI: Lewati ke Konten</span></div><h2>Lewati ke Konten</h2><p>Tautan akses cepat menuju konten utama.</p><div class="code-note">.skip-link</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Hero</span><span>Nama UI: Hero Beranda</span></div><h2>Hero Beranda</h2><p>Judul, deskripsi layanan, dan area ilustrasi pixel.</p><div class="code-note">.hero · .home-hero · .home-hero-grid · .home-hero-copy · .home-pixel-art</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Navigasi</span><span>Nama UI: Navigasi Jelajah</span></div><h2>Navigasi Jelajah</h2><p>Kumpulan tautan FAQ, Syarat dan Ketentuan, dan Feedback.</p><div class="code-note">.home-explore · .explore-nav · .explore-link</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Judul</span><span>Nama UI: Heading Section</span></div><h2>Heading Section</h2><p>Judul dan deskripsi pembuka setiap bagian.</p><div class="code-note">.section-heading</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Item Visi dan Misi</span></div><h2>Item Visi dan Misi</h2><p>Wadah informasi visi dan daftar misi.</p><div class="code-note">.term-grid · .term-item · .mission-list</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Layanan</span></div><h2>Kartu Layanan</h2><p>Kartu ringkas kategori layanan website.</p><div class="code-note">.service-grid · .service-grid--four · .plain-card · .service-number</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: CTA</span><span>Nama UI: Panel Ajakan</span></div><h2>Panel Ajakan</h2><p>Bagian ajakan untuk menghubungi NFShark.</p><div class="code-note">.cta-panel</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Footer</span><span>Nama UI: Footer Website</span></div><h2>Footer Website</h2><p>Identitas, navigasi, kontak, dan hak cipta.</p><div class="code-note">.site-footer · .footer-grid · .footer-bottom</div></article>
-
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Header</span><span>Nama UI: Header Halaman Dalam</span></div><h2>Header Halaman Dalam</h2><p>Area atas halaman dengan tombol kembali.</p><div class="code-note">.page-top · .back-link</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Hero</span><span>Nama UI: Intro Halaman</span></div><h2>Intro Halaman</h2><p>Judul dan keterangan pembuka halaman Paket dan Langganan.</p><div class="code-note">.page-intro</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Paket</span></div><h2>Kartu Paket</h2><p>Kartu pilihan Ringan, Populer, Premium, dan Custom.</p><div class="code-note">.package-grid · .package-choice-grid · .package-card · .package-choice · .package-choice--featured</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Harga</span><span>Nama UI: Informasi Harga Paket</span></div><h2>Informasi Harga Paket</h2><p>Nomor kartu, harga, estimasi, dan masa pemeliharaan.</p><div class="code-note">.card-index · .price · .package-meta · .small-note</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Detail</span><span>Nama UI: Rincian Paket</span></div><h2>Rincian Paket</h2><p>Detail paket yang dapat dibuka dan ditutup.</p><div class="code-note">details · summary</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Pilih Paket</span></div><h2>Tombol Pilih Paket</h2><p>Tombol untuk menentukan paket website.</p><div class="code-note">.package-select · [data-package-choice]</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Status</span><span>Nama UI: Status Pilihan Paket</span></div><h2>Status Pilihan Paket</h2><p>Pesan status pilihan sebelum melanjutkan ke brief.</p><div class="code-note">.package-next · #package-selection-status · #package-brief-button</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Catatan Langganan</span></div><h2>Catatan Langganan</h2><p>Ringkasan tautan menuju layanan pemeliharaan.</p><div class="code-note">.package-subscription-note · .button · .button--outline</div></article>
-
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Langganan</span></div><h2>Kartu Langganan</h2><p>Kartu pilihan pemeliharaan Ringan, Populer, Premium, dan Custom.</p><div class="code-note">.subscription-grid · .subscription-choice-grid · .subscription-card · .subscription-choice · .subscription-choice--featured</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Informasi</span><span>Nama UI: Tarif dan Kuota Langganan</span></div><h2>Tarif dan Kuota Langganan</h2><p>Harga per bulan, kuota, dan daftar cakupan layanan.</p><div class="code-note">.quota-label · .detail-list · .plan-select · [data-plan-choice]</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Formulir</span><span>Nama UI: Input Durasi Langganan</span></div><h2>Input Durasi Langganan</h2><p>Kolom untuk menentukan jumlah bulan berlangganan.</p><div class="code-note">.subscription-calculator · .calculator-fields · #subscription-months</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kalkulator</span><span>Nama UI: Hasil Perhitungan Langganan</span></div><h2>Hasil Perhitungan Langganan</h2><p>Nama paket, total biaya, keterangan hitungan, dan tautan pemesanan.</p><div class="code-note">.calculator-plan · .calculator-result · #selected-plan-name · #subscription-total · #subscription-explanation · #subscription-order</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Ketentuan Langganan</span></div><h2>Ketentuan Langganan</h2><p>Kumpulan ketentuan layanan dalam bentuk item informasi.</p><div class="code-note">#ketentuan · .subscription-terms · .term-grid · .term-item</div></article>
-        <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Tautan</span><span>Nama UI: Tautan Kebijakan</span></div><h2>Tautan Kebijakan</h2><p>Tautan menuju informasi FAQ atau ketentuan terkait.</p><div class="code-note">.subscription-policy-link</div></article>
-      </div>
     </section>
   </main>
 </body>
