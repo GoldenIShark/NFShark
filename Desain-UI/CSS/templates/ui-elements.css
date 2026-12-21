@@ -9,7 +9,9 @@
   border-radius: 4px;
   background: #287342;
   color: #fff;
-  font: 700 14px/1.3 inherit;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.3;
   cursor: pointer;
 }
 .ui-button-green:hover { background: #1d5632; border-color: #1d5632; }
