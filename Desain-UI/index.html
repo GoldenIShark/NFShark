@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="CSS/studio.css">
   <link rel="stylesheet" href="CSS/home.css">
   <link rel="stylesheet" href="CSS/templates/ui-elements.css">
+  <link rel="stylesheet" href="CSS/animations.css">
+  <link rel="stylesheet" href="CSS/transitions.css">
   <style>
     .design-header { padding: 2.5rem 0; border-bottom: 1px solid var(--line); background: var(--green-soft); }
     .design-header h1 { margin: .5rem 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
@@ -100,6 +102,19 @@
         <h2>Geser Naik</h2><p>Animasi masuk dengan pergeseran vertikal.</p>
         <div class="ui-preview"><div class="ui-card ui-animation-slide-up ui-animation-demo">Preview Geser Naik</div></div>
         <div class="code-note">.ui-animation-slide-up — @keyframes ui-slide-up</div>
+      </article>
+
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Transisi</span><span>Nama UI: Perubahan Warna</span></div>
+        <h2>Perubahan Warna</h2><p>Transisi halus untuk warna teks, latar, dan garis ketika state berubah.</p>
+        <div class="ui-preview"><button class="ui-button-green ui-transition-color" type="button">Arahkan kursor</button></div>
+        <div class="code-note">.ui-transition-color</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Transisi</span><span>Nama UI: Pergerakan</span></div>
+        <h2>Pergerakan</h2><p>Transisi transformasi untuk perpindahan atau perubahan posisi komponen.</p>
+        <div class="ui-preview"><div class="ui-card ui-transition-transform" style="cursor:default" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">Arahkan kursor</div></div>
+        <div class="code-note">.ui-transition-transform</div>
       </article>
     </div>
 
