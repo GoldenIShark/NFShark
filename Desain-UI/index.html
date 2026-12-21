@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katalog template UI dan CSS NFShark.">
+  <title>Desain UI — NFShark</title>
+  <link rel="stylesheet" href="CSS/base.css">
+  <link rel="stylesheet" href="CSS/studio.css">
+  <link rel="stylesheet" href="CSS/home.css">
+  <link rel="stylesheet" href="CSS/templates/ui-elements.css">
+  <style>
+    .design-header { padding: 2.5rem 0; border-bottom: 1px solid var(--line); background: var(--green-soft); }
+    .design-header h1 { margin: .5rem 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    .design-header p { max-width: 720px; margin: 0; color: var(--muted); }
+    .ui-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+    .ui-item { min-width: 0; padding: 1.25rem; border: 1px solid var(--line); background: #fff; }
+    .ui-meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1rem; color: var(--muted); font: 700 .75rem/1.5 "Courier New",monospace; }
+    .ui-meta span { padding: .25rem .45rem; background: var(--surface); }
+    .ui-preview { min-height: 105px; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1rem; border: 1px dashed var(--line); background: var(--surface); }
+    .ui-item h2 { margin: 0 0 .35rem; font-size: 1.05rem; }
+    .ui-item p { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+    .ui-form-sample { width: min(100%,320px); }
+    .ui-animation-demo { animation-duration: 1.2s; }
+    .code-note { margin-top: 1rem; padding: .8rem; background: var(--surface); color: var(--muted); font: .78rem/1.5 "Courier New",monospace; overflow-wrap: anywhere; }
+    @media (max-width:700px) { .ui-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="design-header">
+    <div class="container">
+      <span class="eyebrow">NFShark / UI Library</span>
+      <h1>Katalog Desain UI</h1>
+      <p>Daftar elemen antarmuka sebagai referensi visual dan sumber template CSS. Setiap elemen memiliki jenis UI dan nama UI agar mudah ditemukan serta dikembangkan.</p>
+    </div>
+  </header>
+  <main class="container section">
+    <div class="section-heading">
+      <span class="eyebrow">Komponen</span>
+      <h2>Template elemen UI</h2>
+      <p>Aturan dasar berada di direktori CSS. Penyesuaian khusus halaman nantinya ditulis pada CSS halaman dan hanya perlu mendeklarasikan properti yang ingin diubah.</p>
+    </div>
+    <div class="ui-grid">
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Hijau</span></div>
+        <h2>Tombol Hijau</h2><p>Aksi utama dengan warna identitas hijau.</p>
+        <div class="ui-preview"><button class="ui-button-green" type="button">Pesan Website</button></div>
+        <div class="code-note">.ui-button-green</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Outline</span></div>
+        <h2>Tombol Outline</h2><p>Aksi sekunder dengan latar transparan.</p>
+        <div class="ui-preview"><button class="ui-button-outline" type="button">Pelajari Detail</button></div>
+        <div class="code-note">.ui-button-outline</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Biru</span></div>
+        <h2>Tombol Biru</h2><p>Aksi alternatif menggunakan warna biru laut.</p>
+        <div class="ui-preview"><button class="ui-button-blue" type="button">Lihat Informasi</button></div>
+        <div class="code-note">.ui-button-blue</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Standar</span></div>
+        <h2>Kartu Standar</h2><p>Wadah konten umum dengan garis pembatas.</p>
+        <div class="ui-preview"><div class="ui-card"><strong>Judul Kartu</strong><p style="margin:.4rem 0 0">Deskripsi singkat komponen.</p></div></div>
+        <div class="code-note">.ui-card</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Sorotan</span></div>
+        <h2>Kartu Sorotan</h2><p>Kartu untuk konten atau pilihan unggulan.</p>
+        <div class="ui-preview"><div class="ui-card-featured"><strong>Paket Populer</strong><p style="margin:.4rem 0 0">Pilihan yang disorot.</p></div></div>
+        <div class="code-note">.ui-card-featured</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Formulir</span><span>Nama UI: Input Teks</span></div>
+        <h2>Input Teks</h2><p>Kolom masukan teks standar.</p>
+        <div class="ui-preview"><div class="ui-form-sample"><input class="ui-input" type="text" placeholder="Masukkan nama"></div></div>
+        <div class="code-note">.ui-input</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Navigasi</span><span>Nama UI: Tautan Navigasi</span></div>
+        <h2>Tautan Navigasi</h2><p>Tautan untuk berpindah antarhalaman atau bagian.</p>
+        <div class="ui-preview"><a class="ui-nav-link" href="#animasi">Lihat animasi →</a></div>
+        <div class="code-note">.ui-nav-link</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Label</span><span>Nama UI: Label Status</span></div>
+        <h2>Label Status</h2><p>Penanda ringkas untuk status atau kategori.</p>
+        <div class="ui-preview"><span class="ui-label">TERSEDIA</span></div>
+        <div class="code-note">.ui-label</div>
+      </article>
+      <article class="ui-item" id="animasi">
+        <div class="ui-meta"><span>Jenis UI: Animasi</span><span>Nama UI: Fade In</span></div>
+        <h2>Fade In</h2><p>Animasi masuk dengan perubahan opasitas.</p>
+        <div class="ui-preview"><div class="ui-card ui-animation-fade-in ui-animation-demo">Preview Fade In</div></div>
+        <div class="code-note">.ui-animation-fade-in — @keyframes ui-fade-in</div>
+      </article>
+      <article class="ui-item">
+        <div class="ui-meta"><span>Jenis UI: Animasi</span><span>Nama UI: Geser Naik</span></div>
+        <h2>Geser Naik</h2><p>Animasi masuk dengan pergeseran vertikal.</p>
+        <div class="ui-preview"><div class="ui-card ui-animation-slide-up ui-animation-demo">Preview Geser Naik</div></div>
+        <div class="code-note">.ui-animation-slide-up — @keyframes ui-slide-up</div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
