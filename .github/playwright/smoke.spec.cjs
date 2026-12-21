@@ -92,7 +92,7 @@ test("halaman utama dan layanan tersedia tanpa error JavaScript atau aset lokal"
       failedResources.push({ status: response.status(), url: response.url() });
     }
   });
-  for (const route of ["/", "/paket/", "/langganan/", "/brief/", "/faq/", "/feedback/", "/persetujuan/", "/403.html", "/404.html", "/500.html", "/error.html"]) {
+  for (const route of ["/", "/paket/", "/langganan/", "/brief/", "/faq/", "/feedback/", "/persetujuan.html", "/403.html", "/404.html", "/500.html", "/error.html"]) {
     const response = await page.goto(route, { waitUntil: "load" });
     expect(response && response.status(), "Halaman " + route + " harus tersedia").toBe(200);
   }
