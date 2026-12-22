@@ -1,6 +1,7 @@
 (() => {
   const choices = [...document.querySelectorAll("[data-plan-choice]")];
   const months = document.querySelector("#subscription-months");
+  const monthsOutput = document.querySelector("#subscription-months-output");
   const name = document.querySelector("#selected-plan-name");
   const total = document.querySelector("#subscription-total");
   const explanation = document.querySelector("#subscription-explanation");
@@ -17,6 +18,7 @@
   function update() {
     const count = Math.min(36, Math.max(1, Number.parseInt(months.value, 10) || 1));
     months.value = String(count);
+    if (monthsOutput) monthsOutput.textContent = count + " bulan";
     name.textContent = labels[selected];
 
     if (!rates[selected]) {

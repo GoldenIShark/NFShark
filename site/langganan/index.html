@@ -50,8 +50,10 @@
         <div class="subscription-calculator">
           <div class="calculator-fields">
             <p class="calculator-plan">Paket dipilih: <strong id="selected-plan-name">Ringan</strong></p>
-            <label for="subscription-months">Jumlah bulan</label>
-            <input id="subscription-months" type="number" min="1" max="36" value="1" inputmode="numeric">
+            <label class="field subscription-months-field">
+              <span class="range-label-row"><span>Jumlah bulan</span><output id="subscription-months-output" for="subscription-months">1 bulan</output></span>
+              <input id="subscription-months" type="range" min="1" max="36" step="1" value="1">
+            </label>
           </div>
           <div class="calculator-result" aria-live="polite">
             <span class="card-index">TOTAL BIAYA</span>

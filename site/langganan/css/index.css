@@ -1,2 +1,7 @@
 @import url("../../css/index.css");
 .subscription-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}.subscription-choice{display:flex;flex-direction:column;gap:1rem}.subscription-choice p{color:var(--muted)}.subscription-choice[data-selected=true]{outline:3px solid var(--blue);outline-offset:2px}.quota-label{margin:.35rem 0;font-size:.88rem}.calculator-fields{align-content:start;gap:.55rem}.calculator-plan{margin:0}.calculator-result{border-left:4px solid var(--green)}@media(max-width:900px){.subscription-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.subscription-choice-grid{grid-template-columns:1fr}.subscription-calculator{grid-template-columns:1fr}}
+.subscription-months-field{gap:.65rem}
+.subscription-months-field .range-label-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.subscription-months-field output{color:var(--green);font-size:.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.subscription-months-field input[type="range"]{width:100%;min-height:30px;margin:0;padding:0;accent-color:var(--green);cursor:pointer}
+.subscription-months-field input[type="range"]:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
