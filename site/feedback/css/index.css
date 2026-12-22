@@ -1,0 +1,2 @@
+@import url("../../css/index.css");
+.feedback-page{min-height:100vh}.feedback-form{display:grid;gap:1rem;max-width:760px;margin-inline:auto;padding:1.5rem;background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}.feedback-form label{font-weight:800}.feedback-form input,.feedback-form textarea,.feedback-form select{width:100%;min-height:46px;padding:.65rem;background:var(--paper);border:2px solid #64746a}

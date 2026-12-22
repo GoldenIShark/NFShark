@@ -1,0 +1,2 @@
+@import url("../../css/index.css");
+.legal-content{max-width:900px;margin-inline:auto;padding:clamp(1rem,4vw,2rem);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}.legal-content h2,.legal-content h3{color:var(--green-dark)}.legal-content li+li{margin-top:.4rem}

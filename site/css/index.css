@@ -1,0 +1,63 @@
+@import url("templates/color.css");
+@import url("templates/ui-elements.css");
+@import url("templates/transitions.css");
+@import url("templates/animations.css");
+
+/* NFShark site styles — based on Desain-UI */
+:root{--green-dark:#205b35;--green-soft:#e5f1e6;--surface:#fff;--content-width:1160px;--page-gutter:clamp(1rem,4vw,2rem)}
+body{min-width:320px;color:var(--ink);background:var(--paper);font-family:"Trebuchet MS","Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:var(--green-dark)}
+button,input,select,textarea{font:inherit}img,svg{max-width:100%}
+.container{width:min(calc(100% - 2 * var(--page-gutter)),var(--content-width));margin-inline:auto}
+main{width:100%;max-width:none;margin:0;padding:0 0 3rem}section{margin:0;scroll-margin-top:1.5rem}
+.section{padding:clamp(2.5rem,6vw,4.5rem) 0}.section--soft{background:#e8f1e8;border-block:1px solid var(--line)}
+.section-heading{display:grid;grid-template-columns:1fr;gap:.5rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--ink)}
+.section-heading h2{margin:0;font-size:clamp(1.45rem,3vw,2rem);line-height:1.2}.section-heading>p:last-child{max-width:70ch;margin:0;color:var(--muted)}
+.site-header,.page-top{color:var(--white);background:var(--green);border-bottom:3px solid var(--ink)}
+.site-header .header-row{display:flex;align-items:center;min-height:4.5rem}.brand{display:flex;align-items:center;gap:.7rem;font-weight:900}.brand-name{color:var(--white);font-size:1.25rem}
+.brand-mark{display:grid;grid-template-columns:repeat(3,5px);gap:3px;padding:5px;background:var(--yellow);border:2px solid var(--ink)}.brand-mark i{width:5px;height:5px;background:var(--ink)}
+.page-top{padding:.75rem 0}.back-link{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .75rem;color:var(--white);border:2px solid var(--white);font-weight:800;text-decoration:none}.back-link:hover{color:var(--ink);background:var(--yellow);border-color:var(--ink)}
+.page-intro,.home-hero{padding:clamp(2.5rem,7vw,5rem) 0;color:var(--white);background:var(--green);border-bottom:5px solid var(--ink)}
+.page-intro h1,.home-hero h1{max-width:850px;margin:0 0 .65rem;color:var(--white);font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.035em}
+.page-intro p,.home-hero p{max-width:720px;margin:0;color:#f3faf4;font-size:clamp(1rem,2vw,1.12rem)}
+.home-hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,.7fr);align-items:center;gap:2rem}
+.home-pixel-art{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;width:min(100%,220px);aspect-ratio:1;justify-self:center;transform:rotate(-5deg)}
+.home-pixel-art i{background:var(--yellow);border:2px solid var(--ink);box-shadow:3px 3px 0 #19231d70}.home-pixel-art i:nth-child(3n){background:var(--blue)}.home-pixel-art i:nth-child(4n){opacity:.2}
+.explore-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.explore-link{display:flex;align-items:center;gap:.8rem;min-height:78px;padding:1rem;color:var(--ink);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);font-weight:800;text-decoration:none}
+.explore-link svg{flex:0 0 1.8rem;width:1.8rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.explore-link:hover{color:var(--white);background:var(--blue);border-color:var(--ink)}
+.term-grid,.package-grid,.subscription-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.term-item,.package-choice,.subscription-choice,.subscription-card,.package-next{min-width:0;padding:clamp(1rem,2.5vw,1.5rem);color:var(--ink);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.term-item h3,.package-choice h2,.subscription-choice h3{margin:0 0 .5rem;color:var(--green-dark);font-size:1.15rem;line-height:1.3}
+.term-item p,.term-item ul{margin-bottom:0}.mission-list{padding-left:1.2rem}.mission-list li+li{margin-top:.4rem}
+.price{display:block;color:var(--blue);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:900;line-height:1.25}.price small{color:var(--muted);font-size:.78rem}
+.detail-list{padding-left:1.2rem}.detail-list li+li{margin-top:.35rem}
+.package-choice--featured,.subscription-choice--featured{background:var(--green-soft);border-color:var(--green);box-shadow:4px 4px 0 var(--green)}
+.package-meta,.quota-label{color:var(--green-dark)!important;font-weight:800}
+.button,.package-select,.plan-select{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem 1rem;color:var(--white);background:var(--green);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.button:hover,.package-select:hover,.plan-select:hover{color:var(--white);background:var(--blue)}.button:active,.package-select:active,.plan-select:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.package-select,.plan-select{width:100%;margin-top:auto}.package-select[aria-pressed=true],.plan-select[aria-pressed=true]{color:var(--ink);background:var(--yellow)}
+.small-note{margin-top:1rem;color:var(--muted);font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem}
+.site-footer{padding:2.5rem 0 1rem;color:var(--white);background:var(--ink);border-top:5px solid var(--green)}
+.site-footer h2,.site-footer h3{margin-top:0;color:var(--yellow)}.site-footer p{color:#e5eee7}.site-footer ul{margin:0;padding-left:1.1rem}.site-footer a{color:var(--white);overflow-wrap:anywhere}.site-footer a:hover{color:var(--yellow)}
+.footer-bottom{margin-top:2rem;padding-top:1rem;color:#e5eee7;border-top:1px solid #65756a;font-size:.85rem}
+.brief-form,.subscription-calculator{display:grid;gap:1.15rem;width:min(100%,760px);margin-inline:auto;padding:clamp(1rem,4vw,2rem);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.brief-field,.calculator-fields{display:grid;gap:.45rem}.brief-field label,.calculator-fields label{font-weight:800}
+.brief-field input,.brief-field select,.brief-field textarea,.calculator-fields input{width:100%;min-width:0;min-height:48px;padding:.7rem .8rem;color:var(--ink);background:var(--paper);border:2px solid #64746a;border-radius:0}
+.brief-field textarea{min-height:150px;resize:vertical}.brief-form .button{width:100%}
+.subscription-calculator{width:100%;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr)}
+.calculator-result{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5rem;padding:1.25rem;background:var(--green-soft);border:2px solid var(--green)}
+.calculator-result strong{color:var(--blue);font-size:clamp(1.7rem,4vw,2.2rem)}.calculator-result p{margin:0 0 .5rem;color:var(--muted)}
+.card-index{color:var(--green-dark);font-size:.72rem;font-weight:900;letter-spacing:.08em}
+.subscription-policy-link{display:inline-block;margin-top:1.5rem;padding-bottom:.35rem;border-bottom:2px solid var(--red)}.subscription-policy-link a{color:var(--ink);font-weight:800}
+.package-next{display:grid;justify-items:center;gap:.75rem;margin-top:1.75rem;text-align:center}.package-next p{margin:0;color:var(--muted)}
+.package-next .button:disabled{color:#56645b;background:#dce3de;border-color:#aab5ad;box-shadow:none;cursor:not-allowed}
+.package-choice details{padding-top:.75rem;border-top:1px solid var(--line)}.package-choice summary{color:var(--green-dark);font-weight:800;cursor:pointer}
+.package-choice details ul{margin:.7rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.package-subscription-note{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem;padding:1.5rem;background:var(--white);border:2px solid var(--ink)}
+.package-subscription-note h2{margin:0 0 .35rem;font-size:1.3rem}.package-subscription-note p{margin:0;color:var(--muted)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media(max-width:760px){.home-hero-grid{grid-template-columns:1fr}.home-pixel-art{width:150px;justify-self:start}.explore-nav,.term-grid,.package-grid,.subscription-grid,.footer-grid,.subscription-calculator{grid-template-columns:1fr}.package-subscription-note{align-items:stretch;flex-direction:column}.package-subscription-note .button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
