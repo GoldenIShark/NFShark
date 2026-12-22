@@ -1,32 +1,19 @@
-/* Transisi reusable untuk komponen Desain-UI. */
-
-/* [Transisi]-[Perubahan Warna] */
-.ui-transition-color {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+/* Interaction feedback and short transitions */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible {
+	outline: 3px solid var(--yellow);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 2px var(--ink);
+	position: relative;
+	z-index: 1;
 }
-
-/* [Transisi]-[Pergerakan] */
-.ui-transition-transform {
-  transition: transform 220ms ease;
+.skip-link:focus { transform: translateY(0); }
+.pixel-nav a, .pixel-btn, .demo-nav a, .demo-footer a, .switch-field > span::after {
+	transition: color .12s, background-color .12s, border-color .12s, box-shadow .12s, filter .12s, transform .12s, text-decoration-color .12s, margin .12s;
 }
-.ui-transition-transform:hover { transform: translateY(-5px); }
-
-/* [Transisi]-[Perubahan Opasitas] */
-.ui-transition-opacity {
-  transition: opacity 220ms ease;
-}
-
-/* [Transisi]-[Semua Properti Visual] */
-.ui-transition-all {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
-    opacity 220ms ease, transform 220ms ease, box-shadow 180ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-transition-color,
-  .ui-transition-transform,
-  .ui-transition-opacity,
-  .ui-transition-all {
-    transition: none;
-  }
-}
+.pixel-nav a:hover { background: var(--ink); }
+.pixel-btn:hover { filter: brightness(.9); }
+.pixel-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.pixel-btn--disabled:hover, .pixel-btn:disabled:hover { filter: none; background: #dce3dd; }
+.demo-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.switch-field input:focus-visible + span { outline: 3px solid #124f9a; outline-offset: 3px; }

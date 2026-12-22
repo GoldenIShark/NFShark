@@ -1,360 +1,431 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Katalog template UI dan CSS NFShark.">
-  <title>Desain UI — NFShark</title>
+  <meta name="theme-color" content="#287342">
+  <meta name="description" content="Katalog 249 contoh komponen antarmuka pixel dan glass NFShark dalam 10 kategori.">
+  <title>Katalog UI Pixel | NFShark</title>
   <link rel="stylesheet" href="CSS/index.css">
-  <link rel="stylesheet" href="CSS/templates/index.css">
 </head>
 <body>
-  <header class="design-header">
-    <div class="container">
-      <span class="eyebrow">NFShark / UI Library</span>
-      <h1>Katalog Desain UI</h1>
-      <p>Daftar elemen antarmuka sebagai referensi visual dan sumber template CSS. Setiap elemen memiliki jenis UI dan nama UI agar mudah ditemukan serta dikembangkan.</p>
+  <a class="skip-link" href="#konten">Lewati ke katalog</a>
+  <header class="pixel-header">
+    <div class="header-inner">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> NFShark / LAB UI 01</p>
+      <h1>Katalog UI <span>Pixel</span></h1>
+      <p class="desc">249 contoh dalam 10 kategori: komponen antarmuka pixel dan permukaan glass dengan kontras jelas.</p>
+      <nav class="pixel-nav" aria-label="Kategori katalog">
+        <a href="#tombol">Tombol <span>24</span></a>
+        <a href="#card">Card <span>25</span></a>
+        <a href="#navigasi">Navigasi <span>25</span></a>
+        <a href="#form">Form &amp; Input <span>25</span></a>
+        <a href="#footer">Footer <span>25</span></a>
+        <a href="#state">State &amp; Feedback <span>25</span></a>
+        <a href="#panel">Panel <span>25</span></a>
+        <a href="#tabel">Tabel <span>25</span></a>
+        <a href="#loading">Animasi Loading <span>25</span></a>
+        <a href="#kombinasi">Kombinasi UI <span>25</span></a>
+      </nav>
     </div>
   </header>
-  <main class="container section">
-    <div class="section-heading">
-      <span class="eyebrow">Komponen</span>
-      <h2>Template elemen UI</h2>
-      <p>Aturan dasar berada di direktori CSS. Penyesuaian khusus halaman nantinya ditulis pada CSS halaman dan hanya perlu mendeklarasikan properti yang ingin diubah.</p>
-    </div>
-    <div class="ui-categories">
-
-      <section class="ui-category" aria-labelledby="category-1">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-1">Tombol</h3>
-          <p>4 contoh UI dalam kategori tombol.</p>
+  <main id="konten">
+    <section id="tombol" aria-labelledby="heading-tombol">
+      <div class="section-heading"><p class="section-index">01 / ACTIONS</p><h2 id="heading-tombol">Tombol</h2><p>Kontrol aksi dengan hierarki, ukuran, dan status yang berbeda.</p></div>
+      <div class="pixel-grid">
+        <div>
+          <div class="pixel-label">desain-01: Solid Hijau</div>
+          <button class="pixel-btn">Klik</button>
+          <div class="pixel-meta">Tombol aksi utama, solid hijau</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Hijau</span></div>
-        <h2>Tombol Hijau</h2><p>Aksi utama dengan warna identitas hijau.</p>
-        <div class="ui-preview"><button class="ui-button-green" type="button">Pesan Website</button></div>
-        <div class="code-note">.ui-button-green</div>
-      </article>
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Outline</span></div>
-        <h2>Tombol Outline</h2><p>Aksi sekunder dengan latar transparan.</p>
-        <div class="ui-preview"><button class="ui-button-outline" type="button">Pelajari Detail</button></div>
-        <div class="code-note">.ui-button-outline</div>
-      </article>
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Biru</span></div>
-        <h2>Tombol Biru</h2><p>Aksi alternatif menggunakan warna biru laut.</p>
-        <div class="ui-preview"><button class="ui-button-blue" type="button">Lihat Informasi</button></div>
-        <div class="code-note">.ui-button-blue</div>
-      </article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Tombol</span><span>Nama UI: Tombol Pilih Paket</span></div><h2>Tombol Pilih Paket</h2><p>Tombol untuk menentukan paket website.</p><div class="ui-preview"><button class="package-select" type="button" aria-pressed="true">Pilih paket Ringan</button></div>
-        <div class="code-note">.package-select · [data-package-choice]</div></article>
+        <div>
+          <div class="pixel-label">desain-02: Outline Hijau</div>
+          <button class="pixel-btn pixel-btn--outline">Klik</button>
+          <div class="pixel-meta">Tombol aksi sekunder, outline hijau</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-2">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-2">Kartu</h3>
-          <p>5 contoh UI dalam kategori kartu.</p>
+        <div>
+          <div class="pixel-label">desain-03: Solid Biru</div>
+          <button class="pixel-btn pixel-btn--blue">Klik</button>
+          <div class="pixel-meta">Tombol aksi info, solid biru</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Standar</span></div>
-        <h2>Kartu Standar</h2><p>Wadah konten umum dengan garis pembatas.</p>
-        <div class="ui-preview"><div class="ui-card"><strong>Judul Kartu</strong><p style="margin:.4rem 0 0">Deskripsi singkat komponen.</p></div></div>
-        <div class="code-note">.ui-card</div>
-      </article>
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Sorotan</span></div>
-        <h2>Kartu Sorotan</h2><p>Kartu untuk konten atau pilihan unggulan.</p>
-        <div class="ui-preview"><div class="ui-card-featured"><strong>Paket Populer</strong><p style="margin:.4rem 0 0">Pilihan yang disorot.</p></div></div>
-        <div class="code-note">.ui-card-featured</div>
-      </article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Layanan</span></div><h2>Kartu Layanan</h2><p>Kartu ringkas kategori layanan website.</p><div class="ui-preview"><article class="plain-card"><span class="service-number">01</span><h3>Website Informasi</h3><p>Website untuk menyampaikan informasi.</p></article></div>
-        <div class="code-note">.service-grid · .service-grid--four · .plain-card · .service-number</div></article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Paket</span></div><h2>Kartu Paket</h2><p>Kartu pilihan Ringan, Populer, Premium, dan Custom.</p><div class="ui-preview"><article class="package-card plain-card"><span class="card-index">01</span><h3>Ringan</h3><strong class="price">Rp100.000</strong><p>Website satu halaman.</p><button class="package-select" type="button">Pilih paket</button></article></div>
-        <div class="code-note">.package-grid · .package-choice-grid · .package-card · .package-choice · .package-choice--featured</div></article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kartu</span><span>Nama UI: Kartu Langganan</span></div><h2>Kartu Langganan</h2><p>Kartu pilihan pemeliharaan Ringan, Populer, Premium, dan Custom.</p><div class="ui-preview"><article class="subscription-card plain-card"><h3>Ringan</h3><strong class="price">Rp10.000 <small>/ bulan</small></strong><p class="quota-label">Maksimal 1 permintaan per bulan</p><button class="plan-select" type="button">Pilih Ringan</button></article></div>
-        <div class="code-note">.subscription-grid · .subscription-choice-grid · .subscription-card · .subscription-choice · .subscription-choice--featured</div></article>
+        <div>
+          <div class="pixel-label">desain-04: Danger Merah</div>
+          <button class="pixel-btn pixel-btn--danger">Klik</button>
+          <div class="pixel-meta">Tombol aksi bahaya, solid merah</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-3">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-3">Formulir</h3>
-          <p>2 contoh UI dalam kategori formulir.</p>
+        <div>
+          <div class="pixel-label">desain-05: Kuning Pixel</div>
+          <button class="pixel-btn pixel-btn--yellow">Klik</button>
+          <div class="pixel-meta">Tombol peringatan, solid kuning</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Formulir</span><span>Nama UI: Input Teks</span></div>
-        <h2>Input Teks</h2><p>Kolom masukan teks standar.</p>
-        <div class="ui-preview"><div class="ui-form-sample"><input class="ui-input" type="text" placeholder="Masukkan nama"></div></div>
-        <div class="code-note">.ui-input</div>
-      </article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Formulir</span><span>Nama UI: Input Durasi Langganan</span></div><h2>Input Durasi Langganan</h2><p>Kolom untuk menentukan jumlah bulan berlangganan.</p><div class="ui-preview"><div class="calculator-fields"><label for="example-months">Jumlah bulan</label><input id="example-months" type="number" min="1" value="1"></div></div>
-        <div class="code-note">.subscription-calculator · .calculator-fields · #subscription-months</div></article>
+        <div>
+          <div class="pixel-label">desain-06: Disabled</div>
+          <button class="pixel-btn pixel-btn--disabled" disabled>Klik</button>
+          <div class="pixel-meta">Tombol tidak aktif</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-4">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-4">Navigasi</h3>
-          <p>2 contoh UI dalam kategori navigasi.</p>
+        <div>
+          <div class="pixel-label">desain-07: Shadow Pixel</div>
+          <button class="pixel-btn pixel-btn--shadow">Klik</button>
+          <div class="pixel-meta">Tombol dengan shadow pixel</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Navigasi</span><span>Nama UI: Tautan Navigasi</span></div>
-        <h2>Tautan Navigasi</h2><p>Tautan untuk berpindah antarhalaman atau bagian.</p>
-        <div class="ui-preview"><a class="ui-nav-link" href="#animasi">Lihat animasi →</a></div>
-        <div class="code-note">.ui-nav-link</div>
-      </article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Navigasi</span><span>Nama UI: Navigasi Jelajah</span></div><h2>Navigasi Jelajah</h2><p>Kumpulan tautan FAQ, Syarat dan Ketentuan, dan Feedback.</p><div class="ui-preview"><nav class="explore-nav" style="width:100%"><a class="explore-link" href="#contoh">FAQ</a><a class="explore-link" href="#contoh">Harga Paket</a></nav></div>
-        <div class="code-note">.home-explore · .explore-nav · .explore-link</div></article>
+        <div>
+          <div class="pixel-label">desain-08: Block Full</div>
+          <button class="pixel-btn pixel-btn--block">Klik</button>
+          <div class="pixel-meta">Tombol lebar penuh</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-5">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-5">Label</h3>
-          <p>1 contoh UI dalam kategori label.</p>
+        <div>
+          <div class="pixel-label">desain-09: Icon Pixel</div>
+          <button class="pixel-btn pixel-btn--icon">Klik</button>
+          <div class="pixel-meta">Tombol dengan ikon pixel</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Label</span><span>Nama UI: Label Status</span></div>
-        <h2>Label Status</h2><p>Penanda ringkas untuk status atau kategori.</p>
-        <div class="ui-preview"><span class="ui-label">TERSEDIA</span></div>
-        <div class="code-note">.ui-label</div>
-      </article>
+        <div>
+          <div class="pixel-label">desain-10: Rounded</div>
+          <button class="pixel-btn pixel-btn--rounded">Klik</button>
+          <div class="pixel-meta">Tombol pixel dengan sudut bulat</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-6">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-6">Animasi</h3>
-          <p>2 contoh UI dalam kategori animasi.</p>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-11: Ringkas</div>
+          <button class="pixel-btn pixel-btn--sm">Klik</button>
+          <div class="pixel-meta">Aksi sekunder untuk tabel dan panel padat.</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item" id="animasi">
-        <div class="ui-meta"><span>Jenis UI: Animasi</span><span>Nama UI: Fade In</span></div>
-        <h2>Fade In</h2><p>Animasi masuk dengan perubahan opasitas.</p>
-        <div class="ui-preview"><div class="ui-card ui-animation-fade-in ui-animation-demo">Preview Fade In</div></div>
-        <div class="code-note">.ui-animation-fade-in — @keyframes ui-fade-in</div>
-      </article>
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Animasi</span><span>Nama UI: Geser Naik</span></div>
-        <h2>Geser Naik</h2><p>Animasi masuk dengan pergeseran vertikal.</p>
-        <div class="ui-preview"><div class="ui-card ui-animation-slide-up ui-animation-demo">Preview Geser Naik</div></div>
-        <div class="code-note">.ui-animation-slide-up — @keyframes ui-slide-up</div>
-      </article>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-12: Ukuran besar</div>
+          <button class="pixel-btn pixel-btn--lg">Klik</button>
+          <div class="pixel-meta">Aksi utama dengan area sentuh lebih lapang.</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-7">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-7">Transisi</h3>
-          <p>2 contoh UI dalam kategori transisi.</p>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-13: Garis putus</div>
+          <button class="pixel-btn pixel-btn--dashed">Klik</button>
+          <div class="pixel-meta">Aksi tambahan dengan batas visual ringan.</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Transisi</span><span>Nama UI: Perubahan Warna</span></div>
-        <h2>Perubahan Warna</h2><p>Transisi halus untuk warna teks, latar, dan garis ketika state berubah.</p>
-        <div class="ui-preview"><button class="ui-button-green ui-transition-color" type="button">Arahkan kursor</button></div>
-        <div class="code-note">.ui-transition-color</div>
-      </article>
-          <article class="ui-item">
-        <div class="ui-meta"><span>Jenis UI: Transisi</span><span>Nama UI: Pergerakan</span></div>
-        <h2>Pergerakan</h2><p>Transisi transformasi untuk perpindahan atau perubahan posisi komponen.</p>
-        <div class="ui-preview"><div class="ui-card ui-transition-transform">Arahkan kursor</div></div>
-        <div class="code-note">.ui-transition-transform</div>
-      </article>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-14: Ghost</div>
+          <button class="pixel-btn pixel-btn--ghost">Klik</button>
+          <div class="pixel-meta">Aksi sekunder yang menyatu dengan permukaan.</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-8">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-8">Header</h3>
-          <p>2 contoh UI dalam kategori header.</p>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-15: Invers</div>
+          <button class="pixel-btn pixel-btn--inverse">Klik</button>
+          <div class="pixel-meta">Tombol kontras untuk panel gelap.</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Header</span><span>Nama UI: Header Beranda</span></div><h2>Header Beranda</h2><p>Header berisi identitas merek NFShark.</p><div class="ui-preview"><header class="site-header" style="width:100%;padding:.5rem"><div class="container header-row"><strong>NFShark</strong><span class="small-note">Studio</span></div></header></div>
-        <div class="code-note">.site-header · .home-header · .header-row</div></article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Header</span><span>Nama UI: Header Halaman Dalam</span></div><h2>Header Halaman Dalam</h2><p>Area atas halaman dengan tombol kembali.</p><div class="ui-preview"><header class="page-top"><a class="back-link" href="#contoh">⟨ Kembali</a></header></div>
-        <div class="code-note">.page-top · .back-link</div></article>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-16: Dengan jumlah</div>
+          <button class="pixel-btn pixel-btn--count">Klik <span>3</span></button>
+          <div class="pixel-meta">Aksi daftar dengan jumlah item tertunda.</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-9">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-9">Identitas</h3>
-          <p>1 contoh UI dalam kategori identitas.</p>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-17: Terbagi</div>
+          <button class="pixel-btn pixel-btn--split"><span>Klik</span><span aria-hidden="true">▾</span></button>
+          <div class="pixel-meta">Aksi utama dengan penanda opsi tambahan.</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Identitas</span><span>Nama UI: Logo dan Nama Merek</span></div><h2>Logo dan Nama Merek</h2><p>Mark pixel dan teks nama NFShark.</p><div class="ui-preview"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="brand-name">NFShark</span></div></div>
-        <div class="code-note">.brand · .brand-mark · .brand-name</div></article>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-18: Memuat</div>
+          <button class="pixel-btn pixel-btn--loading" aria-label="Klik, sedang memuat">Klik</button>
+          <div class="pixel-meta">Umpan balik saat aksi sedang diproses.</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-10">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-10">Aksesibilitas</h3>
-          <p>1 contoh UI dalam kategori aksesibilitas.</p>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-19: Tautan aksi</div>
+          <a class="pixel-btn pixel-btn--link" href="#card">Klik</a>
+          <div class="pixel-meta">Berpindah ke bagian katalog lainnya.</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Aksesibilitas</span><span>Nama UI: Lewati ke Konten</span></div><h2>Lewati ke Konten</h2><p>Tautan akses cepat menuju konten utama.</p><div class="ui-preview"><a class="skip-link" href="#contoh">Lewati ke konten utama</a></div>
-        <div class="code-note">.skip-link</div></article>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-20: Terpilih</div>
+          <button class="pixel-btn pixel-btn--selected" aria-pressed="true">Klik</button>
+          <div class="pixel-meta">Kontrol toggle dengan status terpilih.</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-11">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-11">Hero</h3>
-          <p>2 contoh UI dalam kategori hero.</p>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-21: Tombol bubble</div>
+          <div class="sample-preview glass-stage"><button class="pixel-btn glass-surface glass-button" type="button" style="--glass-radius: 999px">Lanjutkan</button></div>
+          <div class="pixel-meta">Aksi kapsul dengan highlight permukaan kaca.</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Hero</span><span>Nama UI: Hero Beranda</span></div><h2>Hero Beranda</h2><p>Judul, deskripsi layanan, dan area ilustrasi pixel.</p><div class="ui-preview"><section class="hero home-hero" style="width:100%;padding:1rem"><h3>Butuh website yang sesuai?</h3><p>Solusi website ringan dan responsif.</p></section></div>
-        <div class="code-note">.hero · .home-hero · .home-hero-grid · .home-hero-copy · .home-pixel-art</div></article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Hero</span><span>Nama UI: Intro Halaman</span></div><h2>Intro Halaman</h2><p>Judul dan keterangan pembuka halaman Paket dan Langganan.</p><div class="ui-preview"><section class="page-intro" style="width:100%;padding:1rem"><h3>Harga Membuat Website</h3><p>Pilih paket sesuai kebutuhan.</p></section></div>
-        <div class="code-note">.page-intro</div></article>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-22: Kaca berwarna</div>
+          <div class="sample-preview glass-stage"><button class="pixel-btn glass-surface glass-button" type="button" style="--glass-radius: 1.4rem; --button-bg: rgba(36, 107, 131, .72); --button-text: #fff; --button-border: rgba(255, 255, 255, .9)">Buka detail</button></div>
+          <div class="pixel-meta">Tint biru transparan; warna tombol dapat ditimpa.</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-12">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-12">Judul</h3>
-          <p>1 contoh UI dalam kategori judul.</p>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-23: Bubble ikon</div>
+          <div class="sample-preview glass-stage"><button class="pixel-btn glass-surface glass-button" type="button" style="--glass-radius: 999px"><span class="glass-bubble" aria-hidden="true">+</span>Tambah</button></div>
+          <div class="pixel-meta">Tombol aksi dengan gelembung ikon terangkat.</div>
         </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Judul</span><span>Nama UI: Heading Section</span></div><h2>Heading Section</h2><p>Judul dan deskripsi pembuka setiap bagian.</p><div class="ui-preview"><div class="section-heading"><h3>Judul Bagian</h3><p>Deskripsi singkat bagian.</p></div></div>
-        <div class="code-note">.section-heading</div></article>
+        <div class="sample sample-button">
+          <div class="pixel-label">desain-24: Kaca kontur</div>
+          <div class="sample-preview glass-stage"><button class="pixel-btn glass-surface glass-button" type="button" style="--glass-radius: .55rem; --button-bg: rgba(255, 255, 255, .42); --button-text: #19231d; --button-border: rgba(255, 255, 255, .98)">Simpan</button></div>
+          <div class="pixel-meta">Siluet lebih tegas dengan fill kaca tipis.</div>
         </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-13">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-13">Konten</h3>
-          <p>3 contoh UI dalam kategori konten.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Item Visi dan Misi</span></div><h2>Item Visi dan Misi</h2><p>Wadah informasi visi dan daftar misi.</p><div class="ui-preview"><div class="term-grid" style="width:100%"><article class="term-item"><h3>Visi</h3><p>Memberikan solusi website.</p></article><article class="term-item"><h3>Misi</h3><ul class="mission-list"><li>Desain responsif</li></ul></article></div></div>
-        <div class="code-note">.term-grid · .term-item · .mission-list</div></article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Catatan Langganan</span></div><h2>Catatan Langganan</h2><p>Ringkasan tautan menuju layanan pemeliharaan.</p><div class="ui-preview"><div class="package-subscription-note"><div><h3>Setelah masa gratis</h3><p>Lanjutkan dengan pemeliharaan bulanan.</p></div><a class="button button--outline" href="#contoh">Lihat langganan</a></div></div>
-        <div class="code-note">.package-subscription-note · .button · .button--outline</div></article>
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Konten</span><span>Nama UI: Ketentuan Langganan</span></div><h2>Ketentuan Langganan</h2><p>Kumpulan ketentuan layanan dalam bentuk item informasi.</p><div class="ui-preview"><div class="term-grid" style="width:100%"><article class="term-item"><h3>Pembayaran</h3><p>Dibayar di awal periode.</p></article><article class="term-item"><h3>Kuota</h3><p>Mengikuti paket yang dipilih.</p></article></div></div>
-        <div class="code-note">#ketentuan · .subscription-terms · .term-grid · .term-item</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-14">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-14">CTA</h3>
-          <p>1 contoh UI dalam kategori cta.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: CTA</span><span>Nama UI: Panel Ajakan</span></div><h2>Panel Ajakan</h2><p>Bagian ajakan untuk menghubungi NFShark.</p><div class="ui-preview"><section class="cta-panel" style="width:100%"><h3>Tertarik memesan website?</h3><p>Ceritakan kebutuhan Anda.</p><a class="button" href="#contoh">Hubungi NFShark</a></section></div>
-        <div class="code-note">.cta-panel</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-15">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-15">Footer</h3>
-          <p>1 contoh UI dalam kategori footer.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Footer</span><span>Nama UI: Footer Website</span></div><h2>Footer Website</h2><p>Identitas, navigasi, kontak, dan hak cipta.</p><div class="ui-preview"><footer class="site-footer" style="width:100%;padding:1rem"><strong>NFShark</strong><p>© 2026 NFShark</p></footer></div>
-        <div class="code-note">.site-footer · .footer-grid · .footer-bottom</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-16">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-16">Harga</h3>
-          <p>1 contoh UI dalam kategori harga.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Harga</span><span>Nama UI: Informasi Harga Paket</span></div><h2>Informasi Harga Paket</h2><p>Nomor kartu, harga, estimasi, dan masa pemeliharaan.</p><div class="ui-preview"><div class="package-meta"><strong class="price">Rp100.000</strong><span>Estimasi: 1–3 hari kerja</span><span>Pemeliharaan gratis: 1 bulan</span></div></div>
-        <div class="code-note">.card-index · .price · .package-meta · .small-note</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-17">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-17">Detail</h3>
-          <p>1 contoh UI dalam kategori detail.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Detail</span><span>Nama UI: Rincian Paket</span></div><h2>Rincian Paket</h2><p>Detail paket yang dapat dibuka dan ditutup.</p><div class="ui-preview"><details open><summary>Lihat rincian paket</summary><ul><li>1 halaman website</li><li>Tampilan responsif</li></ul></details></div>
-        <div class="code-note">details · summary</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-18">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-18">Status</h3>
-          <p>1 contoh UI dalam kategori status.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Status</span><span>Nama UI: Status Pilihan Paket</span></div><h2>Status Pilihan Paket</h2><p>Pesan status pilihan sebelum melanjutkan ke brief.</p><div class="ui-preview"><div class="package-next"><p id="example-status">Paket Ringan dipilih.</p><button class="button" type="button">Lanjutkan</button></div></div>
-        <div class="code-note">.package-next · #package-selection-status · #package-brief-button</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-19">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-19">Informasi</h3>
-          <p>1 contoh UI dalam kategori informasi.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Informasi</span><span>Nama UI: Tarif dan Kuota Langganan</span></div><h2>Tarif dan Kuota Langganan</h2><p>Harga per bulan, kuota, dan daftar cakupan layanan.</p><div class="ui-preview"><div class="plain-card"><strong class="price">Rp15.000 / bulan</strong><p class="quota-label">Maksimal 3 permintaan per bulan</p><ul class="detail-list"><li>Perubahan konten ringan</li></ul></div></div>
-        <div class="code-note">.quota-label · .detail-list · .plan-select · [data-plan-choice]</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-20">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-20">Kalkulator</h3>
-          <p>1 contoh UI dalam kategori kalkulator.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Kalkulator</span><span>Nama UI: Hasil Perhitungan Langganan</span></div><h2>Hasil Perhitungan Langganan</h2><p>Nama paket, total biaya, keterangan hitungan, dan tautan pemesanan.</p><div class="ui-preview"><div class="calculator-result"><span class="card-index">TOTAL BIAYA</span><strong>Rp10.000</strong><p>Rp10.000 × 1 bulan.</p><a class="button" href="#contoh">Pesan Langganan</a></div></div>
-        <div class="code-note">.calculator-plan · .calculator-result · #selected-plan-name · #subscription-total · #subscription-explanation · #subscription-order</div></article>
-        </div>
-      </section>
-
-      <section class="ui-category" aria-labelledby="category-21">
-        <div class="ui-category-heading">
-          <span class="eyebrow">Kategori UI</span>
-          <h3 id="category-21">Tautan</h3>
-          <p>1 contoh UI dalam kategori tautan.</p>
-        </div>
-        <div class="ui-category-items">
-          <article class="ui-item"><div class="ui-meta"><span>Jenis UI: Tautan</span><span>Nama UI: Tautan Kebijakan</span></div><h2>Tautan Kebijakan</h2><p>Tautan menuju informasi FAQ atau ketentuan terkait.</p><div class="ui-preview"><p class="subscription-policy-link"><a href="#contoh">Lihat selengkapnya di FAQ</a></p></div>
-        <div class="code-note">.subscription-policy-link</div></article>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
+    <section id="card" aria-labelledby="heading-card">
+      <div class="section-heading"><p class="section-index">02 / CONTENT</p><h2 id="heading-card">Card</h2><p>Wadah konten untuk informasi, katalog, status, dan ringkasan.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Profil</div><div class="sample-preview"><div class="demo-card profile-card"><span class="avatar">AR</span><b>Alam Rimba</b><small>Perancang antarmuka</small></div></div><p class="pixel-meta">Identitas singkat anggota tim atau penulis.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Produk</div><div class="sample-preview"><div class="demo-card product-card"><span class="pixel-art" aria-hidden="true">✦</span><b>Pixel Pack</b><small>Komponen digital</small></div></div><p class="pixel-meta">Ringkasan item dalam katalog produk.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Metrik</div><div class="sample-preview"><div class="demo-card metric-card"><small>PROYEK AKTIF</small><strong>08</strong><span>+2 minggu ini</span></div></div><p class="pixel-meta">Menonjolkan satu angka penting pada dashboard.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Fitur</div><div class="sample-preview"><div class="demo-card feature-card"><span aria-hidden="true">▦</span><b>Grid fleksibel</b><small>Konten rapi di semua layar.</small></div></div><p class="pixel-meta">Menjelaskan satu kemampuan dalam daftar fitur.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Horizontal</div><div class="sample-preview"><div class="demo-card horizontal-card"><span class="mini-art" aria-hidden="true">NF</span><span><b>Paket Starter</b><small>Mulai dari kebutuhan inti</small></span></div></div><p class="pixel-meta">Baris ringkasan dengan orientasi mendatar.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Garis tegas</div><div class="sample-preview"><div class="demo-card border-card"><b>Catatan proyek</b><small>Revisi terakhir tersimpan.</small></div></div><p class="pixel-meta">Panel informatif tanpa bayangan tambahan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Bayangan keras</div><div class="sample-preview"><div class="demo-card shadow-card"><b>Level 02</b><small>Panel berlapis khas pixel.</small></div></div><p class="pixel-meta">Memberi penekanan pada konten pilihan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Ilustrasi pixel</div><div class="sample-preview"><div class="demo-card art-card"><span aria-hidden="true">▧ ▧</span><b>Ruang kreatif</b></div></div><p class="pixel-meta">Menambahkan bidang dekoratif buatan CSS.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Status</div><div class="sample-preview"><div class="demo-card status-card"><b>Deploy situs</b><span class="status-label">Berhasil</span><small>Baru saja</small></div></div><p class="pixel-meta">Memperlihatkan status proses secara ringkas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Kutipan</div><div class="sample-preview"><blockquote class="demo-card quote-card">“Rapi, ringan, dan mudah dibaca.”<small>Catatan desain</small></blockquote></div><p class="pixel-meta">Menampilkan kutipan pendek atau umpan balik.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Daftar</div><div class="sample-preview"><div class="demo-card list-card"><b>Checklist</b><span>✓ Struktur</span><span>✓ Kontras</span><span>□ Responsif</span></div></div><p class="pixel-meta">Memuat beberapa item dengan status sederhana.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Aksi</div><div class="sample-preview"><div class="demo-card action-card"><b>Dokumen baru</b><small>Siap ditinjau</small><button type="button">Buka</button></div></div><p class="pixel-meta">Memasangkan ringkasan konten dan satu aksi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Pengumuman</div><div class="sample-preview"><div class="demo-card notice-card"><b>Info layanan</b><small>Jadwal diperbarui hari ini.</small></div></div><p class="pixel-meta">Pengumuman singkat yang perlu terlihat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Paket</div><div class="sample-preview"><div class="demo-card package-card"><small>PAKET MINI</small><b>Untuk mulai</b><span>Fitur inti tersedia</span></div></div><p class="pixel-meta">Merangkum isi paket tanpa klaim harga.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Baris kompak</div><div class="sample-preview"><div class="demo-card compact-card"><span aria-hidden="true">▣</span><b>Beranda</b><small>12.40</small></div></div><p class="pixel-meta">Baris ringkas untuk item dalam daftar padat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Kontras gelap</div><div class="sample-preview preview-dark"><div class="demo-card inverse-card"><small>MODE FOKUS</small><b>03:25</b></div></div><p class="pixel-meta">Panel kontras untuk data yang menjadi fokus.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Panel pola</div><div class="sample-preview"><div class="demo-card pattern-card"><b>LEVEL UP</b><small>Progress tersimpan</small></div></div><p class="pixel-meta">Panel dekoratif bertema arcade pixel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Peringkat</div><div class="sample-preview"><div class="demo-card rank-card"><span>02</span><b>Studio Utara</b><small>Kontributor minggu ini</small></div></div><p class="pixel-meta">Menampilkan urutan atau kontributor teratas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Ringkasan</div><div class="sample-preview"><div class="demo-card summary-card"><b>4 / 5 tugas</b><span class="summary-track"><i></i></span><small>Hampir selesai</small></div></div><p class="pixel-meta">Merangkum progres beserta keterangan teksnya.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Kosong</div><div class="sample-preview"><div class="demo-card empty-card"><span aria-hidden="true">□</span><b>Belum ada item</b><small>Daftar baru akan tampil di sini.</small></div></div><p class="pixel-meta">Keadaan kosong dengan arahan yang informatif.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Profil bubble</div><div class="sample-preview glass-stage"><div class="demo-card glass-surface profile-card"><span class="glass-bubble">AR</span><b>Alam Rimba</b><small>Perancang antarmuka</small></div></div><p class="pixel-meta">Avatar bulat di atas kartu kaca berlapis.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Metrik kaca</div><div class="sample-preview glass-stage"><div class="demo-card glass-surface metric-card"><small>PROYEK AKTIF</small><strong>08</strong><span>+2 minggu ini</span></div></div><p class="pixel-meta">Angka utama terbaca melalui permukaan translucent.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Bubble produk</div><div class="sample-preview glass-stage"><div class="demo-card glass-surface product-card"><span class="glass-bubble" aria-hidden="true">✦</span><b>Pixel Pack</b><small>Komponen digital</small></div></div><p class="pixel-meta">Aksen gelembung menggantikan ornamen tajam.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Kartu bertumpuk</div><div class="sample-preview glass-stage"><div class="demo-card glass-surface"><b>Ruang kreatif</b><small>Lapisan kaca dengan border highlight.</small><span class="glass-bubble" aria-hidden="true">▦</span></div></div><p class="pixel-meta">Bidang translucent dengan sorot dalam yang lembut.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Ringkasan kaca</div><div class="sample-preview glass-stage"><div class="demo-card glass-surface summary-card"><b>4 / 5 tugas</b><span class="summary-track"><i></i></span><small>Hampir selesai</small></div></div><p class="pixel-meta">Progres ringkas di atas backdrop berwarna.</p></article>
+      </div>
+    </section>
+    <section id="navigasi" aria-labelledby="heading-navigasi">
+      <div class="section-heading"><p class="section-index">03 / WAYFINDING</p><h2 id="heading-navigasi">Navigasi</h2><p>Pola perpindahan yang menjaga orientasi dan konteks halaman.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Tab</div><div class="sample-preview"><nav class="demo-nav nav-tabs" aria-label="Tab contoh"><a class="is-current" href="#tombol">Ringkas</a><a href="#card">Detail</a></nav></div><p class="pixel-meta">Berpindah di antara panel dalam satu konteks.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Breadcrumb</div><div class="sample-preview"><nav class="demo-nav breadcrumb" aria-label="Breadcrumb"><a href="#konten">Beranda</a><span aria-hidden="true">/</span><a href="#card">Studio</a><span aria-hidden="true">/</span><b>UI</b></nav></div><p class="pixel-meta">Menunjukkan lokasi halaman di dalam hierarki.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Vertikal</div><div class="sample-preview"><nav class="demo-nav nav-vertical" aria-label="Menu samping"><a class="is-current" href="#tombol">▣ Ringkasan</a><a href="#card">▤ Konten</a></nav></div><p class="pixel-meta">Menu utama untuk dashboard atau panel admin.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Pagination</div><div class="sample-preview"><nav class="demo-nav pagination" aria-label="Halaman"><a href="#navigasi">‹</a><a class="is-current" href="#navigasi" aria-current="page">1</a><a href="#form">2</a><a href="#form">3</a><a href="#form">›</a></nav></div><p class="pixel-meta">Berpindah pada kumpulan konten berhalaman.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Segmentasi</div><div class="sample-preview"><nav class="demo-nav segmented" aria-label="Periode"><a class="is-current" href="#card">Minggu</a><a href="#state">Bulan</a></nav></div><p class="pixel-meta">Memilih salah satu dari beberapa tampilan setara.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Langkah</div><div class="sample-preview"><nav class="demo-nav step-nav" aria-label="Tahap pemesanan"><a class="is-done" href="#form">01 Data</a><span>02 Konfirmasi</span><span>03 Selesai</span></nav></div><p class="pixel-meta">Menjelaskan posisi di dalam alur bertahap.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Sidebar</div><div class="sample-preview"><nav class="demo-nav nav-sidebar" aria-label="Navigasi ruang kerja"><b>RUANG KERJA</b><a class="is-current" href="#card">▣ Beranda</a><a href="#form">▤ Pengaturan</a></nav></div><p class="pixel-meta">Navigasi samping dengan kelompok menu.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Menu atas</div><div class="sample-preview"><nav class="demo-nav nav-top" aria-label="Navigasi utama"><b>NF/</b><a href="#card">Karya</a><a href="#form">Tentang</a></nav></div><p class="pixel-meta">Menu sederhana untuk header situs.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Chips</div><div class="sample-preview"><nav class="demo-nav nav-chips" aria-label="Filter kategori"><a class="is-current" href="#card">Semua</a><a href="#state">UI</a><a href="#form">Web</a></nav></div><p class="pixel-meta">Filter kategori yang mudah dipindai.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Menu bernomor</div><div class="sample-preview"><nav class="demo-nav nav-numbered" aria-label="Daftar isi"><a href="#tombol"><b>01</b> Tombol</a><a href="#card"><b>02</b> Card</a></nav></div><p class="pixel-meta">Daftar isi dengan nomor sebagai penunjuk urutan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Tab bawah</div><div class="sample-preview"><nav class="demo-nav bottom-nav" aria-label="Navigasi aplikasi"><a class="is-current" href="#konten"><b>⌂</b>Home</a><a href="#card"><b>▦</b>Koleksi</a><a href="#form"><b>⚙</b>Setelan</a></nav></div><p class="pixel-meta">Navigasi utama yang nyaman untuk layar sentuh.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Menu dropdown</div><div class="sample-preview"><nav class="demo-nav dropdown-nav" aria-label="Menu proyek"><details open><summary>Proyek ▾</summary><a href="#card">Website baru</a><a href="#state">Arsip</a></details></nav></div><p class="pixel-meta">Menu bertingkat menggunakan kontrol native.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Pager</div><div class="sample-preview"><nav class="demo-nav pager-nav" aria-label="Navigasi artikel"><a href="#card">← Sebelumnya</a><a href="#form">Berikutnya →</a></nav></div><p class="pixel-meta">Berpindah di antara dua konten berurutan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Toolbar</div><div class="sample-preview"><nav class="demo-nav toolbar-nav" aria-label="Alat editor"><a href="#state" aria-label="Kembali">↶</a><a href="#state" aria-label="Ulangi">↷</a><span aria-hidden="true"></span><a href="#form">Teks</a></nav></div><p class="pixel-meta">Kumpulan perintah editor dalam satu baris.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Anchor lokal</div><div class="sample-preview"><nav class="demo-nav anchor-nav" aria-label="Di halaman ini"><b>DI HALAMAN INI</b><a href="#card">Pengenalan</a><a href="#form">Kontrol</a></nav></div><p class="pixel-meta">Pintasan ke bagian halaman yang panjang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Menu kontras</div><div class="sample-preview preview-dark"><nav class="demo-nav contrast-nav" aria-label="Menu kontras"><a class="is-current" href="#tombol">DASH</a><a href="#card">DATA</a><a href="#state">LOG</a></nav></div><p class="pixel-meta">Navigasi pendek pada header berlatar gelap.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Menu indeks</div><div class="sample-preview"><nav class="demo-nav index-nav" aria-label="Indeks halaman"><a href="#tombol">A. Aksi</a><a href="#card">B. Konten</a><a href="#state">C. Status</a></nav></div><p class="pixel-meta">Indeks ringkas untuk panduan atau dokumentasi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Tab dengan badge</div><div class="sample-preview"><nav class="demo-nav badge-nav" aria-label="Kotak masuk"><a class="is-current" href="#state">Masuk <span>4</span></a><a href="#card">Arsip</a></nav></div><p class="pixel-meta">Jumlah pesan pada pilihan menu.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Menu utilitas</div><div class="sample-preview"><nav class="demo-nav utility-nav" aria-label="Menu utilitas"><a href="#form">Bantuan</a><a href="#state">Status sistem</a><b>AR</b></nav></div><p class="pixel-meta">Memisahkan bantuan dan akun dari menu utama.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Pita kategori</div><div class="sample-preview"><nav class="demo-nav ribbon-nav" aria-label="Bagian katalog"><a href="#tombol">01 Tombol</a><a class="is-current" href="#navigasi">03 Navigasi</a></nav></div><p class="pixel-meta">Penanda aktif yang jelas pada daftar horizontal.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Tab bubble</div><div class="sample-preview glass-stage"><nav class="glass-surface glass-nav" aria-label="Tab bubble"><a aria-current="page" href="#navigasi">Ringkas</a><a href="#card">Detail</a><a href="#panel">Aktivitas</a></nav></div><p class="pixel-meta">Tab kapsul aktif tampak terangkat di permukaan kaca.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Dock kaca</div><div class="sample-preview glass-stage"><nav class="glass-surface glass-nav" aria-label="Dock aplikasi" style="--glass-radius: 999px"><a href="#tombol">⌂</a><a aria-current="page" href="#card">▦</a><a href="#form">⚙</a></nav></div><p class="pixel-meta">Dock bubble dengan target sentuh yang lapang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Breadcrumb kaca</div><div class="sample-preview glass-stage"><nav class="glass-surface glass-nav" aria-label="Breadcrumb kaca"><a href="#konten">Beranda</a><span aria-hidden="true">›</span><a href="#card">Studio</a><span aria-hidden="true">›</span><a aria-current="page" href="#navigasi">UI</a></nav></div><p class="pixel-meta">Jejak lokasi dalam wadah glass translucent.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Chip filter</div><div class="sample-preview glass-stage"><nav class="glass-surface glass-nav" aria-label="Filter glass"><a aria-current="page" href="#card">Semua</a><a href="#panel">Panel</a><a href="#tabel">Data</a></nav></div><p class="pixel-meta">Pilihan kapsul dengan state aktif yang jelas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Navigasi bubble</div><div class="sample-preview glass-stage"><nav class="glass-surface glass-nav" aria-label="Navigasi bubble" style="--glass-radius: .55rem"><a href="#tombol">01 Aksi</a><a aria-current="page" href="#navigasi">02 Jelajah</a></nav></div><p class="pixel-meta">Pola glass bersudut lembut dengan kontras fokus.</p></article>
+      </div>
+    </section>
+    <section id="form" aria-labelledby="heading-form">
+      <div class="section-heading"><p class="section-index">04 / INPUT</p><h2 id="heading-form">Form &amp; Input</h2><p>Kontrol native dengan label, keadaan, dan petunjuk yang terlihat.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Teks</div><div class="sample-preview"><label class="field">Nama tampilan<input type="text" placeholder="Nama Anda"></label></div><p class="pixel-meta">Memasukkan nama atau teks satu baris.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Email</div><div class="sample-preview"><label class="field">Alamat email<input type="email" placeholder="nama@contoh.id"></label></div><p class="pixel-meta">Alamat email dengan tipe input yang sesuai.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Kata sandi</div><div class="sample-preview"><label class="field">Kata sandi<input type="password" value="pixel123" autocomplete="new-password"></label></div><p class="pixel-meta">Input rahasia dengan masking dari browser.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Pencarian</div><div class="sample-preview"><label class="field">Cari komponen<input type="search" placeholder="Cari..."></label></div><p class="pixel-meta">Mencari item di katalog atau daftar.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Pilihan</div><div class="sample-preview"><label class="field">Ukuran<select><option>Pilih ukuran</option><option>Ringkas</option><option>Lebar</option></select></label></div><p class="pixel-meta">Memilih satu opsi dari pilihan tersedia.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Checkbox</div><div class="sample-preview"><label class="choice"><input type="checkbox"> Simpan preferensi</label></div><p class="pixel-meta">Mengaktifkan preferensi secara mandiri.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Radio</div><div class="sample-preview"><fieldset class="choice-group"><legend>Tema</legend><label class="choice"><input type="radio" name="tema" checked> Pixel</label><label class="choice"><input type="radio" name="tema"> Klasik</label></fieldset></div><p class="pixel-meta">Memilih satu nilai dari beberapa opsi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Textarea</div><div class="sample-preview"><label class="field">Catatan<textarea rows="2" placeholder="Tulis catatan..."></textarea></label></div><p class="pixel-meta">Menerima pesan atau teks lebih dari satu baris.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Rentang</div><div class="sample-preview"><label class="field">Intensitas <output>70%</output><input type="range" value="70"></label></div><p class="pixel-meta">Mengatur nilai dalam rentang secara visual.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Tanggal</div><div class="sample-preview"><label class="field">Tanggal mulai<input type="date" value="2026-06-15"></label></div><p class="pixel-meta">Memilih tanggal lewat kontrol native browser.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Angka</div><div class="sample-preview"><label class="field">Jumlah item<input type="number" min="1" value="3"></label></div><p class="pixel-meta">Memasukkan jumlah menggunakan kontrol numerik.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Fieldset</div><div class="sample-preview"><fieldset class="field fieldset"><legend>Kontak pilihan</legend><label class="choice"><input type="radio" name="kontak" checked> Email</label><label class="choice"><input type="radio" name="kontak"> Telepon</label></fieldset></div><p class="pixel-meta">Mengelompokkan pilihan yang saling berkaitan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Saklar</div><div class="sample-preview"><label class="switch-field"><input type="checkbox" checked><span aria-hidden="true"></span><b>Mode kontras</b></label></div><p class="pixel-meta">Preferensi dua keadaan dengan label teks.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Kesalahan</div><div class="sample-preview"><label class="field field-error">Nama pengguna<input type="text" value="ab" aria-invalid="true" aria-describedby="error-hint"><small id="error-hint">Minimal 3 karakter.</small></label></div><p class="pixel-meta">Menjelaskan kesalahan dekat kolom terkait.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Valid</div><div class="sample-preview"><label class="field field-valid">Kode undangan<input type="text" value="NF-2048" aria-describedby="valid-hint"><small id="valid-hint">Kode dapat digunakan.</small></label></div><p class="pixel-meta">Mengonfirmasi nilai dengan pesan tekstual.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Nonaktif</div><div class="sample-preview"><label class="field">Nama akun<input type="text" value="nfshark" disabled></label></div><p class="pixel-meta">Menunjukkan data yang tidak dapat diedit.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Grup input</div><div class="sample-preview"><label class="field">Alamat situs<span class="input-group"><span>https://</span><input type="text" value="nfshark.web.id"></span></label></div><p class="pixel-meta">Menggabungkan prefiks tetap dan nilai input.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Unggah berkas</div><div class="sample-preview"><label class="field">Pilih berkas<input type="file" accept="image/*"></label></div><p class="pixel-meta">Memilih berkas melalui dialog bawaan perangkat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Warna</div><div class="sample-preview"><label class="field color-field">Warna aksen<input type="color" value="#287342"></label></div><p class="pixel-meta">Memilih warna menggunakan kontrol browser.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Aksi formulir</div><div class="sample-preview"><div class="form-actions"><button class="pixel-btn" type="button">Simpan</button><button class="pixel-btn pixel-btn--outline" type="button">Batal</button></div></div><p class="pixel-meta">Pasangan aksi utama dan pembatalan formulir.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Field kaca</div><div class="sample-preview glass-stage"><label class="field glass-surface glass-field">Nama proyek<input type="text" placeholder="Ruang baru"></label></div><p class="pixel-meta">Input native di dalam bidang glass yang kontras.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Pencarian bubble</div><div class="sample-preview glass-stage"><label class="field glass-surface glass-field" style="--glass-radius: 999px">Cari komponen<input type="search" placeholder="Ketik kata kunci"></label></div><p class="pixel-meta">Kolom pencarian kapsul, tetap memakai kontrol native.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Pilihan kaca</div><div class="sample-preview glass-stage"><label class="field glass-surface glass-field">Tema<select><option>Pixel</option><option>Glass</option></select></label></div><p class="pixel-meta">Select browser native dengan wadah translucent.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Toggle bubble</div><div class="sample-preview glass-stage"><label class="switch-field glass-surface glass-field"><input type="checkbox" checked><span aria-hidden="true"></span><b>Mode kaca</b></label></div><p class="pixel-meta">Saklar berlabel di dalam permukaan lembut.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Catatan kaca</div><div class="sample-preview glass-stage"><label class="field glass-surface glass-field">Catatan<textarea rows="2" placeholder="Tulis catatan..."></textarea></label></div><p class="pixel-meta">Textarea native di panel dengan border highlight.</p></article>
+      </div>
+    </section>
+    <section id="footer" aria-labelledby="heading-footer">
+      <div class="section-heading"><p class="section-index">05 / CLOSING</p><h2 id="heading-footer">Footer</h2><p>Penutup halaman untuk tautan penting, identitas, dan konteks.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Minimal</div><div class="sample-preview"><footer class="demo-footer footer-minimal"><b>NFShark</b><small>© 2026</small></footer></div><p class="pixel-meta">Penutup tipis dengan identitas dan tahun.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Tautan sebaris</div><div class="sample-preview"><footer class="demo-footer footer-inline"><b>NFShark</b><nav aria-label="Tautan footer"><a href="#konten">Beranda</a><a href="#card">Karya</a></nav></footer></div><p class="pixel-meta">Identitas dan beberapa tautan dalam satu baris.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Kolom</div><div class="sample-preview"><footer class="demo-footer footer-columns"><b>NFShark</b><span>Layanan</span><span>Informasi</span></footer></div><p class="pixel-meta">Struktur tautan berdasarkan kelompok informasi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Legal</div><div class="sample-preview"><footer class="demo-footer footer-legal"><span>Hak cipta © 2026 NFShark</span><nav aria-label="Tautan legal"><a href="#state">Privasi</a><a href="#state">Ketentuan</a></nav></footer></div><p class="pixel-meta">Menempatkan informasi legal secara ringkas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Berita</div><div class="sample-preview"><footer class="demo-footer footer-news"><b>Catatan Pixel</b><small>Ide kecil, dikirim berkala.</small><label class="footer-signup">Email<input type="email" placeholder="nama@contoh.id"></label></footer></div><p class="pixel-meta">Area langganan dengan label input yang eksplisit.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Bantuan</div><div class="sample-preview"><footer class="demo-footer footer-contact"><b>Butuh bantuan?</b><a href="#form">Kirim pesan</a></footer></div><p class="pixel-meta">Menonjolkan jalur bantuan di akhir halaman.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Social</div><div class="sample-preview"><footer class="demo-footer footer-social"><b>Ikuti kabar</b><nav aria-label="Tautan sosial contoh"><a href="#state">IG</a><a href="#state">GH</a><a href="#state">IN</a></nav></footer></div><p class="pixel-meta">Contoh grup tautan sosial berlabel ringkas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Terbalik</div><div class="sample-preview preview-dark"><footer class="demo-footer footer-inverse"><b>NF/</b><small>Desain yang bekerja.</small></footer></div><p class="pixel-meta">Footer gelap untuk menutup bidang terang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Pixel block</div><div class="sample-preview"><footer class="demo-footer footer-block"><b>GAME OVER?</b><small>Terima kasih sudah mampir.</small></footer></div><p class="pixel-meta">Penutup editorial dengan nuansa permainan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Alamat</div><div class="sample-preview"><footer class="demo-footer footer-address"><b>NFShark Studio</b><address>Indonesia<br>Ruang digital terbuka</address></footer></div><p class="pixel-meta">Informasi lokasi atau identitas organisasi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Kepercayaan</div><div class="sample-preview"><footer class="demo-footer footer-trust"><b>✓ Koneksi aman</b><small>Informasi dikirim dengan perlindungan.</small></footer></div><p class="pixel-meta">Menampilkan informasi kepercayaan secara sederhana.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: CTA akhir</div><div class="sample-preview"><footer class="demo-footer footer-cta"><b>Siap mulai?</b><a href="#form">Lihat opsi →</a></footer></div><p class="pixel-meta">Mengakhiri halaman dengan langkah selanjutnya.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Status layanan</div><div class="sample-preview"><footer class="demo-footer footer-status"><span class="status-dot" aria-hidden="true"></span><span>Semua sistem berjalan</span></footer></div><p class="pixel-meta">Contoh status layanan pada penutup.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Dokumentasi</div><div class="sample-preview"><footer class="demo-footer footer-docs"><b>Pusat bantuan</b><a href="#navigasi">Panduan</a><a href="#form">FAQ</a></footer></div><p class="pixel-meta">Pintasan ke dukungan dan dokumentasi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Kembali ke atas</div><div class="sample-preview"><footer class="demo-footer footer-top"><small>Akhir halaman</small><a href="#konten">Kembali ke atas ↑</a></footer></div><p class="pixel-meta">Jalan pintas kembali ke awal halaman.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Produk</div><div class="sample-preview"><footer class="demo-footer footer-product"><b>PIXEL / KIT</b><small>Komponen untuk ide berikutnya.</small><a href="#tombol">Jelajahi katalog</a></footer></div><p class="pixel-meta">Penutup untuk halaman produk digital.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Catatan editorial</div><div class="sample-preview"><footer class="demo-footer footer-editorial"><b>Studio Notes — 06</b><small>Dibuat dengan teliti di Indonesia.</small></footer></div><p class="pixel-meta">Kredit atau catatan singkat dari pembuat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Hak cipta</div><div class="sample-preview"><footer class="demo-footer footer-copyright"><span>NFShark © 2026</span><span>Built for the web.</span></footer></div><p class="pixel-meta">Baris hak cipta dengan catatan tambahan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Tumpuk</div><div class="sample-preview"><footer class="demo-footer footer-stack"><b>NFShark</b><a href="#konten">Beranda</a><a href="#card">Portofolio</a><small>© 2026</small></footer></div><p class="pixel-meta">Susunan vertikal nyaman di layar sempit.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Grid lengkap</div><div class="sample-preview"><footer class="demo-footer footer-grid"><b>NF/</b><span>PRODUK<br><a href="#card">Katalog</a></span><span>BANTUAN<br><a href="#state">Status</a></span><small>© 2026</small></footer></div><p class="pixel-meta">Kelompok tautan dan identitas dalam satu panel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Footer bubble</div><div class="sample-preview glass-stage"><footer class="demo-footer glass-surface glass-footer" style="--glass-radius: 999px"><b>NFShark</b><a href="#konten">Beranda</a></footer></div><p class="pixel-meta">Identitas dan satu tautan dalam kapsul translucent.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Footer kolom kaca</div><div class="sample-preview glass-stage"><footer class="demo-footer glass-surface glass-footer"><b>NF/</b><nav aria-label="Tautan glass"><a href="#card">Karya</a><a href="#form">Kontak</a></nav></footer></div><p class="pixel-meta">Baris ringkas dengan pemisah highlight tipis.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Footer status</div><div class="sample-preview glass-stage"><footer class="demo-footer glass-surface glass-footer"><span class="status-dot" aria-hidden="true"></span><span>Sistem aktif</span><small>Terbaru</small></footer></div><p class="pixel-meta">Status dan waktu di atas latar kaca berwarna.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Footer bantuan</div><div class="sample-preview glass-stage"><footer class="demo-footer glass-surface glass-footer"><b>Perlu bantuan?</b><a href="#form">Kirim pesan</a></footer></div><p class="pixel-meta">Aksi bantuan dengan hierarchy yang tetap jelas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Footer bubble links</div><div class="sample-preview glass-stage"><footer class="demo-footer glass-surface glass-footer" style="--glass-radius: 999px"><b>NF/</b><nav aria-label="Tautan penutup"><a href="#card">Karya</a><a href="#konten">Atas ↑</a></nav></footer></div><p class="pixel-meta">Tautan akhir halaman dalam kapsul glass.</p></article>
+      </div>
+    </section>
+    <section id="state" aria-labelledby="heading-state">
+      <div class="section-heading"><p class="section-index">06 / FEEDBACK</p><h2 id="heading-state">State &amp; Feedback</h2><p>Keadaan sistem yang menjelaskan apa yang terjadi dan langkah berikutnya.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Kosong</div><div class="sample-preview"><div class="feedback empty-state"><b>Belum ada hasil</b><span>Coba kata kunci lain.</span></div></div><p class="pixel-meta">Membantu saat daftar belum memiliki konten.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Sukses</div><div class="sample-preview"><div class="feedback feedback-success"><b>✓ Perubahan tersimpan</b><span>Data terbaru sudah diperbarui.</span></div></div><p class="pixel-meta">Mengonfirmasi aksi yang berhasil.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Peringatan</div><div class="sample-preview"><div class="feedback feedback-warning"><b>! Periksa kembali</b><span>Beberapa informasi belum lengkap.</span></div></div><p class="pixel-meta">Menandai kondisi yang perlu perhatian.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Kesalahan</div><div class="sample-preview"><div class="feedback feedback-error"><b>× Tidak dapat dimuat</b><span>Coba lagi beberapa saat.</span></div></div><p class="pixel-meta">Menjelaskan kegagalan dan arah pemulihan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Informasi</div><div class="sample-preview"><div class="feedback feedback-info"><b>i Pembaruan tersedia</b><span>Versi baru siap ditinjau.</span></div></div><p class="pixel-meta">Memberi konteks tambahan tanpa urgensi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Progres</div><div class="sample-preview"><div class="feedback progress-state"><label for="progress-demo">Mengunggah berkas <b>65%</b></label><progress id="progress-demo" value="65" max="100">65%</progress></div></div><p class="pixel-meta">Menampilkan kemajuan proses yang berjalan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Skeleton</div><div class="sample-preview"><div class="feedback skeleton-state" aria-label="Konten sedang dimuat"><span></span><span></span><span></span></div></div><p class="pixel-meta">Placeholder saat konten masih disiapkan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Spinner pixel</div><div class="sample-preview"><div class="feedback loading-state"><span class="pixel-spinner" aria-hidden="true"></span><span>Memuat data...</span></div></div><p class="pixel-meta">Status loading dengan teks yang tetap terbaca.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Tooltip</div><div class="sample-preview"><div class="feedback tooltip-state"><button type="button" aria-describedby="tip-demo">?</button><span id="tip-demo">Simpan perubahan</span></div></div><p class="pixel-meta">Petunjuk ringkas yang terhubung secara aksesibel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Toast</div><div class="sample-preview"><div class="feedback toast-state"><b>✓</b><span><strong>Berhasil</strong><small>Salinan dibuat.</small></span><button type="button" aria-label="Tutup pesan">×</button></div></div><p class="pixel-meta">Konfirmasi singkat setelah aksi selesai.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Badge</div><div class="sample-preview"><div class="feedback badge-state"><span>Draft</span><span class="badge-green">Terbit</span><span class="badge-red">Arsip</span></div></div><p class="pixel-meta">Memberi label status singkat pada item.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Notifikasi</div><div class="sample-preview"><div class="feedback notification-state"><b>Pesan masuk</b><span>Anda memiliki 3 pembaruan.</span><span class="notification-count">3</span></div></div><p class="pixel-meta">Jumlah pembaruan yang belum dibaca.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Offline</div><div class="sample-preview"><div class="feedback offline-state"><b>▧ Sedang offline</b><span>Periksa koneksi internet Anda.</span></div></div><p class="pixel-meta">Menjelaskan keterbatasan konektivitas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Coba lagi</div><div class="sample-preview"><div class="feedback retry-state"><span>Sinkronisasi tertunda.</span><button type="button">Coba lagi</button></div></div><p class="pixel-meta">Memberi tindakan pemulihan yang eksplisit.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Berkas selesai</div><div class="sample-preview"><div class="feedback file-state"><span aria-hidden="true">▧</span><span><b>poster-pixel.png</b><small>1,2 MB · Selesai</small></span><b class="file-check">✓</b></div></div><p class="pixel-meta">Nama dan status unggahan berkas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Validasi</div><div class="sample-preview"><div class="feedback validation-state"><label for="email-demo">Email</label><input id="email-demo" type="email" value="nama@contoh.id"><small>Format email valid.</small></div></div><p class="pixel-meta">Status validasi dekat dengan input.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Konfirmasi</div><div class="sample-preview"><div class="feedback confirm-state"><b>Hapus item ini?</b><span>Tindakan ini tidak dapat dibatalkan.</span><div><button type="button">Hapus</button><button type="button">Batal</button></div></div></div><p class="pixel-meta">Meminta kepastian sebelum aksi destruktif.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Batas tercapai</div><div class="sample-preview"><div class="feedback limit-state"><b>Ruang hampir penuh</b><span>8 dari 10 item digunakan.</span><progress value="8" max="10">8 dari 10</progress></div></div><p class="pixel-meta">Menjelaskan penggunaan batas dengan nilai tekstual.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Tersimpan otomatis</div><div class="sample-preview"><div class="feedback saved-state"><span aria-hidden="true">✓</span><span>Tersimpan otomatis <small>14.32</small></span></div></div><p class="pixel-meta">Status simpan tanpa mengganggu alur kerja.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Pemeliharaan</div><div class="sample-preview"><div class="feedback maintenance-state"><b>MODE PEMELIHARAAN</b><span>Layanan akan segera tersedia.</span></div></div><p class="pixel-meta">Konteks saat fitur sementara tidak tersedia.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Sukses bubble</div><div class="sample-preview glass-stage"><div class="feedback glass-surface feedback-success"><b>✓ Perubahan tersimpan</b><span>Data terbaru sudah diperbarui.</span></div></div><p class="pixel-meta">Konfirmasi sukses dengan border kaca dan teks eksplisit.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Peringatan kaca</div><div class="sample-preview glass-stage"><div class="feedback glass-surface feedback-warning"><b>! Periksa kembali</b><span>Beberapa informasi belum lengkap.</span></div></div><p class="pixel-meta">Warna state tetap membedakan peringatan di permukaan glass.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Toast bubble</div><div class="sample-preview glass-stage"><div class="feedback glass-surface toast-state" style="--glass-radius: 999px"><b>✓</b><span><strong>Berhasil</strong><small>Salinan dibuat.</small></span><button type="button" aria-label="Tutup pesan">×</button></div></div><p class="pixel-meta">Toast kapsul dengan tombol tutup berlabel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Status offline</div><div class="sample-preview glass-stage"><div class="feedback glass-surface offline-state"><b>▧ Sedang offline</b><span>Periksa koneksi internet Anda.</span></div></div><p class="pixel-meta">Status offline memiliki keterangan, bukan warna saja.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Progres kaca</div><div class="sample-preview glass-stage"><div class="feedback glass-surface progress-state"><label for="glass-progress">Mengunggah berkas <b>65%</b></label><progress id="glass-progress" value="65" max="100">65%</progress></div></div><p class="pixel-meta">Progress native dengan nilai tekstual di panel glass.</p></article>
+      </div>
+    </section>
+    <section id="panel" aria-labelledby="heading-panel">
+      <div class="section-heading"><p class="section-index">07 / SURFACES</p><h2 id="heading-panel">Panel</h2><p>Permukaan informasi dengan hierarki, aksen, dan kepadatan berbeda.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Dasar</div><div class="sample-preview"><div class="panel-demo panel-01"><b>Ringkasan</b><span>3 item diperbarui</span></div></div><p class="pixel-meta">Panel sederhana untuk ringkasan informasi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Header</div><div class="sample-preview"><div class="panel-demo panel-02"><b>Pengaturan</b><span>Preferensi akun</span><small>Terakhir diubah hari ini</small></div></div><p class="pixel-meta">Header tegas untuk memisahkan judul dan isi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Aksen kiri</div><div class="sample-preview"><div class="panel-demo panel-03"><b>Catatan</b><span>Susun prioritas kerja.</span></div></div><p class="pixel-meta">Garis samping menandai informasi utama.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Aksen atas</div><div class="sample-preview"><div class="panel-demo panel-04"><b>Arsip aktif</b><span>12 dokumen</span></div></div><p class="pixel-meta">Aksen atas memberi penanda tanpa ikon.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Status</div><div class="sample-preview"><div class="panel-demo panel-05"><b>Sinkronisasi</b><span class="status-label">Berjalan</span><small>Pemeriksaan berkala</small></div></div><p class="pixel-meta">Status dan keterangannya tetap terbaca.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Terbagi</div><div class="sample-preview"><div class="panel-demo panel-06"><span><b>Ruang kerja</b><small>Area pribadi</small></span><strong>›</strong></div></div><p class="pixel-meta">Baris ringkas untuk navigasi atau preferensi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Kontras</div><div class="sample-preview"><div class="panel-demo panel-07"><small>MODE FOKUS</small><b>03:25</b><span>Sesi berlangsung</span></div></div><p class="pixel-meta">Permukaan gelap untuk nilai yang disorot.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Berpola</div><div class="sample-preview"><div class="panel-demo panel-08"><b>LEVEL 02</b><span>Progres tersimpan</span></div></div><p class="pixel-meta">Pola blok membangun aksen tanpa aset gambar.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Ringkasan angka</div><div class="sample-preview"><div class="panel-demo panel-09"><small>ITEM SELESAI</small><strong>18</strong><span>dari 24 tugas</span></div></div><p class="pixel-meta">Metrik dengan konteks angka yang jelas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Pemberitahuan</div><div class="sample-preview"><div class="panel-demo panel-10"><b>Jadwal diperbarui</b><span>Periksa agenda terbaru.</span></div></div><p class="pixel-meta">Pesan informatif yang berdiri di dalam alur.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Daftar</div><div class="sample-preview"><div class="panel-demo panel-11"><b>Daftar tugas</b><span>✓ Susun konten</span><span>□ Tinjau akses</span></div></div><p class="pixel-meta">Panel untuk item yang perlu dipindai cepat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Tombol aksi</div><div class="sample-preview"><div class="panel-demo panel-12"><b>Dokumen baru</b><span>Siap ditinjau</span><button class="pixel-btn pixel-btn--sm" type="button">Buka</button></div></div><p class="pixel-meta">Ringkasan disertai satu aksi kontekstual.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Kosong</div><div class="sample-preview"><div class="panel-demo panel-13"><b>Belum ada data</b><span>Item baru akan tampil di sini.</span></div></div><p class="pixel-meta">Keadaan kosong dengan arahan singkat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Berlapis</div><div class="sample-preview"><div class="panel-demo panel-14"><small>PAKET MINI</small><b>Untuk mulai</b><span>Fitur inti tersedia</span></div></div><p class="pixel-meta">Lapisan bayangan memberi bobot pada konten.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Profil</div><div class="sample-preview"><div class="panel-demo panel-15"><span class="avatar">AR</span><span><b>Alam Rimba</b><small>Editor konten</small></span></div></div><p class="pixel-meta">Identitas dan peran dalam baris yang hemat ruang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Progres</div><div class="sample-preview"><div class="panel-demo panel-16"><b>4 / 5 tugas</b><span class="summary-track"><i></i></span><small>Hampir selesai</small></div></div><p class="pixel-meta">Progres visual dilengkapi keterangan tekstual.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Kutipan</div><div class="sample-preview"><blockquote class="panel-demo panel-17">“Rapi dan mudah dibaca.”<small>Catatan tinjauan</small></blockquote></div><p class="pixel-meta">Kutipan singkat dengan sumber yang terlihat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Peringatan</div><div class="sample-preview"><div class="panel-demo panel-18"><b>Perlu ditinjau</b><span>2 informasi belum lengkap.</span></div></div><p class="pixel-meta">Warna aksen memperkuat peringatan yang berlabel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Footer panel</div><div class="sample-preview"><div class="panel-demo panel-19"><b>Ruang publik</b><span>Konten terlihat oleh semua anggota.</span><small>Visibilitas: publik</small></div></div><p class="pixel-meta">Catatan tambahan dipisah dari isi utama.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Padat</div><div class="sample-preview"><div class="panel-demo panel-20"><b>Log aktivitas</b><span>10.42 · Dokumen disunting</span><span>10.18 · Anggota bergabung</span></div></div><p class="pixel-meta">Baris aktivitas ringkas untuk panel admin.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Panel bubble</div><div class="sample-preview glass-stage"><div class="glass-surface glass-panel"><b>Ruang kerja</b><span>3 item diperbarui</span><small>Baru saja</small></div></div><p class="pixel-meta">Panel ringkas dengan radius bubble dan highlight dalam.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Metrik kaca</div><div class="sample-preview glass-stage"><div class="glass-surface glass-panel"><small>ITEM SELESAI</small><strong>18</strong><span>dari 24 tugas</span></div></div><p class="pixel-meta">Angka dibaca jelas di balik permukaan translucent.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Panel aksi</div><div class="sample-preview glass-stage"><div class="glass-surface glass-panel"><b>Dokumen baru</b><span>Siap ditinjau</span><button class="pixel-btn pixel-btn--sm" type="button">Buka</button></div></div><p class="pixel-meta">Panel glass dengan satu aksi kontekstual.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Profil kaca</div><div class="sample-preview glass-stage"><div class="glass-surface glass-panel" style="--glass-radius: 999px; grid-template-columns: auto 1fr; align-items: center"><span class="glass-bubble">AR</span><span><b>Alam Rimba</b><small>Editor konten</small></span></div></div><p class="pixel-meta">Profil ringkas dengan avatar bubble dan label peran.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Panel progres</div><div class="sample-preview glass-stage"><div class="glass-surface glass-panel"><b>4 / 5 tugas</b><span class="summary-track"><i></i></span><small>Hampir selesai</small></div></div><p class="pixel-meta">Status progres disertai angka dan keterangan.</p></article>
+      </div>
+    </section>
+    <section id="tabel" aria-labelledby="heading-tabel">
+      <div class="section-heading"><p class="section-index">08 / DATA</p><h2 id="heading-tabel">Tabel</h2><p>Contoh data generik dengan struktur tabel yang dapat dipindai.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Garis dasar</div><div class="sample-preview"><table class="data-table table-01"><caption>Daftar dokumen</caption><thead><tr><th scope="col">Item</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Panduan</th><td>Aktif</td></tr><tr><th scope="row">Catatan</th><td>Draft</td></tr></tbody></table></div><p class="pixel-meta">Baris tipis untuk daftar informasi umum.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Header kontras</div><div class="sample-preview"><table class="data-table table-02"><caption>Jadwal ruang</caption><thead><tr><th scope="col">Ruang</th><th scope="col">Jam</th></tr></thead><tbody><tr><th scope="row">Utara</th><td>09.00</td></tr><tr><th scope="row">Selatan</th><td>11.30</td></tr></tbody></table></div><p class="pixel-meta">Header berwarna memperjelas nama kolom.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Baris zebra</div><div class="sample-preview"><table class="data-table table-03"><caption>Item inventaris</caption><thead><tr><th scope="col">Nama</th><th scope="col">Jumlah</th></tr></thead><tbody><tr><th scope="row">Kertas</th><td>12</td></tr><tr><th scope="row">Tinta</th><td>4</td></tr></tbody></table></div><p class="pixel-meta">Warna selang-seling membantu mengikuti baris.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Garis kolom</div><div class="sample-preview"><table class="data-table table-04"><caption>Agenda tim</caption><thead><tr><th scope="col">Hari</th><th scope="col">Topik</th></tr></thead><tbody><tr><th scope="row">Senin</th><td>Rencana</td></tr><tr><th scope="row">Rabu</th><td>Ulasan</td></tr></tbody></table></div><p class="pixel-meta">Pemisah vertikal mempertegas pembacaan kolom.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Status badge</div><div class="sample-preview"><table class="data-table table-05"><caption>Status tugas</caption><thead><tr><th scope="col">Tugas</th><th scope="col">Keadaan</th></tr></thead><tbody><tr><th scope="row">Konten</th><td><span class="table-badge">Aktif</span></td></tr><tr><th scope="row">Arsip</th><td><span class="table-badge">Selesai</span></td></tr></tbody></table></div><p class="pixel-meta">Label teks membedakan status setiap baris.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Kompak</div><div class="sample-preview"><table class="data-table table-06"><caption>Log ringkas</caption><thead><tr><th scope="col">Waktu</th><th scope="col">Aktivitas</th></tr></thead><tbody><tr><th scope="row">10.42</th><td>Disunting</td></tr><tr><th scope="row">10.18</th><td>Dibuat</td></tr></tbody></table></div><p class="pixel-meta">Kepadatan tinggi untuk riwayat singkat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Baris tebal</div><div class="sample-preview"><table class="data-table table-07"><caption>Permintaan masuk</caption><thead><tr><th scope="col">Kode</th><th scope="col">Jenis</th></tr></thead><tbody><tr><th scope="row">A-14</th><td>Revisi</td></tr><tr><th scope="row">B-08</th><td>Desain</td></tr></tbody></table></div><p class="pixel-meta">Batas tegas untuk kelompok data terpisah.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Baris fokus</div><div class="sample-preview"><table class="data-table table-08"><caption>Daftar anggota</caption><thead><tr><th scope="col">Nama</th><th scope="col">Peran</th></tr></thead><tbody><tr><th scope="row">Ayu</th><td>Editor</td></tr><tr><th scope="row">Bima</th><td>Peninjau</td></tr></tbody></table></div><p class="pixel-meta">Baris pertama diberi aksen sebagai contoh pilihan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Nomor rata kanan</div><div class="sample-preview"><table class="data-table table-09"><caption>Penggunaan item</caption><thead><tr><th scope="col">Nama</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Folder</th><td>08</td></tr><tr><th scope="row">Berkas</th><td>24</td></tr></tbody></table></div><p class="pixel-meta">Angka rata kanan mudah dibandingkan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Label baris</div><div class="sample-preview"><table class="data-table table-10"><caption>Preferensi tampilan</caption><thead><tr><th scope="col">Opsi</th><th scope="col">Nilai</th></tr></thead><tbody><tr><th scope="row">Tema</th><td>Pixel</td></tr><tr><th scope="row">Bahasa</th><td>Indonesia</td></tr></tbody></table></div><p class="pixel-meta">Header baris membantu mengenali tiap atribut.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Header bertingkat</div><div class="sample-preview"><table class="data-table table-11"><caption>Ringkasan kuartal</caption><thead><tr><th scope="col">Periode</th><th scope="col">Selesai</th></tr></thead><tbody><tr><th scope="row">Q1</th><td>12 item</td></tr><tr><th scope="row">Q2</th><td>16 item</td></tr></tbody></table></div><p class="pixel-meta">Pita atas menjadi penanda kelompok tabel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Garis putus</div><div class="sample-preview"><table class="data-table table-12"><caption>Daftar konsep</caption><thead><tr><th scope="col">Kode</th><th scope="col">Tahap</th></tr></thead><tbody><tr><th scope="row">C-02</th><td>Sketsa</td></tr><tr><th scope="row">C-05</th><td>Ulasan</td></tr></tbody></table></div><p class="pixel-meta">Garis putus memberi tekstur tanpa mengurangi struktur.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Header gelap</div><div class="sample-preview preview-dark"><table class="data-table table-13"><caption>Log sistem contoh</caption><thead><tr><th scope="col">Waktu</th><th scope="col">Pesan</th></tr></thead><tbody><tr><th scope="row">10.42</th><td>Siap</td></tr><tr><th scope="row">10.18</th><td>Berjalan</td></tr></tbody></table></div><p class="pixel-meta">Kontras gelap untuk tabel log atau mode fokus.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Kolom penekanan</div><div class="sample-preview"><table class="data-table table-14"><caption>Daftar prioritas</caption><thead><tr><th scope="col">Item</th><th scope="col">Level</th></tr></thead><tbody><tr><th scope="row">Akses</th><td>Tinggi</td></tr><tr><th scope="row">Warna</th><td>Normal</td></tr></tbody></table></div><p class="pixel-meta">Kolom kedua diberi sorotan yang terukur.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Outline</div><div class="sample-preview"><table class="data-table table-15"><caption>Daftar kategori</caption><thead><tr><th scope="col">Kategori</th><th scope="col">Jumlah</th></tr></thead><tbody><tr><th scope="row">Panel</th><td>20</td></tr><tr><th scope="row">Tabel</th><td>20</td></tr></tbody></table></div><p class="pixel-meta">Bingkai luar menyatukan kumpulan data.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Aksen kiri</div><div class="sample-preview"><table class="data-table table-16"><caption>Daftar catatan</caption><thead><tr><th scope="col">Judul</th><th scope="col">Pemilik</th></tr></thead><tbody><tr><th scope="row">Rencana</th><td>Ayu</td></tr><tr><th scope="row">Ulasan</th><td>Bima</td></tr></tbody></table></div><p class="pixel-meta">Aksen tepi mengikat baris tanpa mengisi seluruh sel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Header kuning</div><div class="sample-preview"><table class="data-table table-17"><caption>Daftar pilihan</caption><thead><tr><th scope="col">Opsi</th><th scope="col">Aktif</th></tr></thead><tbody><tr><th scope="row">Email</th><td>Ya</td></tr><tr><th scope="row">Notifikasi</th><td>Tidak</td></tr></tbody></table></div><p class="pixel-meta">Warna kuning menjadi aksen header yang terang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Padat berstrip</div><div class="sample-preview"><table class="data-table table-18"><caption>Aktivitas terbaru</caption><thead><tr><th scope="col">Hari</th><th scope="col">Kejadian</th></tr></thead><tbody><tr><th scope="row">Senin</th><td>Masuk</td></tr><tr><th scope="row">Selasa</th><td>Disunting</td></tr></tbody></table></div><p class="pixel-meta">Pola rapat untuk log dengan banyak baris.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Total</div><div class="sample-preview"><table class="data-table table-19"><caption>Rekap pekerjaan</caption><thead><tr><th scope="col">Bagian</th><th scope="col">Jumlah</th></tr></thead><tbody><tr><th scope="row">Konten</th><td>6</td></tr><tr><th scope="row">Aset</th><td>4</td></tr><tr class="table-total"><th scope="row">Total</th><td>10</td></tr></tbody></table></div><p class="pixel-meta">Baris total dipisahkan dari nilai rinci.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Responsif</div><div class="sample-preview"><table class="data-table table-20"><caption>Daftar perangkat</caption><thead><tr><th scope="col">Perangkat</th><th scope="col">Tampilan</th></tr></thead><tbody><tr><th scope="row">Desktop</th><td>Lebar</td></tr><tr><th scope="row">Mobile</th><td>Susun</td></tr></tbody></table></div><p class="pixel-meta">Lebar kolom fleksibel untuk ruang sempit.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Tabel glass</div><div class="sample-preview glass-stage"><div class="glass-surface glass-table"><table class="data-table"><caption>Daftar dokumen</caption><thead><tr><th scope="col">Item</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Panduan</th><td>Aktif</td></tr><tr><th scope="row">Catatan</th><td>Draft</td></tr></tbody></table></div></div><p class="pixel-meta">Elemen table, caption, dan scope header tetap semantik.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Baris bubble</div><div class="sample-preview glass-stage"><div class="glass-surface glass-table"><table class="data-table"><caption>Jadwal ruang</caption><thead><tr><th scope="col">Ruang</th><th scope="col">Jam</th></tr></thead><tbody><tr><th scope="row">Utara</th><td>09.00</td></tr><tr><th scope="row">Selatan</th><td>11.30</td></tr></tbody></table></div></div><p class="pixel-meta">Baris tabel transparan di dalam kartu kaca membulat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Status translucent</div><div class="sample-preview glass-stage"><div class="glass-surface glass-table"><table class="data-table"><caption>Status tugas</caption><thead><tr><th scope="col">Tugas</th><th scope="col">Keadaan</th></tr></thead><tbody><tr><th scope="row">Konten</th><td><span class="table-badge">Aktif</span></td></tr><tr><th scope="row">Arsip</th><td><span class="table-badge">Selesai</span></td></tr></tbody></table></div></div><p class="pixel-meta">Badge teks mempertahankan makna di atas fill tembus pandang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Angka bubble</div><div class="sample-preview glass-stage"><div class="glass-surface glass-table"><table class="data-table table-09"><caption>Penggunaan item</caption><thead><tr><th scope="col">Nama</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Folder</th><td>08</td></tr><tr><th scope="row">Berkas</th><td>24</td></tr></tbody></table></div></div><p class="pixel-meta">Perataan numerik memudahkan perbandingan nilai.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Rekap kaca</div><div class="sample-preview glass-stage"><div class="glass-surface glass-table"><table class="data-table"><caption>Rekap pekerjaan</caption><thead><tr><th scope="col">Bagian</th><th scope="col">Jumlah</th></tr></thead><tbody><tr><th scope="row">Konten</th><td>6</td></tr><tr><th scope="row">Aset</th><td>4</td></tr><tr><th scope="row">Total</th><td>10</td></tr></tbody></table></div></div><p class="pixel-meta">Rekap tetap memakai tabel HTML dan header baris.</p></article>
+      </div>
+    </section>
+    <section id="loading" aria-labelledby="heading-loading">
+      <div class="section-heading"><p class="section-index">09 / MOTION</p><h2 id="heading-loading">Animasi Loading</h2><p>Indikator proses dengan bentuk berbeda dan teks status yang jelas.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Kotak berputar</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-01" role="img" aria-label="Kotak berputar"></span><span>Memuat...</span></div></div><p class="pixel-meta">Putaran sederhana untuk proses singkat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Tiga titik</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-02" role="img" aria-label="Tiga titik bergerak"><i></i><i></i><i></i></span><span>Mengambil data...</span></div></div><p class="pixel-meta">Rangkaian titik menunjukkan aktivitas berulang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Bar berjalan</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-03" role="img" aria-label="Bar progres bergerak"></span><span>Menyiapkan...</span></div></div><p class="pixel-meta">Pita bergerak untuk progres yang belum terukur.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Equalizer</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-04" role="img" aria-label="Batang naik turun"><i></i><i></i><i></i><i></i></span><span>Memproses...</span></div></div><p class="pixel-meta">Batang bervariasi memberi ritme visual.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Ring terbuka</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-05" role="img" aria-label="Ring berputar"></span><span>Memuat...</span></div></div><p class="pixel-meta">Ring berputar dengan celah sebagai arah gerak.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Titik melompat</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-06" role="img" aria-label="Titik melompat"><i></i><i></i><i></i></span><span>Menghubungkan...</span></div></div><p class="pixel-meta">Titik bergantian untuk status koneksi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Blok berurutan</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-07" role="img" aria-label="Blok menyala bergantian"><i></i><i></i><i></i><i></i></span><span>Memuat aset...</span></div></div><p class="pixel-meta">Kotak pixel menyala berurutan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Kolom bergerak</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-08" role="img" aria-label="Kolom berjalan"></span><span>Mengindeks...</span></div></div><p class="pixel-meta">Kolom vertikal bergerak di dalam jalur tetap.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Pulse</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-09" role="img" aria-label="Kotak berdenyut"></span><span>Memeriksa...</span></div></div><p class="pixel-meta">Denyut ukuran singkat tanpa perpindahan area.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Orbit</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-10" role="img" aria-label="Titik mengorbit"></span><span>Menghubungkan...</span></div></div><p class="pixel-meta">Titik bergerak mengitari pusat statis.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Empat sudut</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-11" role="img" aria-label="Sudut bergantian"><i></i><i></i><i></i><i></i></span><span>Menyusun...</span></div></div><p class="pixel-meta">Penanda sudut berputar membentuk bingkai.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Pemindai</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-12" role="img" aria-label="Pemindai horizontal"></span><span>Mencari...</span></div></div><p class="pixel-meta">Garis lintas untuk proses pencarian.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Gelombang</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-13" role="img" aria-label="Gelombang batang"><i></i><i></i><i></i><i></i><i></i></span><span>Menyelaraskan...</span></div></div><p class="pixel-meta">Variasi tinggi batang membentuk gelombang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Kartu berganti</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-14" role="img" aria-label="Kartu berganti sisi"></span><span>Menyiapkan...</span></div></div><p class="pixel-meta">Bidang berputar pada sumbu untuk proses lokal.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Elipsis</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-15" role="img" aria-label="Elipsis bertambah"><i></i><i></i><i></i></span><span>Menunggu...</span></div></div><p class="pixel-meta">Titik muncul satu per satu dengan gerak ringan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Jalur blok</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-16" role="img" aria-label="Blok berlari"></span><span>Mengunggah...</span></div></div><p class="pixel-meta">Blok melintasi jalur untuk proses berulang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Garis bergeser</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-17" role="img" aria-label="Garis bergeser"></span><span>Menyinkronkan...</span></div></div><p class="pixel-meta">Garis diagonal memberi arah tanpa elemen tambahan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Kotak berdenyut</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-18" role="img" aria-label="Kotak berubah warna"></span><span>Memvalidasi...</span></div></div><p class="pixel-meta">Perubahan warna bergantian mempertahankan bentuk.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Balik pixel</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-19" role="img" aria-label="Pixel berbalik"></span><span>Membuka...</span></div></div><p class="pixel-meta">Balik tiga dimensi sebagai alternatif spinner.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Dua ring</div><div class="sample-preview"><div class="loader-stage"><span class="loader loader-20" role="img" aria-label="Dua ring berputar"></span><span>Memulai...</span></div></div><p class="pixel-meta">Dua jalur berlawanan untuk proses menonjol.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Ring bubble</div><div class="sample-preview glass-stage"><div class="loader-stage glass-surface glass-panel"><span class="loader loader-21" role="img" aria-label="Ring glass berputar"></span><span>Memuat...</span></div></div><p class="pixel-meta">Ring tipis beranimasi di atas panel kaca.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Gelembung titik</div><div class="sample-preview glass-stage"><div class="loader-stage glass-surface glass-panel"><span class="loader loader-22" role="img" aria-label="Gelembung naik bergantian"><i></i><i></i><i></i></span><span>Mengambil data...</span></div></div><p class="pixel-meta">Tiga titik bubble bergerak dengan ritme singkat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Pita glass</div><div class="sample-preview glass-stage"><div class="loader-stage glass-surface glass-panel"><span class="loader loader-23" role="img" aria-label="Pita translucent berjalan"></span><span>Menyiapkan...</span></div></div><p class="pixel-meta">Pita loading dengan permukaan tembus pandang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Pulse kaca</div><div class="sample-preview glass-stage"><div class="loader-stage glass-surface glass-panel"><span class="loader loader-24" role="img" aria-label="Bubble berdenyut"></span><span>Memeriksa...</span></div></div><p class="pixel-meta">Denyut pada bubble statis tanpa menggeser layout.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Orbit bubble</div><div class="sample-preview glass-stage"><div class="loader-stage glass-surface glass-panel"><span class="loader loader-25" role="img" aria-label="Titik mengorbit bubble"></span><span>Menyelaraskan...</span></div></div><p class="pixel-meta">Titik mengorbit ring; berhenti pada reduced motion.</p></article>
+      </div>
+    </section>
+    <section id="kombinasi" aria-labelledby="heading-kombinasi">
+      <div class="section-heading"><p class="section-index">10 / COMPOSITIONS</p><h2 id="heading-kombinasi">Kombinasi UI</h2><p>Komposisi komponen yang umum dipakai bersama dalam satu alur.</p></div>
+      <div class="pixel-grid">
+        <article class="sample"><div class="pixel-label">desain-01: Ringkasan aksi</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card metric-card"><small>PROYEK AKTIF</small><strong>08</strong><span>+2 minggu ini</span></div><button class="pixel-btn pixel-btn--sm" type="button">Lihat</button></div></div><p class="pixel-meta">Metrik dan tombol untuk akses ke rincian.</p></article>
+        <article class="sample"><div class="pixel-label">desain-02: Tab dan konten</div><div class="sample-preview"><div class="combo-preview"><nav class="demo-nav nav-tabs" aria-label="Tab ringkasan"><a class="is-current" href="#kombinasi">Ringkas</a><a href="#panel">Detail</a></nav><div class="demo-card"><b>Ringkasan ruang</b><small>4 anggota aktif</small></div></div></div><p class="pixel-meta">Navigasi tab diikuti ringkasan panel.</p></article>
+        <article class="sample"><div class="pixel-label">desain-03: Form dan aksi</div><div class="sample-preview"><div class="combo-preview"><label class="field">Nama proyek<input type="text" value="Ruang Pixel"></label><div class="form-actions"><button class="pixel-btn pixel-btn--sm" type="button">Simpan</button><button class="pixel-btn pixel-btn--sm pixel-btn--outline" type="button">Batal</button></div></div></div><p class="pixel-meta">Input berlabel dengan pilihan aksi yang seimbang.</p></article>
+        <article class="sample"><div class="pixel-label">desain-04: Profil dan status</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card horizontal-card"><span class="avatar">AR</span><span><b>Alam Rimba</b><small>Editor</small></span></div><div class="feedback feedback-success"><b>✓ Tersedia</b><span>Siap meninjau</span></div></div></div><p class="pixel-meta">Identitas anggota dan status ketersediaan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-05: Pencarian dan filter</div><div class="sample-preview"><div class="combo-preview"><label class="field">Cari item<input type="search" value="dokumen"></label><nav class="demo-nav nav-chips" aria-label="Filter item"><a class="is-current" href="#kombinasi">Semua</a><a href="#tabel">Terbaru</a></nav></div></div><p class="pixel-meta">Pencarian yang dipasangkan dengan filter kategori.</p></article>
+        <article class="sample"><div class="pixel-label">desain-06: Progres dan daftar</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card summary-card"><b>4 / 5 tugas</b><span class="summary-track"><i></i></span><small>Hampir selesai</small></div><div class="demo-card list-card"><span>✓ Rencana</span><span>□ Ulasan</span></div></div></div><p class="pixel-meta">Ringkasan progres beserta item terdekat.</p></article>
+        <article class="sample"><div class="pixel-label">desain-07: Alert dan pemulihan</div><div class="sample-preview"><div class="combo-preview"><div class="feedback feedback-error"><b>× Tidak tersimpan</b><span>Koneksi terputus.</span></div><button class="pixel-btn pixel-btn--sm" type="button">Coba lagi</button></div></div><p class="pixel-meta">Kesalahan disertai tindakan pemulihan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-08: Tabel dan pager</div><div class="sample-preview"><div class="combo-preview"><table class="data-table table-02"><caption>Item terbaru</caption><thead><tr><th scope="col">Nama</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Panduan</th><td>Aktif</td></tr></tbody></table><nav class="demo-nav pagination" aria-label="Halaman daftar"><a class="is-current" href="#kombinasi">1</a><a href="#tabel">2</a></nav></div></div><p class="pixel-meta">Tabel ringkas disertai navigasi halaman.</p></article>
+        <article class="sample"><div class="pixel-label">desain-09: Panel dan badge</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card"><b>Publikasi konten</b><small>Dokumen siap dilihat</small></div><div class="feedback badge-state"><span class="badge-green">Terbit</span><span>Revisi 2</span></div></div></div><p class="pixel-meta">Informasi konten dan label status publikasi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-10: Langkah dan form</div><div class="sample-preview"><div class="combo-preview"><nav class="demo-nav step-nav" aria-label="Langkah pendaftaran"><span class="is-done">01 Data</span><span>02 Konfirmasi</span></nav><label class="field">Alamat email<input type="email" value="nama@contoh.id"></label></div></div><p class="pixel-meta">Petunjuk tahap bersama kolom formulir aktif.</p></article>
+        <article class="sample"><div class="pixel-label">desain-11: Notifikasi dan menu</div><div class="sample-preview"><div class="combo-preview"><div class="feedback notification-state"><b>Pesan masuk</b><span>3 pembaruan baru</span><span class="notification-count">3</span></div><nav class="demo-nav nav-vertical" aria-label="Menu pesan"><a class="is-current" href="#kombinasi">Kotak masuk</a><a href="#state">Arsip</a></nav></div></div><p class="pixel-meta">Notifikasi jumlah dan menu konteks pesan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-12: Kartu dan aksi</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card product-card"><span class="pixel-art" aria-hidden="true">▦</span><b>Komponen UI</b><small>12 item</small></div><button class="pixel-btn pixel-btn--sm pixel-btn--outline" type="button">Buka</button></div></div><p class="pixel-meta">Kartu katalog dengan aksi yang mudah ditemukan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-13: Header dan breadcrumb</div><div class="sample-preview"><div class="combo-preview"><nav class="demo-nav breadcrumb" aria-label="Lokasi halaman"><a href="#konten">Beranda</a><span aria-hidden="true">/</span><b>Dokumen</b></nav><div class="demo-card"><b>Rencana konten</b><small>Diperbarui hari ini</small></div></div></div><p class="pixel-meta">Orientasi lokasi diikuti konten halaman.</p></article>
+        <article class="sample"><div class="pixel-label">desain-14: Toast dan aksi</div><div class="sample-preview"><div class="combo-preview"><div class="feedback toast-state"><b>✓</b><span><strong>Berhasil</strong><small>Salinan dibuat.</small></span><button type="button" aria-label="Tutup pesan">×</button></div><button class="pixel-btn pixel-btn--sm" type="button">Lihat salinan</button></div></div><p class="pixel-meta">Konfirmasi singkat dan akses ke hasil aksi.</p></article>
+        <article class="sample"><div class="pixel-label">desain-15: Upload dan progres</div><div class="sample-preview"><div class="combo-preview"><label class="field">Pilih berkas<input type="file" aria-label="Pilih berkas"></label><div class="feedback progress-state"><label for="combo-progress">Mengunggah <b>65%</b></label><progress id="combo-progress" value="65" max="100">65%</progress></div></div></div><p class="pixel-meta">Kontrol berkas dengan indikator proses terukur.</p></article>
+        <article class="sample"><div class="pixel-label">desain-16: Komentar dan avatar</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card horizontal-card"><span class="avatar">BM</span><span><b>Bima M.</b><small>Catatan baru</small></span></div><blockquote class="demo-card quote-card">Perlu cek kontras.<small>Baru saja</small></blockquote></div></div><p class="pixel-meta">Konteks pengirim beserta isi komentar.</p></article>
+        <article class="sample"><div class="pixel-label">desain-17: Preferensi dan saklar</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card"><b>Notifikasi email</b><small>Kirim ringkasan mingguan</small></div><label class="switch-field"><input type="checkbox" checked><span aria-hidden="true"></span><b>Aktif</b></label></div></div><p class="pixel-meta">Deskripsi preferensi dipasangkan dengan saklar.</p></article>
+        <article class="sample"><div class="pixel-label">desain-18: Footer dan tautan</div><div class="sample-preview"><div class="combo-preview"><div class="demo-card"><b>Butuh bantuan?</b><small>Pusat informasi tersedia.</small></div><footer class="demo-footer footer-inline"><b>NFShark</b><nav aria-label="Tautan bantuan"><a href="#footer">Panduan</a><a href="#form">Kontak</a></nav></footer></div></div><p class="pixel-meta">Pesan bantuan dengan jalur informasi lanjutan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-19: Kosong dan tambah</div><div class="sample-preview"><div class="combo-preview"><div class="feedback empty-state"><b>Belum ada proyek</b><span>Mulai dari satu ide.</span></div><button class="pixel-btn pixel-btn--sm" type="button">Tambah proyek</button></div></div><p class="pixel-meta">Keadaan kosong dengan langkah pertama yang jelas.</p></article>
+        <article class="sample"><div class="pixel-label">desain-20: Navigasi dan profil</div><div class="sample-preview"><div class="combo-preview"><nav class="demo-nav nav-top" aria-label="Navigasi ruang kerja"><b>NF/</b><a href="#kombinasi">Karya</a><a href="#panel">Tim</a></nav><div class="demo-card horizontal-card"><span class="avatar">AR</span><span><b>Alam Rimba</b><small>Ruang kerja</small></span></div><button class="pixel-btn pixel-btn--sm" type="button">Kelola</button></div></div><p class="pixel-meta">Header, konteks pengguna, dan aksi pengelolaan.</p></article>
+        <article class="sample"><div class="pixel-label">desain-21: Profil dan aksi glass</div><div class="sample-preview glass-stage"><div class="combo-preview glass-surface glass-panel"><div class="demo-card horizontal-card"><span class="glass-bubble">AR</span><span><b>Alam Rimba</b><small>Editor</small></span></div><button class="pixel-btn glass-surface glass-button" type="button">Lihat profil</button></div></div><p class="pixel-meta">Identitas, peran, dan aksi di satu permukaan bubble.</p></article>
+        <article class="sample"><div class="pixel-label">desain-22: Tab dan panel kaca</div><div class="sample-preview glass-stage"><div class="combo-preview glass-surface glass-panel"><nav class="glass-nav" aria-label="Tab panel glass"><a aria-current="page" href="#kombinasi">Ringkas</a><a href="#panel">Detail</a></nav><b>Ruang kerja</b><small>4 anggota aktif</small></div></div><p class="pixel-meta">Navigasi kapsul dan ringkasan dengan konteks bersama.</p></article>
+        <article class="sample"><div class="pixel-label">desain-23: Form dan aksi bubble</div><div class="sample-preview glass-stage"><div class="combo-preview glass-surface glass-panel"><label class="field">Nama proyek<input type="text" value="Ruang Pixel"></label><button class="pixel-btn glass-surface glass-button" type="button" style="--glass-radius: 999px">Simpan</button></div></div><p class="pixel-meta">Input native dan aksi kapsul di permukaan glass.</p></article>
+        <article class="sample"><div class="pixel-label">desain-24: Data dan navigasi</div><div class="sample-preview glass-stage"><div class="combo-preview glass-surface glass-panel"><table class="data-table"><caption>Item terbaru</caption><thead><tr><th scope="col">Nama</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Panduan</th><td>Aktif</td></tr></tbody></table><nav class="glass-nav" aria-label="Navigasi halaman"><a aria-current="page" href="#kombinasi">1</a><a href="#tabel">2</a></nav></div></div><p class="pixel-meta">Tabel semantik dan navigasi halaman satu konteks.</p></article>
+        <article class="sample"><div class="pixel-label">desain-25: Feedback dan bantuan</div><div class="sample-preview glass-stage"><div class="combo-preview glass-surface glass-panel"><div class="feedback feedback-success"><b>✓ Tersimpan</b><span>Semua perubahan sudah dicatat.</span></div><footer class="demo-footer glass-footer"><b>Perlu bantuan?</b><a href="#form">Hubungi kami</a></footer></div></div><p class="pixel-meta">Konfirmasi state dan tautan lanjut dalam panel bubble.</p></article>
+      </div>
     </section>
   </main>
+  <footer class="site-footer"><span>NFShark / Katalog UI Pixel</span><a href="#konten">Kembali ke atas ↑</a></footer>
 </body>
 </html>

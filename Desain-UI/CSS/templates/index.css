@@ -1,4 +1,0 @@
-/* File sekunder: pemanggil seluruh template CSS. */
-@import url("./ui-elements.css");
-@import url("./animations.css");
-@import url("./transitions.css");

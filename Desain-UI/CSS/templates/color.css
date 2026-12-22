@@ -1,0 +1,266 @@
+:root {
+	color-scheme: light;
+	--green: #287342;
+	--blue: #246b83;
+	--white: #fff;
+	--ink: #19231d;
+	--muted: #4c5a50;
+	--paper: #f3f7f2;
+	--line: #b8c5ba;
+	--red: #a82624;
+	--yellow: #f2ce55;
+	--pixel-border: 2px solid var(--ink);
+	--pixel-shadow: 4px 4px 0 var(--ink);
+	/* Red */
+	--color-crimson: #DC143C; --color-scarlet: #FF2400; --color-ruby: #E0115F;
+	--color-oxblood: #4A0000; --color-burgundy: #800020; --color-cardinal: #C41E3A; --color-carmine: #960018; --color-alizarin-crimson: #E32636;
+	--color-firebrick: #B22222; --color-indian-red: #CD5C5C; --color-light-coral: #F08080; --color-salmon: #FA8072; --color-dark-salmon: #E9967A;
+	--color-light-salmon: #FFA07A; --color-tomato: #FF6347; --color-coral: #FF7F50; --color-vermilion: #E34234; --color-brick-red: #CB4154;
+	--color-cherry-red: #D2042D; --color-candy-apple-red: #FF0800; --color-rosewood: #65000B; --color-wine-red: #722F37; --color-mahogany-red: #C04000;
+	--color-raspberry-red: #E30B5C; --color-watermelon-red: #FC6C85; --color-cinnabar: #E44D2E; --color-redwood: #A45A52; --color-rust-red: #B7410E;
+	--color-pale-crimson: #E57373; --color-deep-crimson: #8C001A;
+	/* Orange */
+	--color-orange: #FFA500; --color-tangerine: #F28500;
+	--color-pumpkin: #FF7518; --color-persimmon: #EC5800; --color-burnt-orange: #CC5500; --color-carrot-orange: #ED9121; --color-apricot: #FBCEB1;
+	--color-peach: #FFE5B4; --color-mango: #FDBE02; --color-papaya-whip: #FFEFD5; --color-dark-orange: #FF8C00; --color-coral-orange: #F88379;
+	--color-copper-orange: #DA8A67; --color-safety-orange: #FF7800; --color-international-orange: #FF4F00; --color-tawny: #CD5700; --color-cinnamon: #D2691E;
+	--color-bronze-orange: #D08A3C; --color-honey-orange: #FFB347; --color-mandarin: #F37A48; --color-saffron-orange: #F4C430; --color-fire-orange: #F65E20;
+	--color-sunset-orange: #FD5E53; --color-deep-orange: #C65D00; --color-light-orange: #FFC87C; --color-golden-orange: #FFAE42; --color-ochre-orange: #CC7722;
+	--color-amber-flame: #FF7E00; --color-orange-peel: #FF9F00; --color-bisque: #FFE4C4;
+	/* Yellow */
+	--color-yellow: #FFFF00; --color-gold: #FFD700;
+	--color-lemon-chiffon: #FFFACD; --color-light-yellow: #FFFFE0; --color-khaki: #F0E68C; --color-dark-khaki: #BDB76B; --color-cornsilk: #FFF8DC;
+	--color-blonde: #FAF0BE; --color-canary-yellow: #FFEF00; --color-flax: #EEDC82; --color-maize: #FBEC5D; --color-mustard: #FFDB58;
+	--color-jonquil: #FADA5E; --color-lemon-curry: #CCA01D; --color-amber-yellow: #FFBF00; --color-honey-yellow: #F4CA16; --color-chartreuse-yellow: #DFFF00;
+	--color-cream-yellow: #FFFDD0; --color-banana-yellow: #FFE135; --color-buttercup: #F3E03B; --color-citrine: #E4D00A; --color-daffodil: #FFFF31;
+	--color-goldenrod: #DAA520; --color-dark-goldenrod: #B8860B; --color-pale-goldenrod: #EEE8AA; --color-wheat: #F5DEB3; --color-vanilla: #F3E5AB;
+	--color-primrose: #F6EABE; --color-harvest-gold: #E6B800; --color-lemon-meringue: #F6ECA9;
+	/* Green */
+	--color-green: #008000; --color-emerald: #50C878;
+	--color-forest-green: #228B22; --color-deep-forest-green: #014421; --color-lime-green: #32CD32; --color-lime: #00FF00; --color-dark-green: #006400;
+	--color-sea-green: #2E8B57; --color-medium-sea-green: #3CB371; --color-light-sea-green: #20B2AA; --color-spring-green: #00FF7F; --color-medium-spring-green: #00FA9A;
+	--color-pale-green: #98FB98; --color-light-green: #90EE90; --color-dark-sea-green: #8FBC8F; --color-olive: #808000; --color-olive-drab: #6B8E23;
+	--color-yellow-green: #9ACD32; --color-chartreuse: #7FFF00; --color-lawn-green: #7CFC00; --color-apple-green: #8DB600; --color-avocado: #568203;
+	--color-celadon: #ACE1AF; --color-mint: #3EB489; --color-mint-cream: #F5FFFA; --color-jade: #00A86B; --color-malachite: #0BDA51;
+	--color-shamrock: #009E60; --color-fern-green: #4F7942; --color-moss-green: #8A9A5B;
+	/* Blue */
+	--color-blue: #0000FF; --color-electric-blue: #7DF9FF;
+	--color-dark-blue: #00008B; --color-medium-blue: #0000CD; --color-royal-blue: #4169E1; --color-steel-blue: #4682B4; --color-light-steel-blue: #B0C4DE;
+	--color-powder-blue: #B0E0E6; --color-sky-blue: #87CEEB; --color-light-sky-blue: #87CEFA; --color-deep-sky-blue: #00BFFF; --color-dodger-blue: #1E90FF;
+	--color-cornflower-blue: #6495ED; --color-slate-blue: #6A5ACD; --color-dark-slate-blue: #483D8B; --color-medium-slate-blue: #7B68EE; --color-midnight-blue: #191970;
+	--color-navy: #000080; --color-cadet-blue: #5F9EA0; --color-prussian-blue: #003153; --color-cobalt-blue: #0047AB; --color-cerulean: #007BA7;
+	--color-sapphire: #0F52BA; --color-azure: #007FFF; --color-berlin-blue: #003399; --color-egyptian-blue: #1034A6; --color-ultramarine: #120A8F;
+	--color-lapis-blue: #26619C; --color-ice-blue: #D6F1F5; --color-blue-bell: #A2A2D0;
+	/* Aqua/Cyan */
+	--color-aqua: #00FFFF; --color-turquoise: #40E0D0; --color-tiffany-blue: #0ABAB5;
+	--color-light-cyan: #E0FFFF; --color-aquamarine: #7FFFD4; --color-medium-aquamarine: #66CDAA; --color-dark-turquoise: #00CED1; --color-pale-turquoise: #AFEEEE;
+	--color-medium-turquoise: #48D1CC; --color-light-blue-cyan: #BFEFFF; --color-celeste: #B2FFFF; --color-robin-egg-blue: #96DED1; --color-peacock-blue: #005F69;
+	--color-marine-blue: #006C67; --color-veridian: #40826D; --color-viridian-green: #009698; --color-opal: #A8C3BC; --color-moonstone: #3AA8C1;
+	--color-cerulean-frost: #6D9BC3; --color-blue-green: #0D98BA; --color-teal-blue: #367588; --color-pine-green: #01796F; --color-keppel: #3AB09E;
+	--color-caribbean-green: #00CC99; --color-persian-green: #00A693; --color-aero-blue: #C0E8D5; --color-seafoam: #93E9BE; --color-mint-turquoise: #7BC8A4;
+	--color-pool-blue: #67C8D5; --color-glacier-blue: #78B1BF;
+	/* Purple/Violet */
+	--color-purple: #800080; --color-lavender: #E6E6FA;
+	--color-indigo: #4B0082; --color-blue-violet: #8A2BE2; --color-dark-violet: #9400D3; --color-medium-purple: #9370DB; --color-thistle: #D8BFD8;
+	--color-plum: #DDA0DD; --color-orchid: #DA70D6; --color-dark-orchid: #9932CC; --color-medium-orchid: #BA55D3; --color-rebecca-purple: #663399;
+	--color-amethyst: #9966CC; --color-mauve: #E0B0FF; --color-wisteria: #C9A0DC; --color-heliotrope: #DF73FF; --color-periwinkle: #CCCCFF;
+	--color-lilac: #C8A2C8; --color-violet: #8F00FF; --color-pansy-purple: #78184A; --color-eggplant: #614051; --color-mulberry: #C54B8C;
+	--color-boysenberry: #873260; --color-grape: #6F2DA8; --color-iris: #5A4FCF; --color-royal-purple: #7851A9; --color-lavender-blush: #FFF0F5;
+	--color-misty-lavender: #E6E6F2; --color-blue-magenta: #8B00FF; --color-pale-violet: #DBB2D1;
+	/* Pink */
+	--color-pink: #FFC0CB; --color-hot-pink: #FF69B4;
+	--color-deep-pink: #FF1493; --color-medium-violet-red: #C71585; --color-pale-violet-red: #DB7093; --color-fuchsia: #FF00FF; --color-raspberry-magenta: #B3446C;
+	--color-mauve-pink: #E0B0C8; --color-blush: #DE5D83; --color-bubblegum-pink: #FFC1CC; --color-carnation-pink: #FFA6C9; --color-cerise: #DE3163;
+	--color-flamingo-pink: #FC8EAC; --color-pearl-pink: #F8D7DA; --color-punch-pink: #EC5578; --color-watermelon-pink: #FE7F9C; --color-rose-pink: #FF66CC;
+	--color-shocking-pink: #FC0FC0; --color-persian-pink: #F77FBE; --color-pastel-pink: #FFD1DC; --color-ballet-slipper: #F3D9DF; --color-dusty-rose: #DCAE96;
+	--color-rose-quartz: #F7CAC9; --color-pink-lavender: #D8B2D1; --color-sakura-pink: #FFB7C5; --color-peach-pink: #FFDBE5; --color-rosewater: #F6E0E2;
+	--color-cameo-pink: #EFBBCC; --color-pale-dogwood: #EDCDC2; --color-raspberry-pink: #E25098;
+	/* Brown */
+	--color-brown: #964B00; --color-chocolate: #7B3F00;
+	--color-sienna: #A0522D; --color-saddle-brown: #8B4513; --color-sandy-brown: #F4A460; --color-peru: #CD853F; --color-tan: #D2B48C;
+	--color-burlywood: #DEB887; --color-rosy-brown: #BC8F8F; --color-wood-brown: #C19A6B; --color-coffee: #6F4E37; --color-umber: #635147;
+	--color-raw-umber: #826644; --color-bistre: #3D2B1F; --color-sepia: #704214; --color-walnut: #773F1A; --color-chestnut: #954535;
+	--color-caramel: #C68E17; --color-toffee: #755139; --color-maple-brown: #A65E2E; --color-cocoa: #875F42; --color-cafe-noir: #4B3621;
+	--color-ochre: #C08035; --color-fawn: #E5AA70; --color-copper: #B87333; --color-bronze: #CD7F32; --color-burnt-sienna: #E97451;
+	--color-hazelnut: #A0785A; --color-cinnamon-brown: #795548; --color-clay-brown: #B66A50;
+	/* White */
+	--color-white: #FFFFFF;
+	--color-snow: #FFFAFA; --color-ghost-white: #F8F8FF; --color-smoke-white: #F6F6F4; --color-floral-white: #FFFAF0; --color-ivory: #FFFFF0;
+	--color-seashell: #FFF5EE; --color-linen: #FAF0E6; --color-old-lace: #FDF5E6; --color-alice-blue: #F0F8FF; --color-antique-white: #FAEBD7;
+	--color-eggshell: #F0EAD6; --color-pearl-white: #F5F2ED; --color-porcelain: #FFFDF8; --color-alabaster: #F2F0E6; --color-chalk-white: #FFFEF7;
+	--color-cotton-white: #FBFBF9; --color-milk-white: #FFFDF5; --color-cloud-white: #F8F9F7; --color-opaline-white: #F0F5F3; --color-bone-white: #E3DAC9;
+	--color-paper-white: #FCFCF7; --color-magnolia-white: #F8F4FF; --color-cream-white: #FAF7E5; --color-porcelain-white: #F7F8F4; --color-sugar-white: #FFFEFC;
+	--color-moon-white: #F4F1EA; --color-white-lilac: #F8F7FC; --color-pale-shell: #F6EEE8; --color-white-smoke: #F5F5F5;
+	/* Gray */
+	--color-gray: #808080;
+	--color-dim-gray: #696969; --color-slate-gray: #708090; --color-light-slate-gray: #778899; --color-dark-slate-gray: #2F4F4F; --color-silver: #C0C0C0;
+	--color-gainsboro: #DCDCDC; --color-light-gray: #D3D3D3; --color-dark-gray: #A9A9A9; --color-charcoal: #36454F; --color-graphite: #383838;
+	--color-ash-gray: #B2BEB5; --color-pewter: #899499; --color-platinum: #E5E4E2; --color-gunmetal: #2A3439; --color-smoke-gray: #738276;
+	--color-stone-gray: #928E85; --color-dove-gray: #6D6C6C; --color-fog-gray: #CBCBCB; --color-cloud-gray: #BFC1C2; --color-cool-gray: #8C92AC;
+	--color-warm-gray: #A89F91; --color-iron-gray: #4D4D4D; --color-pearl-gray: #D9D9D6; --color-cement-gray: #858A85; --color-blue-gray: #6699CC;
+	--color-silver-gray: #C4C4C4; --color-flint-gray: #646F73; --color-pigeon-gray: #A9B2B1; --color-french-gray: #BDBDC6;
+	/* Black */
+	--color-black: #000000;
+	--color-jet-black: #343434; --color-onyx: #353839; --color-raven-black: #1C1C1C; --color-licorice: #1A1110; --color-ebony: #555D50;
+	--color-charcoal-black: #232323; --color-midnight-black: #191919; --color-ink-black: #1B1B1B; --color-pitch-black: #0A0A0A; --color-coal-black: #2B2B2B;
+	--color-black-bean: #3D0C02; --color-black-olive: #3B3C36; --color-raisin-black: #242124; --color-sable-black: #060606; --color-oil-black: #0C0C0C;
+	--color-crow-black: #181818; --color-shadow-black: #101010; --color-carbon-black: #111111; --color-obsidian-black: #0B0B0B; --color-night-black: #121212;
+	--color-velvet-black: #202020; --color-lamp-black: #2E2E2E; --color-black-cherry: #1B1B24; --color-black-raspberry: #2E1A24; --color-black-plum: #2C1B2E;
+	--color-black-sapphire: #172035; --color-black-forest: #0B3D2E; --color-black-pearl: #1C1C22; --color-black-steel: #26282A;
+	/* Pastel */
+	--color-tone-31: #F2CE55; --color-tone-32: #F6C453; --color-tone-33: #F4A261; --color-tone-34: #E9C46A; --color-tone-35: #A8DADC;
+	--color-tone-36: #90CAF9; --color-tone-37: #B8E0D2; --color-tone-38: #C7D9F0; --color-tone-39: #F5B7B1; --color-tone-40: #F1F3F4;
+	--color-powder-rose: #FADADD; --color-misty-blue: #DDEBF0; --color-powder-lilac: #DDD0E8; --color-pastel-mint: #C1E1C1; --color-pastel-peach: #FFDAB9;
+	--color-pastel-lemon: #FAF0A5; --color-pastel-coral: #FAD6A5; --color-pastel-aqua: #BCECE0; --color-pastel-lavender: #DCD0FF; --color-pastel-rose: #F7CACA;
+	--color-pastel-sage: #C9D8B6; --color-pastel-sky: #C6E2FF; --color-pastel-butter: #FFF1A8; --color-pastel-apricot: #FDD5B1; --color-pastel-periwinkle: #C3CDE6;
+	--color-pastel-cyan: #B2EBF2; --color-pastel-lilac: #E1C6E8; --color-pastel-seafoam: #B7E4C7; --color-pastel-mauve: #E3B7C8; --color-pastel-cream: #FFF1D0;
+	/* Neon */
+	--color-tone-01: #176B3A; --color-tone-02: #20854A; --color-tone-03: #0F766E; --color-tone-04: #087E8B; --color-tone-05: #117D9D;
+	--color-tone-06: #1769AA; --color-tone-07: #2457A6; --color-tone-08: #34499B; --color-tone-09: #5146A8; --color-tone-10: #7042A0;
+	--color-neon-lime: #BFFF00; --color-neon-pink: #FE019A; --color-neon-orange: #FF5F1F; --color-neon-yellow: #FFF700; --color-neon-cyan: #00FEFC;
+	--color-neon-green: #39FF14; --color-neon-blue: #1F51FF; --color-neon-purple: #BC13FE; --color-neon-red: #FF073A; --color-neon-magenta: #FF00CC;
+	--color-neon-aqua: #00F5FF; --color-neon-coral: #FF4040; --color-neon-violet: #7F00FF; --color-neon-tangerine: #FF9966; --color-neon-emerald: #00FF66;
+	--color-neon-rose: #FF007F; --color-neon-electric-green: #00FF4F; --color-neon-cerise: #FF00AF; --color-neon-cobalt: #0047FF; --color-neon-turquoise: #00F5D4;
+	/* Metallic */
+	--color-tone-11: #873E86; --color-tone-12: #A23D72; --color-tone-13: #B13B54; --color-tone-14: #B93832; --color-tone-15: #C24A1D;
+	--color-tone-16: #A95C16; --color-tone-17: #816315; --color-tone-18: #536B27; --color-tone-19: #3F6B56; --color-tone-20: #365F6B;
+	--color-brass: #B5A642; --color-old-gold: #CFB53B; --color-rose-gold: #B76E79; --color-white-gold: #E6D7B8; --color-silver-metal: #BCC6CC;
+	--color-titanium: #878681; --color-steel-metal: #71797E; --color-stainless-steel: #C5C6C7; --color-chrome: #DBE2E9; --color-aluminum: #D6D6D6;
+	--color-copper-metal: #AD6F3B; --color-bronze-metal: #A97142; --color-platinum-metal: #D5D0C3; --color-palladium: #C9C0BB; --color-pewter-metal: #8E9294;
+	--color-gunmetal-gray: #303C42; --color-tin: #D0D0D0; --color-zinc: #7A7A7A; --color-iridium: #3D3C3A; --color-brushed-metal: #A7A9AC;
+	/* Earth tone */
+	--color-tone-21: #433E72; --color-tone-22: #5B4B38; --color-tone-23: #35414B; --color-tone-24: #252F38; --color-tone-25: #6D2735;
+	--color-tone-26: #7F354E; --color-tone-27: #8A4B18; --color-tone-28: #6F5514; --color-tone-29: #425B16; --color-tone-30: #13584E;
+	--color-adobe: #BD6C48; --color-sandstone: #C2B280; --color-mesa: #A66B4F; --color-dry-grass: #A99F5C; --color-pine-bark: #5C4B3B;
+	--color-clay-pot: #C47A57; --color-canyon: #A4513D; --color-camel: #C2A878; --color-dune: #E2C9A6; --color-peat: #6E5B45;
+	--color-olive-earth: #6B705C; --color-desert-rose: #C88A81; --color-charred-wood: #4E443C; --color-tumbleweed: #DEAA88; --color-dirt: #9B7653;
+	--color-clay: #B66E41; --color-taupe: #483C32; --color-brown-sugar: #96744D; --color-sienna-earth: #A84932; --color-fieldstone: #8A817C;
+	/* Modern/Special */
+	--color-lagoon-blue: #007C91; --color-digital-teal: #008F8C; --color-arctic-cyan: #66D9E8; --color-marine-turquoise: #2EC4B6; --color-ceramic-blue: #5B9BD5;
+	--color-horizon-blue: #517FA4; --color-orbit-indigo: #3F51B5; --color-circuit-violet: #6C3483; --color-nebula-pink: #D45087; --color-signal-red: #E63946;
+	--color-solar-yellow: #F4D35E; --color-volt-lime: #A3E635; --color-laser-green: #00B86B; --color-oxide-copper: #B85C38; --color-soft-carbon: #263238;
+	--color-urban-slate: #546E7A; --color-cloud-lilac: #A99CC8; --color-frosted-mint: #B9E4D0; --color-digital-rose: #C44569; --color-ceramic-cream: #EADBC8;
+	--tone-01: var(--color-tone-01);
+	--tone-02: var(--color-tone-02);
+	--tone-03: var(--color-tone-03);
+	--tone-04: var(--color-tone-04);
+	--tone-05: var(--color-tone-05);
+	--tone-06: var(--color-tone-06);
+	--tone-07: var(--color-tone-07);
+	--tone-08: var(--color-tone-08);
+	--tone-09: var(--color-tone-09);
+	--tone-10: var(--color-tone-10);
+	--tone-11: var(--color-tone-11);
+	--tone-12: var(--color-tone-12);
+	--tone-13: var(--color-tone-13);
+	--tone-14: var(--color-tone-14);
+	--tone-15: var(--color-tone-15);
+	--tone-16: var(--color-tone-16);
+	--tone-17: var(--color-tone-17);
+	--tone-18: var(--color-tone-18);
+	--tone-19: var(--color-tone-19);
+	--tone-20: var(--color-tone-20);
+	--tone-21: var(--color-tone-21);
+	--tone-22: var(--color-tone-22);
+	--tone-23: var(--color-tone-23);
+	--tone-24: var(--color-tone-24);
+	--tone-25: var(--color-tone-25);
+	--tone-26: var(--color-tone-26);
+	--tone-27: var(--color-tone-27);
+	--tone-28: var(--color-tone-28);
+	--tone-29: var(--color-tone-29);
+	--tone-30: var(--color-tone-30);
+	--tone-31: var(--color-tone-31);
+	--tone-32: var(--color-tone-32);
+	--tone-33: var(--color-tone-33);
+	--tone-34: var(--color-tone-34);
+	--tone-35: var(--color-tone-35);
+	--tone-36: var(--color-tone-36);
+	--tone-37: var(--color-tone-37);
+	--tone-38: var(--color-tone-38);
+	--tone-39: var(--color-tone-39);
+	--tone-40: var(--color-tone-40);
+	--tone-foreground-dark: #19231d;
+	--tone-foreground-light: #fff;
+	--tone-foreground-01: var(--tone-foreground-light);
+	--tone-foreground-02: var(--tone-foreground-light);
+	--tone-foreground-03: var(--tone-foreground-light);
+	--tone-foreground-04: var(--tone-foreground-light);
+	--tone-foreground-05: var(--tone-foreground-light);
+	--tone-foreground-06: var(--tone-foreground-light);
+	--tone-foreground-07: var(--tone-foreground-light);
+	--tone-foreground-08: var(--tone-foreground-light);
+	--tone-foreground-09: var(--tone-foreground-light);
+	--tone-foreground-10: var(--tone-foreground-light);
+	--tone-foreground-11: var(--tone-foreground-light);
+	--tone-foreground-12: var(--tone-foreground-light);
+	--tone-foreground-13: var(--tone-foreground-light);
+	--tone-foreground-14: var(--tone-foreground-light);
+	--tone-foreground-15: var(--tone-foreground-light);
+	--tone-foreground-16: var(--tone-foreground-light);
+	--tone-foreground-17: var(--tone-foreground-light);
+	--tone-foreground-18: var(--tone-foreground-light);
+	--tone-foreground-19: var(--tone-foreground-light);
+	--tone-foreground-20: var(--tone-foreground-light);
+	--tone-foreground-21: var(--tone-foreground-light);
+	--tone-foreground-22: var(--tone-foreground-light);
+	--tone-foreground-23: var(--tone-foreground-light);
+	--tone-foreground-24: var(--tone-foreground-light);
+	--tone-foreground-25: var(--tone-foreground-light);
+	--tone-foreground-26: var(--tone-foreground-light);
+	--tone-foreground-27: var(--tone-foreground-light);
+	--tone-foreground-28: var(--tone-foreground-light);
+	--tone-foreground-29: var(--tone-foreground-light);
+	--tone-foreground-30: var(--tone-foreground-light);
+	--tone-foreground-31: var(--tone-foreground-dark);
+	--tone-foreground-32: var(--tone-foreground-dark);
+	--tone-foreground-33: var(--tone-foreground-dark);
+	--tone-foreground-34: var(--tone-foreground-dark);
+	--tone-foreground-35: var(--tone-foreground-dark);
+	--tone-foreground-36: var(--tone-foreground-dark);
+	--tone-foreground-37: var(--tone-foreground-dark);
+	--tone-foreground-38: var(--tone-foreground-dark);
+	--tone-foreground-39: var(--tone-foreground-dark);
+	--tone-foreground-40: var(--tone-foreground-dark);
+}
+
+.pixel-btn.pixel-btn--tone-01 { --button-bg: var(--tone-01); --button-text: var(--tone-foreground-01); --button-border: var(--tone-01); }
+.pixel-btn.pixel-btn--tone-02 { --button-bg: var(--tone-02); --button-text: var(--tone-foreground-02); --button-border: var(--tone-02); }
+.pixel-btn.pixel-btn--tone-03 { --button-bg: var(--tone-03); --button-text: var(--tone-foreground-03); --button-border: var(--tone-03); }
+.pixel-btn.pixel-btn--tone-04 { --button-bg: var(--tone-04); --button-text: var(--tone-foreground-04); --button-border: var(--tone-04); }
+.pixel-btn.pixel-btn--tone-05 { --button-bg: var(--tone-05); --button-text: var(--tone-foreground-05); --button-border: var(--tone-05); }
+.pixel-btn.pixel-btn--tone-06 { --button-bg: var(--tone-06); --button-text: var(--tone-foreground-06); --button-border: var(--tone-06); }
+.pixel-btn.pixel-btn--tone-07 { --button-bg: var(--tone-07); --button-text: var(--tone-foreground-07); --button-border: var(--tone-07); }
+.pixel-btn.pixel-btn--tone-08 { --button-bg: var(--tone-08); --button-text: var(--tone-foreground-08); --button-border: var(--tone-08); }
+.pixel-btn.pixel-btn--tone-09 { --button-bg: var(--tone-09); --button-text: var(--tone-foreground-09); --button-border: var(--tone-09); }
+.pixel-btn.pixel-btn--tone-10 { --button-bg: var(--tone-10); --button-text: var(--tone-foreground-10); --button-border: var(--tone-10); }
+.pixel-btn.pixel-btn--tone-11 { --button-bg: var(--tone-11); --button-text: var(--tone-foreground-11); --button-border: var(--tone-11); }
+.pixel-btn.pixel-btn--tone-12 { --button-bg: var(--tone-12); --button-text: var(--tone-foreground-12); --button-border: var(--tone-12); }
+.pixel-btn.pixel-btn--tone-13 { --button-bg: var(--tone-13); --button-text: var(--tone-foreground-13); --button-border: var(--tone-13); }
+.pixel-btn.pixel-btn--tone-14 { --button-bg: var(--tone-14); --button-text: var(--tone-foreground-14); --button-border: var(--tone-14); }
+.pixel-btn.pixel-btn--tone-15 { --button-bg: var(--tone-15); --button-text: var(--tone-foreground-15); --button-border: var(--tone-15); }
+.pixel-btn.pixel-btn--tone-16 { --button-bg: var(--tone-16); --button-text: var(--tone-foreground-16); --button-border: var(--tone-16); }
+.pixel-btn.pixel-btn--tone-17 { --button-bg: var(--tone-17); --button-text: var(--tone-foreground-17); --button-border: var(--tone-17); }
+.pixel-btn.pixel-btn--tone-18 { --button-bg: var(--tone-18); --button-text: var(--tone-foreground-18); --button-border: var(--tone-18); }
+.pixel-btn.pixel-btn--tone-19 { --button-bg: var(--tone-19); --button-text: var(--tone-foreground-19); --button-border: var(--tone-19); }
+.pixel-btn.pixel-btn--tone-20 { --button-bg: var(--tone-20); --button-text: var(--tone-foreground-20); --button-border: var(--tone-20); }
+.pixel-btn.pixel-btn--tone-21 { --button-bg: var(--tone-21); --button-text: var(--tone-foreground-21); --button-border: var(--tone-21); }
+.pixel-btn.pixel-btn--tone-22 { --button-bg: var(--tone-22); --button-text: var(--tone-foreground-22); --button-border: var(--tone-22); }
+.pixel-btn.pixel-btn--tone-23 { --button-bg: var(--tone-23); --button-text: var(--tone-foreground-23); --button-border: var(--tone-23); }
+.pixel-btn.pixel-btn--tone-24 { --button-bg: var(--tone-24); --button-text: var(--tone-foreground-24); --button-border: var(--tone-24); }
+.pixel-btn.pixel-btn--tone-25 { --button-bg: var(--tone-25); --button-text: var(--tone-foreground-25); --button-border: var(--tone-25); }
+.pixel-btn.pixel-btn--tone-26 { --button-bg: var(--tone-26); --button-text: var(--tone-foreground-26); --button-border: var(--tone-26); }
+.pixel-btn.pixel-btn--tone-27 { --button-bg: var(--tone-27); --button-text: var(--tone-foreground-27); --button-border: var(--tone-27); }
+.pixel-btn.pixel-btn--tone-28 { --button-bg: var(--tone-28); --button-text: var(--tone-foreground-28); --button-border: var(--tone-28); }
+.pixel-btn.pixel-btn--tone-29 { --button-bg: var(--tone-29); --button-text: var(--tone-foreground-29); --button-border: var(--tone-29); }
+.pixel-btn.pixel-btn--tone-30 { --button-bg: var(--tone-30); --button-text: var(--tone-foreground-30); --button-border: var(--tone-30); }
+.pixel-btn.pixel-btn--tone-31 { --button-bg: var(--tone-31); --button-text: var(--tone-foreground-31); --button-border: var(--tone-31); }
+.pixel-btn.pixel-btn--tone-32 { --button-bg: var(--tone-32); --button-text: var(--tone-foreground-32); --button-border: var(--tone-32); }
+.pixel-btn.pixel-btn--tone-33 { --button-bg: var(--tone-33); --button-text: var(--tone-foreground-33); --button-border: var(--tone-33); }
+.pixel-btn.pixel-btn--tone-34 { --button-bg: var(--tone-34); --button-text: var(--tone-foreground-34); --button-border: var(--tone-34); }
+.pixel-btn.pixel-btn--tone-35 { --button-bg: var(--tone-35); --button-text: var(--tone-foreground-35); --button-border: var(--tone-35); }
+.pixel-btn.pixel-btn--tone-36 { --button-bg: var(--tone-36); --button-text: var(--tone-foreground-36); --button-border: var(--tone-36); }
+.pixel-btn.pixel-btn--tone-37 { --button-bg: var(--tone-37); --button-text: var(--tone-foreground-37); --button-border: var(--tone-37); }
+.pixel-btn.pixel-btn--tone-38 { --button-bg: var(--tone-38); --button-text: var(--tone-foreground-38); --button-border: var(--tone-38); }
+.pixel-btn.pixel-btn--tone-39 { --button-bg: var(--tone-39); --button-text: var(--tone-foreground-39); --button-border: var(--tone-39); }
+.pixel-btn.pixel-btn--tone-40 { --button-bg: var(--tone-40); --button-text: var(--tone-foreground-40); --button-border: var(--tone-40); }
