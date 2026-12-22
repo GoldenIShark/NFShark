@@ -49,5 +49,6 @@
     update();
   }));
   months.addEventListener("input", update);
+  months.addEventListener("change", update);
   update();
 })();

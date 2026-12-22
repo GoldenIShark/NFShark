@@ -478,3 +478,9 @@ body {
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
 }
+
+/* Hilangkan sorotan biru bawaan browser saat elemen disentuh. */
+:where(a, button, input, textarea, select, summary, label, [role="button"], [role="link"]) {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+}

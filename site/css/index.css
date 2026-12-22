@@ -61,3 +61,9 @@ main{width:100%;max-width:none;margin:0;padding:0 0 3rem}section{margin:0;scroll
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 @media(max-width:760px){.home-hero-grid{grid-template-columns:1fr}.home-pixel-art{width:150px;justify-self:start}.explore-nav,.term-grid,.package-grid,.subscription-grid,.footer-grid,.subscription-calculator{grid-template-columns:1fr}.package-subscription-note{align-items:stretch;flex-direction:column}.package-subscription-note .button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Hilangkan sorotan biru bawaan browser saat elemen disentuh. */
+:where(a, button, input, textarea, select, summary, label, [role="button"], [role="link"]) {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+}
