@@ -60,7 +60,8 @@ test("halaman langganan memilih paket dan menghitung total biaya", async ({ page
   await expect(page.locator("#selected-plan-name")).toHaveText("Populer");
   await page.locator("#subscription-months").fill("3");
   await expect(page.locator("#subscription-total")).toHaveText("Rp 45.000");
-  await expect(page.locator("#subscription-order")).toHaveAttribute("href", /Paket%20Populer/);
+  const orderUrl = new URL(await page.locator("#subscription-order").getAttribute("href"));
+  expect(orderUrl.searchParams.get("text")).toContain("paket Populer");
   await page.locator('[data-plan-choice="custom"]').click();
   await expect(page.locator("#subscription-total")).toHaveText("Sesuai kesepakatan");
   await expect(page.locator("#subscription-explanation")).toContainText("Tarif Custom");
