@@ -21,7 +21,7 @@
 1. Menampilkan identitas/logo NFShark.
 2. Identitas hanya berfungsi sebagai penanda merek, bukan tombol.
 3. Tidak menggunakan nama tambahan “Studio”.
-4. tidak menggunakan navbar.
+4. navbar Dengan sistem lokasi saat ini seperti rencana desain faq dan feedback.
 
 ### B. Pembuka
 
