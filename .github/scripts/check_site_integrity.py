@@ -17,7 +17,7 @@ REQUIRED_FILES = (
     "paket/index.html", "paket/css/index.css", "paket/js/index.js",
     "langganan/index.html", "langganan/css/index.css", "langganan/js/index.js",
     "syarat-dan-ketentuan/index.html", "syarat-dan-ketentuan/css/index.css",
-    "syarat-dan-ketentuan/js/index.js", "syarat-dan-ketentuan/persetujuan.md",
+    "syarat-dan-ketentuan/js/index.js", "syarat-dan-ketentuan/keterangan S&K/persetujuan.md",
     "informasi-terbaru/index.html", "informasi-terbaru/css/index.css",
     "informasi-terbaru/js/index.js", "informasi-terbaru/data/posts.json",
     "informasi-terbaru/assets/.gitkeep",

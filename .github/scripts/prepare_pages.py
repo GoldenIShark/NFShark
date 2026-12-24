@@ -22,7 +22,7 @@ def main() -> None:
         shutil.rmtree(OUTPUT)
     shutil.copytree(SOURCE, OUTPUT)
 
-    agreement_markdown = (SOURCE / "syarat-dan-ketentuan" / "persetujuan.md").read_text(encoding="utf-8")
+    agreement_markdown = (SOURCE / "syarat-dan-ketentuan" / "keterangan S&K" / "persetujuan.md").read_text(encoding="utf-8")
     agreement_template = (SOURCE / "syarat-dan-ketentuan" / "index.html").read_text(encoding="utf-8")
     marker = "<!-- AGREEMENT_CONTENT -->"
     if agreement_template.count(marker) != 1:
@@ -30,12 +30,14 @@ def main() -> None:
 
     agreement_html = agreement_template.replace(marker, render_markdown(agreement_markdown))
     legal_dir = OUTPUT / "syarat-dan-ketentuan"
+    (legal_dir / "index.html").write_text(agreement_html, encoding="utf-8")
     (legal_dir / "persetujuan.html").write_text(agreement_html, encoding="utf-8")
     (OUTPUT / "persetujuan.html").write_text(agreement_html, encoding="utf-8")
     (OUTPUT / "persetujuan.md").write_text(agreement_markdown, encoding="utf-8")
 
     for rendered in (
         OUTPUT / "persetujuan.html",
+        legal_dir / "index.html",
         legal_dir / "persetujuan.html",
     ):
         verify_rendered_content(agreement_markdown, rendered.read_text(encoding="utf-8"))

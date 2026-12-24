@@ -59,7 +59,7 @@ jobs:
             site/index.html site/403.html site/404.html site/500.html site/error.html site/CNAME
             site/brief/index.html site/faq/index.html site/feedback/index.html
             site/paket/index.html site/langganan/index.html
-            site/syarat-dan-ketentuan/index.html site/syarat-dan-ketentuan/persetujuan.md
+            site/syarat-dan-ketentuan/index.html "site/syarat-dan-ketentuan/keterangan S&K/persetujuan.md"
             site/syarat-dan-ketentuan/css/index.css site/syarat-dan-ketentuan/js/index.js
             site/informasi-terbaru/index.html site/informasi-terbaru/css/index.css
             site/informasi-terbaru/js/index.js site/informasi-terbaru/data/posts.json
@@ -101,6 +101,7 @@ jobs:
             [[ -d ".pages-build/$path" ]] || { echo "::error::Paket publik kehilangan direktori $path"; exit 1; }
           done
           grep -Fq '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>' .pages-build/persetujuan.html
+          grep -Fq '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>' .pages-build/syarat-dan-ketentuan/index.html
           grep -Fq 'https://nfshark.web.id/syarat-dan-ketentuan/' .pages-build/llms.txt
           grep -Fq 'https://nfshark.web.id/informasi-terbaru/' .pages-build/sitemap.txt
       - uses: actions/upload-pages-artifact@v5

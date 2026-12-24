@@ -7,7 +7,9 @@ test("beranda mengikuti rancangan dan menyediakan tiga tautan Jelajah", async ({
   await expect(page.locator("main h1")).toHaveText("Butuh website yang sesuai dengan kebutuhan Anda?");
   await expect(page.locator("header .brand")).toHaveText("NFShark");
   await expect(page.locator("header nav")).toHaveCount(1);
-  await expect(page.locator("header nav")).toHaveText("Beranda");
+  await expect(page.locator(".home-breadcrumb")).toHaveText("Beranda");
+  await expect(page.locator(".brand-logo")).toHaveAttribute("src", "/assets/Logo/Logo.webp");
+  await expect(page.locator(".brand-logo")).toBeVisible();
   const links = page.locator(".explore-nav a");
   await expect(links).toHaveCount(3);
   await expect(links.nth(0)).toContainText("FAQ");
@@ -94,7 +96,7 @@ test("halaman utama dan layanan tersedia tanpa error JavaScript atau aset lokal"
       failedResources.push({ status: response.status(), url: response.url() });
     }
   });
-  for (const route of ["/", "/paket/", "/langganan/", "/brief/", "/faq/", "/feedback/", "/informasi-terbaru/", "/syarat-dan-ketentuan/persetujuan.html", "/persetujuan.html", "/403.html", "/404.html", "/500.html", "/error.html"]) {
+  for (const route of ["/", "/paket/", "/langganan/", "/brief/", "/faq/", "/feedback/", "/informasi-terbaru/", "/syarat-dan-ketentuan/", "/syarat-dan-ketentuan/persetujuan.html", "/persetujuan.html", "/403.html", "/404.html", "/500.html", "/error.html"]) {
     const response = await page.goto(route, { waitUntil: "load" });
     expect(response && response.status(), "Halaman " + route + " harus tersedia").toBe(200);
   }
@@ -168,13 +170,25 @@ test("Informasi Terbaru mengurutkan, mencari, membuka detail, dan membagi 13 ite
   await expect(page.locator("#information-dialog-body")).toHaveText("Detail lengkap 4");
 });
 
-test("S&K menampilkan 32 tautan daftar isi pada kedua alamat dokumen", async ({ page }) => {
-  for (const route of ["/syarat-dan-ketentuan/persetujuan.html", "/persetujuan.html"]) {
+test("S&K menampilkan 32 tautan daftar isi pada seluruh alamat dokumen", async ({ page }) => {
+  for (const route of ["/syarat-dan-ketentuan/", "/syarat-dan-ketentuan/persetujuan.html", "/persetujuan.html"]) {
     await page.goto(route);
     await expect(page.locator("#agreement-document h1")).toHaveText("SYARAT DAN KETENTUAN LAYANAN NFShark");
     await page.locator("#agreement-toc summary").click();
     await expect(page.locator("#agreement-toc-list a")).toHaveCount(32);
     await expect(page.locator(".revision-history-list li")).toHaveCount(3);
+  }
+});
+
+test("breadcrumb terbaca jelas pada semua halaman yang menggunakannya", async ({ page }) => {
+  for (const route of ["/faq/", "/feedback/", "/informasi-terbaru/", "/syarat-dan-ketentuan/"]) {
+    await page.goto(route);
+    const breadcrumb = page.locator(".breadcrumb");
+    await expect(breadcrumb).toBeVisible();
+    const linkColor = await breadcrumb.locator("a").evaluate(element => getComputedStyle(element).color);
+    const currentColor = await breadcrumb.locator('[aria-current="page"]').evaluate(element => getComputedStyle(element).color);
+    expect(linkColor).toBe("rgb(255, 255, 255)");
+    expect(currentColor).toBe("rgb(242, 206, 85)");
   }
 });
 
