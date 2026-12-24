@@ -14,26 +14,22 @@
 1. Identitas atau navigasi halaman mengikuti pola halaman NFShark.
 2. Tombol kembali dengan teks **Kembali**.
 3. Tujuan tombol mengikuti pola navigasi halaman website.
+4. navigasi Breadcrumb mengikuti halaman yang di buka sebelumnya misalnya dari rumah/feedback atau FAQ/feedback.
 
 ### B. Judul dan pengantar
 1. Judul utama: **Masukan dan Laporan**.
-2. Penjelasan singkat tentang jenis masukan atau masalah yang dapat dikirimkan.
-3. Teks pengantar final: **[Diisi pengguna]**.
+2. Penjelasan singkat tentang jenis masukan atau masalah yang dapat dikirimkan bisa pertanyaan dari faq maupun saran atau laporan bug.
+3. Teks pengantar final: tanpa text pengantar.
 
 ### C. Pilihan jenis masukan
-1. Jenis masukan atau laporan: **[Diisi pengguna]**.
-2. Pilihan kategori dan keterangannya: **[Diisi pengguna]**.
+1. Jenis masukan atau laporan: buat menjadi tiga pertanyaan, saran dan laporan, gunakan desain-07 radio dengan posisi horisontal atau mendatar pilihan.
+2. Pilihan kategori dan keterangannya: tergantung jenis masukan atau ambil referensi dari feedback branch main.
 3. Tentukan apakah formulir menggunakan satu kategori wajib atau pilihan kategori opsional.
 
-### D. Formulir Feedback
-Tentukan setiap field berikut sebelum implementasi:
-1. Nama field: **[Diisi pengguna]**.
-2. Label dan petunjuk pengisian: **[Diisi pengguna]**.
-3. Jenis input (teks, pilihan, email, atau uraian): **[Diisi pengguna]**.
-4. Status wajib atau opsional: **[Diisi pengguna]**.
-5. Validasi dan pesan kesalahan: **[Diisi pengguna]**.
-6. Lampiran atau unggah gambar: **[Tentukan apakah diperlukan]**.
-7. Tombol kirim: **[Tentukan label tombol]**.
+### D. Formulir Feedback (pertanyaan)
+1. Nama: gunakan input desain-01 text.
+2. masalah: gunakan input desain-01 text.
+3. Tombol kirim: kirim pertanyaan.
 
 ### E. Tujuan dan konfirmasi pengiriman
 1. Tujuan data setelah tombol kirim ditekan: **[Tentukan tujuan atau layanan yang digunakan]**.
