@@ -6,7 +6,8 @@ test("beranda mengikuti rancangan dan menyediakan tiga tautan Jelajah", async ({
   await expect(page).toHaveTitle("Halaman Beranda | NFShark");
   await expect(page.locator("main h1")).toHaveText("Butuh website yang sesuai dengan kebutuhan Anda?");
   await expect(page.locator("header .brand")).toHaveText("NFShark");
-  await expect(page.locator("header nav")).toHaveCount(1);\n  await expect(page.locator("header nav")).toHaveText("Beranda");
+  await expect(page.locator("header nav")).toHaveCount(1);
+  await expect(page.locator("header nav")).toHaveText("Beranda");
   const links = page.locator(".explore-nav a");
   await expect(links).toHaveCount(3);
   await expect(links.nth(0)).toContainText("FAQ");
