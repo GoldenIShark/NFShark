@@ -23,8 +23,8 @@ main{width:100%;max-width:none;margin:0;padding:0 0 3rem}section{margin:0;scroll
 .home-hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,.7fr);align-items:center;gap:2rem}
 .home-pixel-art{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;width:min(100%,220px);aspect-ratio:1;justify-self:center;transform:rotate(-5deg)}
 .home-pixel-art i{background:var(--yellow);border:2px solid var(--ink);box-shadow:3px 3px 0 #19231d70}.home-pixel-art i:nth-child(3n){background:var(--blue)}.home-pixel-art i:nth-child(4n){opacity:.2}
-.explore-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.explore-link{display:flex;align-items:center;gap:.8rem;min-height:78px;padding:1rem;color:var(--ink);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);font-weight:800;text-decoration:none}
+.explore-nav{display:flex;gap:1rem;overflow-x:auto;padding:.2rem .2rem .75rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.explore-link{display:flex;flex:1 0 0;min-width:14rem;align-items:center;gap:.8rem;min-height:78px;padding:1rem;color:var(--ink);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);font-weight:800;text-decoration:none;scroll-snap-align:start}
 .explore-link svg{flex:0 0 1.8rem;width:1.8rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .explore-link:hover{color:var(--white);background:var(--blue);border-color:var(--ink)}
 .term-grid,.package-grid,.subscription-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
@@ -59,11 +59,6 @@ main{width:100%;max-width:none;margin:0;padding:0 0 3rem}section{margin:0;scroll
 .package-subscription-note{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem;padding:1.5rem;background:var(--white);border:2px solid var(--ink)}
 .package-subscription-note h2{margin:0 0 .35rem;font-size:1.3rem}.package-subscription-note p{margin:0;color:var(--muted)}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-@media(max-width:760px){.home-hero-grid{grid-template-columns:1fr}.home-pixel-art{width:150px;justify-self:start}.explore-nav,.term-grid,.package-grid,.subscription-grid,.footer-grid,.subscription-calculator{grid-template-columns:1fr}.package-subscription-note{align-items:stretch;flex-direction:column}.package-subscription-note .button{width:100%}}
+@media(max-width:760px){.home-hero-grid{grid-template-columns:1fr}.home-pixel-art{width:150px;justify-self:start}.explore-link{flex:0 0 min(78vw,18rem)}.term-grid,.package-grid,.subscription-grid,.footer-grid,.subscription-calculator{grid-template-columns:1fr}.package-subscription-note{align-items:stretch;flex-direction:column}.package-subscription-note .button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* Hilangkan sorotan biru bawaan browser saat elemen disentuh. */
-:where(a, button, input, textarea, select, summary, label, [role="button"], [role="link"]) {
-  -webkit-tap-highlight-color: transparent;
-  tap-highlight-color: transparent;
-}
+:where(a,button,input,textarea,select,summary,label,[role="button"],[role="link"]){-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}

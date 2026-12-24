@@ -1,24 +1,82 @@
-<!DOCTYPE html>
-<html lang="id" class="feedback-document">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Sampaikan saran atau laporkan masalah pada website NFShark."
-    />
-    <meta property="og:site_name" content="NFShark" />
-    <title>Halaman Masukan dan Laporan</title>
-    
-    <link rel="icon" type="image/webp" href="/assets/Logo/Logo.webp" />
-    <link rel="apple-touch-icon" href="/assets/Logo/Logo.webp" />
-      <link rel="icon" type="image/webp" href="/assets/Logo/Logo.webp" />
-    <link rel="apple-touch-icon" href="/assets/Logo/Logo.webp" />
-    <link rel="stylesheet" href="css/index.css">
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kirim pertanyaan, saran, atau laporan masalah terkait website NFShark.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Halaman Masukan dan Laporan | NFShark</title>
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js" defer></script>
 </head>
-  <body class="feedback-page">
-
-
-
+<body class="feedback-page">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="page-top">
+    <div class="container page-top-inner">
+      <a class="back-link" id="feedback-back" href="../">⟨ Kembali</a>
+      <nav class="breadcrumb" id="feedback-breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Feedback</span>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="section">
+    <div class="container feedback-container">
+      <h1>Masukan dan Laporan</h1>
+      <form class="feedback-form" id="feedback-form">
+        <fieldset class="feedback-types">
+          <legend>Pilih jenis masukan</legend>
+          <div class="feedback-type-options">
+            <label class="feedback-type-option"><input type="radio" name="type" value="Pertanyaan" required><span>Pertanyaan</span></label>
+            <label class="feedback-type-option"><input type="radio" name="type" value="Saran" required><span>Saran</span></label>
+            <label class="feedback-type-option"><input type="radio" name="type" value="Laporan" required><span>Laporan</span></label>
+          </div>
+        </fieldset>
+        <div class="feedback-field">
+          <label for="feedback-name">Nama <span>Opsional</span></label>
+          <input id="feedback-name" name="name" type="text" autocomplete="name">
+        </div>
+        <div class="feedback-field" id="question-field" hidden>
+          <label for="feedback-question">Masalah / Pertanyaan</label>
+          <input id="feedback-question" name="question" type="text" autocomplete="off">
+        </div>
+        <div class="feedback-field" id="title-field" hidden>
+          <label for="feedback-title">Judul</label>
+          <input id="feedback-title" name="title" type="text">
+        </div>
+        <div class="feedback-field" id="description-field" hidden>
+          <label for="feedback-description" id="description-label">Deskripsi</label>
+          <textarea id="feedback-description" name="description" rows="6"></textarea>
+          <small id="feedback-guidance">Jelaskan masukan atau masalah yang ingin disampaikan.</small>
+        </div>
+        <div class="feedback-extra-grid" id="feedback-extra" hidden>
+          <div class="feedback-field">
+            <label for="feedback-page">Halaman / Fitur <span>Opsional</span></label>
+            <input id="feedback-page" name="location" type="text" placeholder="Contoh: halaman Paket">
+          </div>
+          <div class="feedback-field">
+            <label for="feedback-environment">Perangkat / Browser <span>Opsional</span></label>
+            <input id="feedback-environment" name="environment" type="text" placeholder="Contoh: Android, Chrome">
+          </div>
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-email">Alamat email <span>Opsional</span></label>
+          <input id="feedback-email" name="email" type="email" autocomplete="email">
+        </div>
+        <button class="button" id="feedback-submit" type="submit" disabled>Kirim</button>
+        <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+        <p class="feedback-delivery-note">Pengiriman menggunakan aplikasi email di perangkat Anda. Email belum terkirim sampai Anda menekan tombol Kirim di aplikasi email.</p>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>NFShark</h2><p>Saluran pertanyaan, saran, dan laporan website.</p></div>
+        <div><h3>Jelajahi</h3><ul><li><a href="../">Beranda</a></li><li><a href="../faq/">FAQ</a></li><li><a href="../syarat-dan-ketentuan/">Syarat dan Ketentuan</a></li></ul></div>
+        <div><h3>Kontak</h3><ul><li><a href="https://wa.me/6289630984238" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:nfshark.web@gmail.com">nfshark.web@gmail.com</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">© 2026 NFShark. Hak cipta dilindungi.</div>
+    </div>
+  </footer>
 </body>
 </html>
