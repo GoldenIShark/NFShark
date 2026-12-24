@@ -125,13 +125,13 @@ test("FAQ, Feedback, Informasi Terbaru, dan S&K mengikuti rancangan halaman", as
   await page.goto("/feedback/");
   await expect(page).toHaveTitle("Halaman Masukan dan Laporan | NFShark");
   await expect(page.locator('input[name="type"]')).toHaveCount(3);
-  await page.getByLabel("Pertanyaan").check();
+  await page.getByRole("radio", { name: "Pertanyaan" }).check();
   await expect(page.locator("#question-field")).toBeVisible();
   await expect(page.locator("#title-field")).toBeHidden();
-  await page.getByLabel("Saran").check();
+  await page.getByRole("radio", { name: "Saran" }).check();
   await expect(page.locator("#title-field")).toBeVisible();
   await expect(page.locator("#description-field")).toBeVisible();
-  await page.getByLabel("Laporan").check();
+  await page.getByRole("radio", { name: "Laporan" }).check();
   await expect(page.locator("#feedback-submit")).toHaveText("Kirim laporan");
 
   await page.goto("/informasi-terbaru/");
