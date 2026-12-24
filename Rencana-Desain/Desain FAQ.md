@@ -14,24 +14,25 @@
 1. Identitas atau navigasi halaman mengikuti pola halaman NFShark.
 2. Tombol kembali dengan teks **Kembali**.
 3. Tujuan tombol mengikuti pola navigasi halaman website.
+4. di bawahnya, terdapat navigasi Breadcrumb mengikuti pula halaman.
 
 ### B. Judul dan pengantar
-1. Judul utama: **Pertanyaan yang Sering Diajukan** atau judul final yang ditentukan.
+1. Judul utama: **Pertanyaan umum yang Sering Diajukan**.
 2. Deskripsi singkat mengenai fungsi halaman FAQ.
-3. Isi pengantar final: **[Diisi pengguna]**.
+3. Isi pengantar final: tanpa kata pengantar.
 
 ### C. Daftar pertanyaan dan jawaban
 1. Daftar pertanyaan ditampilkan dalam komponen yang dapat dibuka dan ditutup.
 2. Setiap item memuat:
-   - Pertanyaan: **[Diisi pengguna]**.
-   - Jawaban: **[Diisi pengguna]**.
-3. Pengelompokan kategori: **[Tentukan apakah diperlukan dan tuliskan nama kategorinya]**.
-4. Urutan pertanyaan: **[Diisi pengguna]**.
+   - Pertanyaan: ambil pertanyaan di branch main.
+   - Jawaban: ambil jawaban di branch main.
+3. Pengelompokan kategori: kategori seperti di branch main.
+4. Urutan pertanyaan: dari yang paling penting Sampai biasa.
 5. Jangan membuat pertanyaan, jawaban, kebijakan, harga, atau janji layanan yang belum disetujui.
 
 ### D. Bantuan lanjutan
-1. Teks pengarah jika pengunjung belum menemukan jawaban: **[Diisi pengguna]**.
-2. Tautan atau tombol tujuan: **[Tentukan halaman atau kanal kontak]**.
+1. Teks pengarah jika pengunjung belum menemukan jawaban: "belum ada jawaban?, ceritakan pertanyaanmu lewat feedback.
+2. Tautan atau tombol tujuan: halaman Feedback.
 3. Jangan membuat tujuan tautan baru sebelum alamatnya dipastikan.
 
 ### E. Footer
