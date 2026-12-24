@@ -94,7 +94,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for path in index.html 403.html 404.html 500.html error.html paket/index.html langganan/index.html brief/index.html faq/index.html feedback/index.html syarat-dan-ketentuan/index.html syarat-dan-ketentuan/persetujuan.html syarat-dan-ketentuan/persetujuan.md informasi-terbaru/index.html persetujuan.html persetujuan.md css/error/index.css js/error/index.js CNAME llms.txt sitemap.txt robots.txt .nojekyll; do
+          for path in index.html 403.html 404.html 500.html error.html paket/index.html langganan/index.html brief/index.html faq/index.html feedback/index.html syarat-dan-ketentuan/index.html syarat-dan-ketentuan/persetujuan.html informasi-terbaru/index.html persetujuan.html persetujuan.md css/error/index.css js/error/index.js CNAME llms.txt sitemap.txt robots.txt .nojekyll; do
             [[ -f ".pages-build/$path" ]] || { echo "::error::Paket publik kehilangan $path"; exit 1; }
           done
           for path in assets css js portofolio data; do
@@ -102,6 +102,7 @@ jobs:
           done
           grep -Fq '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>' .pages-build/persetujuan.html
           grep -Fq '<h1>SYARAT DAN KETENTUAN LAYANAN NFShark</h1>' .pages-build/syarat-dan-ketentuan/index.html
+          [[ -f ".pages-build/syarat-dan-ketentuan/keterangan S&K/persetujuan.md" ]] || { echo "::error::Sumber dokumen S&K tidak ditemukan di direktori keterangan S&K."; exit 1; }
           grep -Fq 'https://nfshark.web.id/syarat-dan-ketentuan/' .pages-build/llms.txt
           grep -Fq 'https://nfshark.web.id/informasi-terbaru/' .pages-build/sitemap.txt
       - uses: actions/upload-pages-artifact@v5
