@@ -15,21 +15,21 @@
 1. Identitas atau navigasi halaman mengikuti pola halaman NFShark.
 2. Tombol kembali dengan teks **Kembali**.
 3. Tujuan tombol mengikuti pola navigasi halaman website.
+4. navigasi Breadcrumb seperti rencana halaman faq dan feedback
 
 ### B. Judul dan informasi dokumen
 1. Judul utama: **Syarat dan Ketentuan Layanan NFShark**.
 2. Tampilkan alamat website.
 3. Tampilkan tanggal berlaku ketentuan dasar.
 4. Tampilkan tanggal terakhir diperbarui.
-5. Tampilkan tanggal publikasi dan tanggal efektif pembaruan untuk bagian yang memiliki riwayat perubahan.
-6. Tampilkan tautan menuju daftar perubahan S&K apabila alamat tujuan telah diverifikasi.
+5. Tampilkan tautan menuju daftar perubahan S&K apabila alamat tujuan telah diverifikasi.
 7. Jangan mengubah tanggal atau isi ketentuan tanpa memperbarui sumber Markdown resmi.
 
 ### C. Navigasi isi dokumen
 1. Sediakan daftar isi yang mengarah ke bagian terkait.
 2. Gunakan judul dan urutan bagian sesuai dokumen sumber.
 3. Daftar isi harus tetap mudah digunakan pada layar ponsel.
-4. Tentukan apakah daftar isi selalu terlihat, dapat dibuka-tutup, atau ditempatkan di awal dokumen: **[Keputusan desain pengguna]**.
+4. Tentukan apakah daftar isi selalu terlihat, dapat dibuka-tutup, atau ditempatkan di awal dokumen: dapat di buka-tutup.
 
 ### D. Isi Syarat dan Ketentuan
 Tampilkan seluruh bagian berikut secara berurutan dan pertahankan isi dari sumber resmi:
@@ -71,6 +71,7 @@ Tampilkan seluruh bagian berikut secara berurutan dan pertahankan isi dari sumbe
 1. Tampilkan informasi perubahan sesuai data tanggal publikasi dan tanggal efektif yang tersedia pada sumber.
 2. Tautkan ke halaman daftar perubahan hanya jika rute tujuan telah tersedia dan diverifikasi.
 3. Jangan membuat ringkasan perubahan yang mengubah makna ketentuan.
+4. tempatkan riwayat perubahan di bagian bawah setelah dokumen/syarat dan ketentuan.
 
 ### F. Footer
 1. Identitas NFShark.
