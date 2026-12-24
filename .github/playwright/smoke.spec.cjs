@@ -93,7 +93,7 @@ test("halaman utama dan layanan tersedia tanpa error JavaScript atau aset lokal"
       failedResources.push({ status: response.status(), url: response.url() });
     }
   });
-  for (const route of ["/", "/paket/", "/langganan/", "/brief/", "/faq/", "/feedback/", "/persetujuan.html", "/403.html", "/404.html", "/500.html", "/error.html"]) {
+  for (const route of ["/", "/paket/", "/langganan/", "/brief/", "/faq/", "/feedback/", "/informasi-terbaru/", "/syarat-dan-ketentuan/persetujuan.html", "/persetujuan.html", "/403.html", "/404.html", "/500.html", "/error.html"]) {
     const response = await page.goto(route, { waitUntil: "load" });
     expect(response && response.status(), "Halaman " + route + " harus tersedia").toBe(200);
   }
@@ -103,6 +103,82 @@ test("halaman utama dan layanan tersedia tanpa error JavaScript atau aset lokal"
 
 test("halaman Paket, Langganan, dan Brief tidak overflow pada mobile, tablet, dan desktop", async ({ page }) => {
   for (const route of ["/paket/", "/langganan/", "/brief/"]) {
+    for (const width of [320, 375, 390, 414, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(documentWidth, route + " tidak boleh overflow pada " + width + "px").toBeLessThanOrEqual(width + 1);
+    }
+  }
+});
+
+test("FAQ, Feedback, Informasi Terbaru, dan S&K mengikuti rancangan halaman", async ({ page }) => {
+  await page.goto("/faq/");
+  await expect(page).toHaveTitle("Halaman FAQ | NFShark");
+  await expect(page.locator("main h1")).toHaveText("Pertanyaan umum yang Sering Diajukan");
+  await expect(page.locator(".faq-category")).toHaveCount(7);
+  const firstQuestion = page.locator(".faq-item").first();
+  await firstQuestion.locator("summary").click();
+  await expect(firstQuestion).toHaveAttribute("open", "");
+  await expect(page.locator(".faq-help a")).toHaveAttribute("href", "../feedback/");
+
+  await page.goto("/feedback/");
+  await expect(page).toHaveTitle("Halaman Masukan dan Laporan | NFShark");
+  await expect(page.locator('input[name="type"]')).toHaveCount(3);
+  await page.getByLabel("Pertanyaan").check();
+  await expect(page.locator("#question-field")).toBeVisible();
+  await expect(page.locator("#title-field")).toBeHidden();
+  await page.getByLabel("Saran").check();
+  await expect(page.locator("#title-field")).toBeVisible();
+  await expect(page.locator("#description-field")).toBeVisible();
+  await page.getByLabel("Laporan").check();
+  await expect(page.locator("#feedback-submit")).toHaveText("Kirim laporan");
+
+  await page.goto("/informasi-terbaru/");
+  await expect(page).toHaveTitle("Halaman Informasi Terbaru | NFShark");
+  await expect(page.locator("main h1")).toHaveText("Informasi Terbaru");
+  await expect(page.locator("#information-status")).toHaveText("Belum ada informasi terbaru.");
+});
+
+test("Informasi Terbaru mengurutkan, mencari, membuka detail, dan membagi 13 item per halaman", async ({ page }) => {
+  const fixture = Array.from({ length: 14 }, (_, index) => ({
+    id: String(index + 1),
+    date: String(index + 1).padStart(2, "0") + "/12/2026",
+    category: index % 2 === 0 ? "Layanan" : "Kebijakan",
+    title: "Pembaruan " + (index + 1),
+    summary: "Ringkasan " + (index + 1),
+    content: "Detail lengkap " + (index + 1)
+  }));
+  await page.route("**/informasi-terbaru/data/posts.json", route =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fixture) })
+  );
+  await page.goto("/informasi-terbaru/");
+  const cards = page.locator(".information-card");
+  await expect(cards).toHaveCount(13);
+  await expect(cards.first()).toContainText("Pembaruan 14");
+  await page.locator("#information-next").click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Pembaruan 1");
+  await page.locator("#information-search").fill("Pembaruan 4");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Pembaruan 4");
+  await cards.first().getByRole("button", { name: "Selengkapnya" }).click();
+  await expect(page.locator("#information-dialog")).toBeVisible();
+  await expect(page.locator("#information-dialog-body")).toHaveText("Detail lengkap 4");
+});
+
+test("S&K menampilkan 32 tautan daftar isi pada kedua alamat dokumen", async ({ page }) => {
+  for (const route of ["/syarat-dan-ketentuan/persetujuan.html", "/persetujuan.html"]) {
+    await page.goto(route);
+    await expect(page.locator("#agreement-document h1")).toHaveText("SYARAT DAN KETENTUAN LAYANAN NFShark");
+    await page.locator("#agreement-toc summary").click();
+    await expect(page.locator("#agreement-toc-list a")).toHaveCount(32);
+    await expect(page.locator(".revision-history-list li")).toHaveCount(3);
+  }
+});
+
+test("halaman informasi, FAQ, Feedback, dan S&K tidak overflow pada tujuh viewport", async ({ page }) => {
+  for (const route of ["/faq/", "/feedback/", "/informasi-terbaru/", "/syarat-dan-ketentuan/persetujuan.html"]) {
     for (const width of [320, 375, 390, 414, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);

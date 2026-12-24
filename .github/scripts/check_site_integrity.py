@@ -11,18 +11,23 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "site"
 REQUIRED_FILES = (
     "index.html", "403.html", "404.html", "500.html", "error.html", "CNAME",
-    "brief/index.html", "faq/index.html", "feedback/index.html",
-    "brief/css/index.css", "brief/js/index.js", "faq/css/index.css", "faq/js/index.js",
-    "feedback/css/index.css", "feedback/js/index.js", "feedback/js/google-form-choice.js",
-    "paket/index.html", "langganan/index.html", "langganan/css/index.css",
-    "syarat-dan-ketentuan/index.html", "syarat-dan-ketentuan/persetujuan.md",
-    "syarat-dan-ketentuan/css/index.css", "informasi-terbaru/index.html",
-    "css/base.css", "css/studio.css", "css/effects.css", "css/effects/transitions.css",
-    "css/templates/page-template.css", "css/studio/package-page.css", "css/error/index.css",
+    "brief/index.html", "brief/css/index.css", "brief/js/index.js",
+    "faq/index.html", "faq/css/index.css", "faq/js/index.js",
+    "feedback/index.html", "feedback/css/index.css", "feedback/js/index.js",
+    "paket/index.html", "paket/css/index.css", "paket/js/index.js",
+    "langganan/index.html", "langganan/css/index.css", "langganan/js/index.js",
+    "syarat-dan-ketentuan/index.html", "syarat-dan-ketentuan/css/index.css",
+    "syarat-dan-ketentuan/js/index.js", "syarat-dan-ketentuan/persetujuan.md",
+    "informasi-terbaru/index.html", "informasi-terbaru/css/index.css",
+    "informasi-terbaru/js/index.js", "informasi-terbaru/data/posts.json",
+    "informasi-terbaru/assets/.gitkeep",
+    "css/index.css", "css/templates/color.css", "css/templates/ui-elements.css",
+    "css/templates/transitions.css", "css/templates/animations.css", "css/error/index.css",
     "js/common.js", "js/navigation.js", "js/studio.js", "js/error/index.js",
     "data/packages.json", "data/nfshark-ai/manifest.json",
     "data/nfshark-ai/informasi/faq.json", "data/nfshark-ai/layanan/paket-website.json",
-    "assets/fonts/fonts.css", "llms.txt", "sitemap.txt", "robots.txt",
+    "assets/Logo/Logo.webp", "assets/Logo/LogoFull.webp",
+    "llms.txt", "sitemap.txt", "robots.txt",
 )
 
 class ReferenceParser(HTMLParser):

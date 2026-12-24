@@ -60,13 +60,19 @@ jobs:
             site/brief/index.html site/faq/index.html site/feedback/index.html
             site/paket/index.html site/langganan/index.html
             site/syarat-dan-ketentuan/index.html site/syarat-dan-ketentuan/persetujuan.md
-            site/informasi-terbaru/index.html
-            site/css/base.css site/css/studio.css site/css/effects.css site/css/error/index.css
+            site/syarat-dan-ketentuan/css/index.css site/syarat-dan-ketentuan/js/index.js
+            site/informasi-terbaru/index.html site/informasi-terbaru/css/index.css
+            site/informasi-terbaru/js/index.js site/informasi-terbaru/data/posts.json
+            site/css/index.css site/css/templates/color.css site/css/templates/ui-elements.css
+            site/css/templates/transitions.css site/css/templates/animations.css site/css/error/index.css
             site/js/common.js site/js/navigation.js site/js/studio.js site/js/error/index.js
-            site/data/packages.json site/data/nfshark-ai/manifest.json site/assets/fonts/fonts.css
-            site/brief/css/index.css site/brief/js/index.js site/faq/css/index.css site/faq/js/index.js
-            site/feedback/css/index.css site/feedback/js/index.js site/feedback/js/google-form-choice.js
-            site/langganan/css/index.css site/syarat-dan-ketentuan/css/index.css
+            site/data/packages.json site/data/nfshark-ai/manifest.json
+            site/data/nfshark-ai/informasi/faq.json site/data/nfshark-ai/layanan/paket-website.json
+            site/assets/Logo/Logo.webp site/assets/Logo/LogoFull.webp
+            site/brief/css/index.css site/brief/js/index.js
+            site/faq/css/index.css site/faq/js/index.js
+            site/feedback/css/index.css site/feedback/js/index.js
+            site/langganan/css/index.css site/langganan/js/index.js
           )
           for file in "${required_files[@]}"; do
             [[ -f "$file" ]] || { echo "::error file=$file::File wajib tidak ditemukan."; exit 1; }
