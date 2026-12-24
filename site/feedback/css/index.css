@@ -3,6 +3,7 @@
 .feedback-container{max-width:760px}
 .feedback-container>h1{margin:0 0 1.25rem;color:var(--ink);font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15}
 .feedback-form{display:grid;gap:1.15rem;padding:clamp(1rem,4vw,1.7rem);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.feedback-form [hidden]{display:none!important}
 .feedback-types{min-width:0;margin:0;padding:0;border:0}
 .feedback-types legend{margin-bottom:.65rem;color:var(--ink);font-weight:900}
 .feedback-type-options{display:flex;flex-wrap:wrap;gap:.65rem}
