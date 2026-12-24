@@ -14,31 +14,32 @@
 1. Identitas atau navigasi halaman mengikuti pola halaman NFShark.
 2. Tombol kembali dengan teks **Kembali**.
 3. Tujuan tombol mengikuti pola navigasi halaman website.
+4. navigasi seperti pada halaman desain rencana faq dan feedback.
 
 ### B. Judul dan pengantar
 1. Judul utama: **Informasi Terbaru**.
 2. Deskripsi singkat mengenai jenis informasi yang ditampilkan.
-3. Teks pengantar final: **[Diisi pengguna]**.
+3. Teks pengantar final: tidak ada.
 
 ### C. Daftar informasi dan pembaruan
 Tentukan susunan setiap item informasi:
-1. Tanggal publikasi: **[Tentukan format tanggal]**.
-2. Kategori informasi: **[Tentukan kategori]**.
-3. Judul informasi: **[Diisi pengguna]**.
-4. Ringkasan: **[Diisi pengguna]**.
-5. Isi lengkap atau tautan detail: **[Tentukan bentuk penyajian]**.
-6. Penanda informasi terbaru atau penting: **[Tentukan aturan jika diperlukan]**.
-7. Urutan daftar: **[Tentukan urutan, misalnya terbaru lebih dahulu]**.
+1. Tanggal publikasi: dd/mm/yyyy.
+2. Kategori informasi: buat beberapa kategori postingan informasi.
+3. Judul informasi: judul informasi tergantung isi postingan.
+4. Ringkasan: ringkasan deskripsi tentang postingan informasi.
+5. Isi lengkap atau tautan detail: buat tombol selengkapnya.
+6. Penanda informasi terbaru atau penting: label kategori informasi.
+7. Urutan daftar: urutan postingan informasi yang terbaru yang paling atas.
 
 ### D. Navigasi daftar
-1. Batas jumlah informasi yang ditampilkan: **[Tentukan]**.
-2. Mekanisme untuk melihat informasi lainnya: **[Tentukan apakah menggunakan tombol, pagination, atau cara lain]**.
-3. Pencarian atau filter kategori: **[Tentukan apakah diperlukan]**.
-4. Tampilan ketika belum ada informasi: **[Diisi pengguna]**.
+1. Batas jumlah informasi yang ditampilkan: 13 postingan.
+2. Mekanisme untuk melihat informasi lainnya: menggunakan pagination.
+3. Pencarian atau filter kategori: buat input pencarian di bagian atas content setelah header.
+4. Tampilan ketika belum ada informasi: kosong.
 
 ### E. Sumber dan pengelolaan konten
-1. Lokasi atau format sumber data: **[Tentukan]**.
-2. Cara menambahkan informasi baru: **[Tentukan]**.
+1. Lokasi atau format sumber data: buat file atau direktori di dalam root direktori informasi, buat 2 hal, direktori asset untuk file penyimpanan gambar atau lainnya untuk postingan dan gunakan sql atau file lain sebagai data penyimpanan postingan informasi.
+2. Cara menambahkan informasi baru: ketika owner atau aku memerintahkan membuat postingan.
 3. Pastikan tanggal, kategori, judul, ringkasan, dan isi yang tampil berasal dari sumber data yang sama.
 4. Jangan menampilkan informasi contoh sebagai pengumuman nyata.
 
