@@ -16,7 +16,9 @@ test("beranda mengikuti rancangan dan menyediakan tiga tautan Jelajah", async ({
   await expect(links.nth(1)).toContainText("Syarat dan Ketentuan");
   await expect(links.nth(2)).toContainText("Feedback");
   await expect(page.locator("#about-title")).toContainText("Tentang Jasa NFShark");
-  await expect(page.locator(".service-grid--four .plain-card")).toHaveCount(4);
+  await expect(page.locator(".service-grid--four .service-rank-card")).toHaveCount(4);
+  await expect(page.locator(".service-grid--four .service-rank-card > span")).toHaveText(["#01", "#02", "#03", "#04"]);
+  await expect(page.locator(".service-grid--four .service-rank-card h3").first()).toHaveText("Website Informasi");
   await expect(page.locator(".cta-panel h2")).toHaveText("Tertarik Memesan Website?");
   await expect(page.locator(".cta-panel a, .home-hero a")).toHaveCount(0);
 });
@@ -170,18 +172,25 @@ test("Informasi Terbaru mengurutkan, mencari, membuka detail, dan membagi 13 ite
   await expect(page.locator("#information-dialog-body")).toHaveText("Detail lengkap 4");
 });
 
-test("S&K menampilkan 32 tautan daftar isi pada seluruh alamat dokumen", async ({ page }) => {
+test("S&K menampilkan 32 bagian accordion tertutup pada seluruh alamat dokumen", async ({ page }) => {
   for (const route of ["/syarat-dan-ketentuan/", "/syarat-dan-ketentuan/persetujuan.html", "/persetujuan.html"]) {
     await page.goto(route);
-    await expect(page.locator("#agreement-document h1")).toHaveText("SYARAT DAN KETENTUAN LAYANAN NFShark");
-    await page.locator("#agreement-toc summary").click();
-    await expect(page.locator("#agreement-toc-list a")).toHaveCount(32);
-    await expect(page.locator(".revision-history-list li")).toHaveCount(3);
+    await expect(page.locator(".legal-content > h1")).toHaveText("SYARAT DAN KETENTUAN LAYANAN NFShark");
+    const sections = page.locator("details.legal-section");
+    await expect(sections).toHaveCount(32);
+    await expect(page.locator("details.legal-section summary")).toHaveCount(32);
+    await expect(sections.first()).not.toHaveAttribute("open", "");
+    await expect(page.locator(".legal-content")).toHaveCSS("border-top-width", "2px");
+    await sections.first().locator("summary").click();
+    await expect(sections.first()).toHaveAttribute("open", "");
+    await expect(sections.first().locator("ol li")).toHaveCount(4);
+    await sections.first().locator("summary").click();
+    await expect(sections.first()).not.toHaveAttribute("open", "");
   }
 });
 
 test("breadcrumb terbaca jelas pada semua halaman yang menggunakannya", async ({ page }) => {
-  for (const route of ["/faq/", "/feedback/", "/informasi-terbaru/", "/syarat-dan-ketentuan/"]) {
+  for (const route of ["/faq/", "/feedback/", "/informasi-terbaru/"]) {
     await page.goto(route);
     const breadcrumb = page.locator(".breadcrumb");
     await expect(breadcrumb).toBeVisible();
