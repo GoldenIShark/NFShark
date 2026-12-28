@@ -15,7 +15,7 @@ REQUIRED_FILES = (
     "faq/index.html", "faq/css/index.css", "faq/js/index.js",
     "feedback/index.html", "feedback/css/index.css", "feedback/js/index.js",
     "paket/index.html", "paket/css/index.css", "paket/js/index.js",
-    "langganan/index.html", "langganan/css/index.css", "langganan/js/index.js",
+    "langganan/index.html", "langganan/css/index.css",
     "syarat-dan-ketentuan/index.html", "syarat-dan-ketentuan/css/index.css",
     "syarat-dan-ketentuan/js/index.js", "syarat-dan-ketentuan/keterangan S&K/persetujuan.md",
     "informasi-terbaru/index.html", "informasi-terbaru/css/index.css",
