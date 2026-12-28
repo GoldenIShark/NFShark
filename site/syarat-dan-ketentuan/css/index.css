@@ -31,3 +31,15 @@
 .revision-history-list strong{color:var(--ink)}
 .revision-history-list span{color:var(--muted);font-size:.9rem}
 @media(max-width:640px){.page-top-inner{align-items:flex-start}.breadcrumb{width:100%;font-size:.85rem}.agreement-toc ol{grid-template-columns:1fr}.legal-content{padding:1rem}.legal-content h2{scroll-margin-top:.5rem}}
+
+/* [Dokumen]-Bagian Syarat dan Ketentuan */
+.legal-section{margin-top:1rem;border:2px solid var(--line);background:var(--white)}
+.legal-section>summary{padding:.15rem 1rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:.75rem}
+.legal-section>summary::-webkit-details-marker{display:none}
+.legal-section>summary::before{content:"+";display:grid;place-items:center;flex:0 0 1.5rem;width:1.5rem;height:1.5rem;border:2px solid var(--ink);background:var(--green-soft);color:var(--green-dark);font-weight:900}
+.legal-section[open]>summary::before{content:"−"}
+.legal-section .legal-section-title{flex:1;margin:.75rem 0;padding:0;border:0;font-size:clamp(1.05rem,2.8vw,1.3rem)}
+.legal-section> :not(summary){margin-inline:1rem}
+.legal-section>ol:first-of-type,.legal-section>ul:first-of-type{margin-top:.5rem}
+.legal-section>p:last-child,.legal-section>ol:last-child,.legal-section>ul:last-child{margin-bottom:1rem}
+.legal-section:focus-within{outline:2px solid var(--blue);outline-offset:2px}
