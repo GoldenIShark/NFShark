@@ -9,8 +9,10 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "site"
+ROOT_REQUIRED_FILES = ("403.html", "404.html", "500.html", "error.html", "CNAME", "llms.txt", "robots.txt", "sitemap.txt")
+
 REQUIRED_FILES = (
-    "index.html", "403.html", "404.html", "500.html", "error.html", "CNAME",
+    "index.html",
     "brief/index.html", "brief/css/index.css", "brief/js/index.js",
     "faq/index.html", "faq/css/index.css", "faq/js/index.js",
     "feedback/index.html", "feedback/css/index.css", "feedback/js/index.js",
@@ -27,7 +29,6 @@ REQUIRED_FILES = (
     "data/packages.json", "data/nfshark-ai/manifest.json",
     "data/nfshark-ai/informasi/faq.json", "data/nfshark-ai/layanan/paket-website.json",
     "assets/Logo/Logo.webp", "assets/Logo/LogoFull.webp",
-    "llms.txt", "sitemap.txt", "robots.txt",
 )
 
 class ReferenceParser(HTMLParser):
@@ -69,6 +70,10 @@ def main() -> int:
     if not SOURCE.is_dir():
         print("Direktori sumber site/ tidak ditemukan.")
         return 1
+
+    for item in ROOT_REQUIRED_FILES:
+        if not (ROOT / item).is_file():
+            failures.append(f"File wajib tidak ditemukan di root repository: {item}")
 
     for item in REQUIRED_FILES:
         if not (SOURCE / item).is_file():

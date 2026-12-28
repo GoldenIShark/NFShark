@@ -16,6 +16,7 @@ AGREEMENT_MARKDOWN = (
     SOURCE / "syarat-dan-ketentuan" / "keterangan S&K" / "persetujuan.md"
 )
 AGREEMENT_TITLE = "SYARAT DAN KETENTUAN LAYANAN NFShark"
+ROOT_PUBLIC_FILES = ("403.html", "404.html", "500.html", "error.html", "CNAME", "llms.txt", "robots.txt", "sitemap.txt")
 
 
 class AgreementStructureParser(HTMLParser):
@@ -91,6 +92,13 @@ def main() -> None:
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     shutil.copytree(SOURCE, OUTPUT)
+
+    # Publish selected repository-root files at the website root.
+    for filename in ROOT_PUBLIC_FILES:
+        source_file = ROOT / filename
+        if not source_file.is_file():
+            raise SystemExit(f"File publik root tidak ditemukan: {filename}")
+        shutil.copy2(source_file, OUTPUT / filename)
 
     legal_dir = OUTPUT / "syarat-dan-ketentuan"
 
