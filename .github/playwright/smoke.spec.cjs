@@ -65,7 +65,7 @@ test("halaman status aplikasi menampilkan kondisi aplikasi yang belum dibuat", a
   const description = page.locator(".status-description");
   await expect(description).toContainText("Aplikasi akan muncul di halaman ini dan dapat diunduh");
   await expect(description).toContainText("jika proses pembuatan aplikasi telah selesai dan aplikasi sudah diuji");
-  await expect(page.getByRole("link", { name: "Kembali ke Beranda" })).toHaveAttribute("href", "../");
+  await expect(page.getByRole("link", { name: "Kembali ke Beranda", exact: true })).toHaveAttribute("href", "../");
 });
 
 test("brief menerima paket dari URL dan mengirim ringkasan melalui WhatsApp", async ({ page }) => {
