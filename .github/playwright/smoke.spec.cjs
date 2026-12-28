@@ -55,24 +55,15 @@ test("halaman paket memilih satu paket dan meneruskan pilihan ke brief", async (
   await expect(page.locator("#brief-package")).toHaveValue("Premium");
 });
 
-test("halaman langganan memilih paket dan menghitung total biaya", async ({ page }) => {
+test("halaman status aplikasi menampilkan kondisi aplikasi yang belum dibuat", async ({ page }) => {
   const response = await page.goto("/langganan/");
   expect(response && response.status()).toBe(200);
-  await expect(page).toHaveTitle("Halaman Langganan Website | NFShark");
-  await expect(page.locator("main h1")).toHaveText("Langganan Website");
-  await expect(page.locator(".subscription-choice")).toHaveCount(4);
-  await page.locator('[data-plan-choice="populer"]').click();
-  await expect(page.locator("#selected-plan-name")).toHaveText("Populer");
-  await page.locator("#subscription-months").fill("3");
-  await expect(page.locator("#subscription-total")).toHaveText("Rp 45.000");
-  const orderUrl = new URL(await page.locator("#subscription-order").getAttribute("href"));
-  expect(orderUrl.searchParams.get("text")).toContain("paket Populer");
-  await page.locator('[data-plan-choice="custom"]').click();
-  await expect(page.locator("#subscription-total")).toHaveText("Sesuai kesepakatan");
-  await expect(page.locator("#subscription-explanation")).toContainText("Tarif Custom");
-  await expect(page.locator(".subscription-policy-link a")).toHaveAttribute("href", "../faq/#pemeliharaan");
-  await expect(page.locator(".subscription-terms")).toContainText("1 × 24 jam");
-  await expect(page.locator(".subscription-terms")).toContainText("tiga bulan");
+  await expect(page).toHaveTitle("Halaman Status Aplikasi | NFShark");
+  await expect(page.locator("main h1")).toHaveText("Status Aplikasi NFShark");
+  await expect(page.locator(".status-card")).toBeVisible();
+  await expect(page.locator(".status-label")).toHaveText("Aplikasi belum dibuat");
+  await expect(page.locator(".status-description")).toContainText("akan muncul jika proses pembuatan aplikasi telah selesai dan aplikasi sudah diuji");
+  await expect(page.getByRole("link", { name: "Kembali ke Beranda" })).toHaveAttribute("href", "../");
 });
 
 test("brief menerima paket dari URL dan mengirim ringkasan melalui WhatsApp", async ({ page }) => {
@@ -106,7 +97,7 @@ test("halaman utama dan layanan tersedia tanpa error JavaScript atau aset lokal"
   expect(failedResources).toEqual([]);
 });
 
-test("halaman Paket, Langganan, dan Brief tidak overflow pada mobile, tablet, dan desktop", async ({ page }) => {
+test("halaman Paket, Status Aplikasi, dan Brief tidak overflow pada mobile, tablet, dan desktop", async ({ page }) => {
   for (const route of ["/paket/", "/langganan/", "/brief/"]) {
     for (const width of [320, 375, 390, 414, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });

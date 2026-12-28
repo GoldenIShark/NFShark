@@ -12,7 +12,7 @@ Website NFShark saat ini berfokus pada teknologi front-end seperti HTML, CSS, da
 - Website Bisnis dan Pemasaran: website untuk memperkenalkan bisnis, menampilkan layanan, dan mendukung pemasaran.
 - Website Katalog dan Kebutuhan Khusus: website untuk menampilkan produk, koleksi, portofolio, atau susunan konten khusus.
 - Pemesanan Website: calon pelanggan dapat menyampaikan kebutuhan awal melalui formulir Brief Website.
-- Pemeliharaan: ketersediaan dan cakupan pemeliharaan mengikuti paket atau kesepakatan layanan yang berlaku.
+- Pemeliharaan: pengelolaan website dan permintaan perubahan akan dialihkan ke aplikasi NFShark setelah aplikasi selesai dibuat dan diuji. Aplikasi saat ini belum tersedia.
 
 ## Pemberitahuan Jadwal Layanan
 Layanan NFShark dijadwalkan mulai beroperasi pada **15 Februari 2027**. Informasi ini merupakan jadwal rencana layanan, bukan jaminan bahwa seluruh fitur atau layanan tambahan sudah tersedia pada tanggal tersebut. Ketersediaan masing-masing layanan mengikuti pengumuman resmi dan informasi terbaru pada website NFShark.
@@ -20,7 +20,7 @@ Layanan NFShark dijadwalkan mulai beroperasi pada **15 Februari 2027**. Informas
 ## Halaman Website
 - Beranda dan profil layanan: https://nfshark.web.id/
 - Harga Paket Pembuatan Website: https://nfshark.web.id/paket/
-- Harga Langganan Pemeliharaan Website: https://nfshark.web.id/langganan/
+- Status Aplikasi Pengelolaan Website: https://nfshark.web.id/langganan/
 - Formulir Brief Website: https://nfshark.web.id/brief/
 - Pertanyaan yang sering diajukan (FAQ): https://nfshark.web.id/faq/
 - Masukan dan laporan kendala: https://nfshark.web.id/feedback/

@@ -3,109 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tarif, cakupan, kuota permintaan, dan ketentuan langganan pemeliharaan website NFShark.">
+  <meta name="description" content="Informasi status aplikasi NFShark untuk pengelolaan website pelanggan.">
   <meta name="theme-color" content="#ffffff">
-  <title>Halaman Langganan Website | NFShark</title>
+  <title>Halaman Status Aplikasi | NFShark</title>
   <link rel="stylesheet" href="css/index.css">
-  <script src="js/index.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Lewati ke konten utama</a>
-  <header class="page-top"><div class="container"><a class="back-link" href="../">⟨ Kembali</a></div></header>
-  <main id="main">
-    <section class="page-intro">
-      <div class="container">
-        <h1>Langganan Website</h1>
-        <p>Layanan pemeliharaan bulanan untuk website yang dibuat NFShark. Langganan berbayar dapat dimulai setelah masa pemeliharaan gratis dari paket pembuatan website berakhir.</p>
-      </div>
+  <main class="status-page">
+    <a class="brand" href="../" aria-label="NFShark, kembali ke beranda">NFShark</a>
+    <section class="status-card" aria-labelledby="status-title">
+      <span class="status-eyebrow">PENGELOLAAN WEBSITE</span>
+      <h1 id="status-title">Status Aplikasi NFShark</h1>
+      <p class="status-label" role="status"><span aria-hidden="true"></span>Aplikasi belum dibuat</p>
+      <p class="status-description">Aplikasi NFShark untuk mengelola website dan mengirim permintaan perubahan website masih belum tersedia. Aplikasi akan muncul di halaman ini dan dapat diunduh jika proses pembuatan aplikasi telah selesai dan aplikasi sudah diuji.</p>
+      <a class="back-button" href="../">Kembali ke Beranda</a>
     </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-heading"><h2>Pilih paket pemeliharaan</h2><p>Tarif pemeliharaan terpisah dari biaya pembuatan website. Pilih paket untuk melihat cakupan dan kuota permintaan setiap bulan.</p></div>
-        <div class="subscription-grid subscription-choice-grid">
-          <article class="subscription-card subscription-choice" data-plan="ringan">
-            <div><h3>Ringan</h3><strong class="price">Rp10.000 <small>/ bulan</small></strong><p class="quota-label">Maksimal 1 permintaan per bulan</p><ul class="detail-list"><li>Pemeriksaan website secara berkala</li><li>Perbaikan bug ringan</li><li>Perbaikan tautan atau tampilan bermasalah</li></ul></div>
-            <button class="plan-select" type="button" data-plan-choice="ringan" aria-pressed="true">Pilih Ringan</button>
-          </article>
-          <article class="subscription-card subscription-choice" data-plan="populer">
-            <div><h3>Populer</h3><strong class="price">Rp15.000 <small>/ bulan</small></strong><p class="quota-label">Maksimal 3 permintaan per bulan</p><ul class="detail-list"><li>Semua layanan Paket Ringan</li><li>Perubahan konten ringan dengan batas tertentu</li></ul></div>
-            <button class="plan-select" type="button" data-plan-choice="populer" aria-pressed="false">Pilih Populer</button>
-          </article>
-          <article class="subscription-card subscription-choice subscription-choice--featured" data-plan="premium">
-            <div><h3>Premium</h3><strong class="price">Rp20.000 <small>/ bulan</small></strong><p class="quota-label">Maksimal 5 permintaan per bulan</p><ul class="detail-list"><li>Semua layanan Paket Populer</li><li>Optimasi performa website</li><li>Pemeriksaan responsivitas dan kompatibilitas</li></ul></div>
-            <button class="plan-select" type="button" data-plan-choice="premium" aria-pressed="false">Pilih Premium</button>
-          </article>
-          <article class="subscription-card subscription-choice" data-plan="custom">
-            <div><h3>Custom</h3><strong class="price">Sesuai kesepakatan</strong><p class="quota-label">Kuota mengikuti kesepakatan</p><ul class="detail-list"><li>Tarif mengikuti harga pembuatan website Custom</li><li>Cakupan layanan dan batas pekerjaan dibahas bersama</li></ul></div>
-            <button class="plan-select" type="button" data-plan-choice="custom" aria-pressed="false">Pilih Custom</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--soft">
-      <div class="container">
-        <div class="section-heading"><h2>Hitung biaya langganan</h2><p>Tentukan durasi berlangganan. Total biaya dihitung otomatis untuk paket dengan tarif bulanan tetap.</p></div>
-        <div class="subscription-calculator">
-          <div class="calculator-fields">
-            <p class="calculator-plan">Paket dipilih: <strong id="selected-plan-name">Ringan</strong></p>
-            <label class="field subscription-months-field">
-              <span class="range-label-row"><span>Jumlah bulan:</span><output id="subscription-months-output" for="subscription-months" aria-live="polite" aria-atomic="true">1 bulan</output></span>
-              <input id="subscription-months" type="range" min="1" max="36" step="1" value="1">
-            </label>
-          </div>
-          <div class="calculator-result" aria-live="polite">
-            <span class="card-index">TOTAL BIAYA</span>
-            <strong id="subscription-total">Rp10.000</strong>
-            <p id="subscription-explanation">Rp10.000 × 1 bulan.</p>
-            <a class="button" id="subscription-order" href="https://wa.me/6289630984238">Pesan Langganan via WhatsApp</a>
-          </div>
-        </div>
-        <p class="small-note">Pembayaran dilakukan di awal periode. Langganan tidak diperpanjang secara otomatis.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-heading"><h2>Tarif langganan Custom</h2><p>Tarif bulanan mengikuti harga pembuatan website Custom yang dipesan.</p></div>
-        <div class="term-grid">
-          <article class="term-item"><h3>Sampai dengan Rp100.000</h3><p>Mengikuti tarif Ringan: Rp10.000 per bulan.</p></article>
-          <article class="term-item"><h3>Di atas Rp100.000 sampai Rp225.000</h3><p>Mengikuti tarif Populer: Rp15.000 per bulan.</p></article>
-          <article class="term-item"><h3>Di atas Rp225.000 sampai Rp500.000</h3><p>Mengikuti tarif Premium: Rp20.000 per bulan.</p></article>
-          <article class="term-item"><h3>Di atas Rp500.000</h3><p>Tarif dibahas dan disepakati langsung dengan pelanggan.</p></article>
-        </div>
-        <p class="small-note">Cakupan layanan dan batas pekerjaan paket Custom tetap ditentukan berdasarkan kesepakatan.</p>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="ketentuan">
-      <div class="container">
-        <div class="section-heading"><h2>Ketentuan langganan</h2><p>Ringkasan masa layanan, batas permintaan, respons, dan pemberitahuan.</p></div>
-        <div class="term-grid subscription-terms">
-          <article class="term-item"><h3>Masa pemeliharaan gratis</h3><p>Masa gratis dari paket pembuatan website berlaku terlebih dahulu sebelum langganan berbayar dimulai.</p></article>
-          <article class="term-item"><h3>Pembayaran dan durasi</h3><p>Pelanggan memilih durasi sampai bulan tertentu. Pembayaran dilakukan di awal periode dan langganan tidak diperpanjang otomatis.</p></article>
-          <article class="term-item"><h3>Berhenti berlangganan</h3><p>Pelanggan bebas berhenti setelah masa langganan berakhir tanpa biaya pembatalan.</p></article>
-          <article class="term-item"><h3>Kuota permintaan</h3><p>Kuota merupakan batas total permintaan pekerjaan per bulan. Perbaikan bug dan masalah teknis yang termasuk cakupan tidak mengurangi kuota.</p></article>
-          <article class="term-item"><h3>Respons awal</h3><p>Respons awal maksimal 1 × 24 jam pada hari kerja. Respons awal bukan jaminan pekerjaan selesai dalam 24 jam.</p></article>
-          <article class="term-item"><h3>Waktu pengerjaan</h3><p>Pengerjaan menyesuaikan tingkat kesulitan dan antrean. Masalah kritis seperti website tidak dapat diakses mendapat prioritas.</p></article>
-          <article class="term-item"><h3>Pemberitahuan</h3><p>Pemberitahuan diberikan saat langganan berakhir, satu bulan setelahnya, dan dua bulan setelahnya.</p></article>
-          <article class="term-item"><h3>Penonaktifan sementara</h3><p>Setelah tiga bulan tidak diperpanjang, website dapat dinonaktifkan sementara. File dan hasil pekerjaan tidak langsung dihapus.</p></article>
-        </div>
-        <p class="subscription-policy-link"><a href="../faq/#pemeliharaan">Lihat selengkapnya di Syarat dan Ketentuan / FAQ</a></p>
-      </div>
-    </section>
+    <p class="page-note">NFShark · Website untuk segala kebutuhan</p>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div><h2>NFShark</h2><p>Informasi langganan pemeliharaan website.</p></div>
-        <div><h3>Navigasi</h3><ul><li><a href="../">Beranda</a></li><li><a href="../faq/">FAQ</a></li></ul></div>
-        <div><h3>Kontak</h3><ul><li><a href="https://wa.me/6289630984238">WhatsApp</a></li><li><a href="mailto:nfshark.web@gmail.com">nfshark.web@gmail.com</a></li></ul></div>
-      </div>
-      <div class="footer-bottom">© 2026 NFShark</div>
-    </div>
-  </footer>
 </body>
 </html>
