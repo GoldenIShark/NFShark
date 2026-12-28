@@ -62,7 +62,9 @@ test("halaman status aplikasi menampilkan kondisi aplikasi yang belum dibuat", a
   await expect(page.locator("main h1")).toHaveText("Status Aplikasi NFShark");
   await expect(page.locator(".status-card")).toBeVisible();
   await expect(page.locator(".status-label")).toHaveText("Aplikasi belum dibuat");
-  await expect(page.locator(".status-description")).toContainText("akan muncul jika proses pembuatan aplikasi telah selesai dan aplikasi sudah diuji");
+  const description = page.locator(".status-description");
+  await expect(description).toContainText("Aplikasi akan muncul di halaman ini dan dapat diunduh");
+  await expect(description).toContainText("jika proses pembuatan aplikasi telah selesai dan aplikasi sudah diuji");
   await expect(page.getByRole("link", { name: "Kembali ke Beranda" })).toHaveAttribute("href", "../");
 });
 
